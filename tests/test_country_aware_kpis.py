@@ -15,10 +15,10 @@ def test_survey_country_signals_structure():
 
     assert "_BENCHMARK" in data, "Must contain _BENCHMARK"
     bench = data["_BENCHMARK"]
-    assert bench["rural_outage_pct"] == 82.5
-    assert bench["personal_data_pct"] == 39.3
-    assert bench["offline_pct"] == 31.7
-    assert bench["donor_risk_pct"] == 85.0
+    assert bench["rural_outage_pct"] == 88.8
+    assert bench["personal_data_pct"] == 29.1
+    assert bench["offline_pct"] == 33.3
+    assert bench["donor_risk_pct"] == 56.2
     assert bench["teachers_n"] == 600
 
     focus_isos = ["KEN", "RWA", "TZA", "GHA", "NGA", "ZMB", "MUS"]

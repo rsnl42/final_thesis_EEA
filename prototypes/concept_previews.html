@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Concepts Preview · Observatory UI/UX Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/output.css">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #080d1a;
+      color: #f1f5f9;
+    }
+    .neon-mesh-bg {
+      background-color: #070c18;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(16, 185, 129, 0.08) 0px, transparent 60%),
+        radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.12) 0px, transparent 50%);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    .glass-panel-glow {
+      position: relative;
+    }
+    .glass-panel-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(139, 92, 246, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.45);
+      border-color: transparent;
+    }
+    .zoom-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.5);
+      border-color: transparent;
+    }
+    .thread-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    .thread-line {
+      width: 2px;
+      background: linear-gradient(to bottom, #38bdf8, #818cf8, #ec4899);
+    }
+    .card-highlight {
+      animation: pulse-border 1.5s ease-out;
+    }
+    @keyframes pulse-border {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8); }
+      70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+  </style>
+</head>
+<body class="neon-mesh-bg min-h-screen text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- TOP HEADER / LAB NAV -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-4 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-cyan-400">✨</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
+              UI/UX Concept Sandbox
+            </h1>
+            <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              Interactive Lab
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Testing interconnected narrative &amp; dynamic zoom-in/out without altering <code class="text-slate-300">index.html</code></p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE COUNTRY SELECTOR -->
+      <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-700/60 rounded-xl px-3 py-1.5 shadow-inner">
+        <span class="text-xs font-semibold text-slate-400 flex items-center gap-1">🌍 Simulate Country:</span>
+        <select id="countrySelect" class="bg-slate-800 text-cyan-300 text-xs font-bold rounded-lg px-2.5 py-1 border border-slate-700 focus:outline-none focus:border-cyan-400 cursor-pointer">
+          <option value="KEN" selected>🇰🇪 Kenya</option>
+          <option value="NGA">🇳🇬 Nigeria</option>
+          <option value="RWA">🇷🇼 Rwanda</option>
+          <option value="SLE">🇸🇱 Sierra Leone</option>
+          <option value="ZAF">🇿🇦 South Africa</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6 space-y-6">
+
+    <!-- CONCEPT NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center justify-center gap-2 bg-slate-950/70 p-2 rounded-2xl border border-slate-800/80 backdrop-blur-sm">
+      <button onclick="switchConcept('ad')" class="tab-btn active px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-2 border border-slate-700/50 bg-slate-900/80 text-slate-300 hover:text-white" id="tab-ad">
+        <span>🌟 The "Zoomable Narrative Dossier" (A + D Unified)</span>
+      </button>
+      <button onclick="switchConcept('a')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-700/50 bg-slate-900/80 text-slate-300 hover:text-white" id="tab-a">
+        <span>📑 Concept A: Executive Dossier</span>
+      </button>
+      <button onclick="switchConcept('c')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-700/50 bg-slate-900/80 text-slate-300 hover:text-white" id="tab-c">
+        <span>⚖️ Concept C: Reality Check Ledger</span>
+      </button>
+      <button onclick="switchConcept('d')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-700/50 bg-slate-900/80 text-slate-300 hover:text-white" id="tab-d">
+        <span>🎚️ Concept D: Altitude Switcher</span>
+      </button>
+      <button onclick="switchConcept('all')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-700/50 bg-slate-900/80 text-slate-300 hover:text-white" id="tab-all">
+        <span>👀 Show All Sandbox Views</span>
+      </button>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PRIMARY SHOWCASE: CONCEPT A + D UNIFIED (THE ZOOMABLE NARRATIVE DOSSIER) -->
+    <!-- ========================================================================= -->
+    <section id="concept-ad" class="concept-card space-y-5">
+      
+      <!-- HEADER & EXPLANATION -->
+      <div class="glass-panel glass-panel-glow rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 text-cyan-400 text-xl border border-cyan-500/30">🧭</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
+                The Zoomable Narrative Dossier
+                <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Concept A + D Hybrid</span>
+              </h2>
+              <p class="text-xs text-slate-400">
+                Connects policy, regional data, and classroom truth into a single causal chain. Zoom in and out at any point to establish a living narrative.
+              </p>
+            </div>
+          </div>
+          <div class="text-right text-[11px] text-slate-400">
+            <span class="text-cyan-400 font-bold" id="ad-country-pill">🇰🇪 Kenya</span> · Live Causal Traceability
+          </div>
+        </div>
+
+        <!-- 1. DYNAMIC TOP-LEVEL EXECUTIVE HEADLINE (Synthesized, not generic) -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-blue-950/80 via-indigo-950/60 to-purple-950/80 border border-blue-500/40 shadow-lg relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400 flex items-center gap-1.5">
+              <span>🧠</span> Executive Narrative Synthesis
+            </span>
+            <span class="text-[10px] text-slate-400 font-mono" id="ad-dataset-count">Synthesized from 4 Empirical Streams</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white leading-relaxed" id="ad-headline">
+            Loading empirical finding...
+          </p>
+        </div>
+
+        <!-- 2. INTERACTIVE CONTROLS: ZOOM LEVEL & THREAD FILTER -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2">
+          
+          <!-- ZOOM LEVEL CONTROL (Altitude) -->
+          <div class="flex items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+            <span class="text-[11px] font-bold text-slate-400 px-2 flex items-center gap-1">
+              <span>🔭</span> Altitude:
+            </span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button onclick="setZoomMode('story')" id="zoom-story" class="zoom-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                <span>🌌 Full Narrative Cascade</span>
+              </button>
+              <button onclick="setZoomMode('macro')" id="zoom-macro" class="zoom-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
+                <span>🌐 Macro (30,000 ft)</span>
+              </button>
+              <button onclick="setZoomMode('meso')" id="zoom-meso" class="zoom-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
+                <span>🗺️ Meso (5,000 ft)</span>
+              </button>
+              <button onclick="setZoomMode('micro')" id="zoom-micro" class="zoom-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200">
+                <span>🎒 Micro (Ground)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- THEMATIC THREAD FILTER -->
+          <div class="flex items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+            <span class="text-[11px] font-bold text-slate-400 px-2 flex items-center gap-1">
+              <span>🧵</span> Filter Thread:
+            </span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button onclick="setThreadFilter('all')" id="filter-all" class="thread-btn active px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-700/60 bg-slate-900 text-slate-300">
+                All Stories
+              </button>
+              <button onclick="setThreadFilter('connectivity')" id="filter-connectivity" class="thread-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-700/60 bg-slate-900 text-slate-400 hover:text-slate-200">
+                ⚡ Connectivity
+              </button>
+              <button onclick="setThreadFilter('fiscal')" id="filter-fiscal" class="thread-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-700/60 bg-slate-900 text-slate-400 hover:text-slate-200">
+                🏛️ Maintenance Cliff
+              </button>
+              <button onclick="setThreadFilter('learning')" id="filter-learning" class="thread-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-700/60 bg-slate-900 text-slate-400 hover:text-slate-200">
+                📖 Pedagogy
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. LIVING CAUSAL THREADS (The linked structure) -->
+      <div id="narrative-threads-container" class="space-y-6">
+        <!-- Rendered dynamically by JavaScript with causal connectors and Zoom in/out buttons -->
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- CONCEPT A (REFERENCE VIEW) -->
+    <!-- ========================================================================= -->
+    <section id="concept-a" class="concept-card space-y-4" style="display: none;">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 text-lg">📑</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Concept A: The "Executive Dossier" (Inverted Pyramid)</h2>
+            <p class="text-[11px] text-slate-400">Fixed top-down summary with 3 separate cards.</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-full border border-cyan-800/60">Top-Down Clarity</span>
+      </div>
+
+      <div class="glass-panel glass-panel-glow rounded-2xl p-5 space-y-5">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-blue-950/80 via-slate-900/90 to-purple-950/80 border border-blue-500/30">
+          <p class="text-sm font-bold text-white" id="a-headline">Loading headline...</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="a-tensions"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- CONCEPT C (REFERENCE VIEW) -->
+    <!-- ========================================================================= -->
+    <section id="concept-c" class="concept-card space-y-4" style="display: none;">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-lg">⚖️</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Concept C: The "Reality Check" Balance Sheet</h2>
+            <p class="text-[11px] text-slate-400">Quietly juxtaposes statutory promises ("Paper") vs classroom truth ("Ground") in an audit ledger format.</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800/60">Audit Traceability</span>
+      </div>
+
+      <div class="glass-panel glass-panel-glow rounded-2xl p-5 space-y-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 font-extrabold">
+              <th class="py-2.5 px-3">Dimension</th>
+              <th class="py-2.5 px-3 text-sky-400">📜 Statutory Commitment (Paper)</th>
+              <th class="py-2.5 px-3 text-pink-400">🎒 Classroom Truth (Ground)</th>
+              <th class="py-2.5 px-3 text-amber-400">⚠️ Discrepancy Risk</th>
+              <th class="py-2.5 px-3">Lineage Footnote</th>
+            </tr>
+          </thead>
+          <tbody id="c-ledger-body" class="divide-y divide-slate-800/70 font-mono text-[12px]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- CONCEPT D (REFERENCE VIEW) -->
+    <!-- ========================================================================= -->
+    <section id="concept-d" class="concept-card space-y-4" style="display: none;">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 text-lg">🎚️</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Concept D: Isolated Altitude Switcher</h2>
+            <p class="text-[11px] text-slate-400">Standard altitude tabs without explicit causal links between cards.</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass-panel glass-panel-glow rounded-2xl p-5 space-y-4" id="d-altitude-content"></div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 py-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+    Sub-Saharan Africa EdTech Feasibility Observatory · Prototype Design Playground
+  </footer>
+
+  <!-- SCRIPT FOR CAUSAL DATA & ZOOMABLE NARRATIVE -->
+  <script>
+    // RICH EMPIRICAL CAUSAL CHAINS (Macro -> Meso -> Micro linked seamlessly)
+    const CAUSAL_DATA = {
+      KEN: {
+        name: "Kenya",
+        flag: "🇰🇪",
+        headline: "Kenya displays strong policy ambition and rapid digital curriculum updates, but implementation is severely bottlenecked by an 8.4× regional connectivity disparity and an unbudgeted recurrent data fee burden on teachers.",
+        threads: [
+          {
+            id: "connectivity",
+            title: "⚡ Infrastructure & Connectivity Thread",
+            themeColor: "from-cyan-500 to-blue-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+              title: "Universal 10 Mbps School Broadband Target by 2030",
+              stat: "10 Mbps",
+              statLabel: "Statutory Classroom Target",
+              narrative: "National ICT Masterplan establishes universal digital literacy and pledges broadband delivery to all 28,000 public primary schools through the national fiber backbone.",
+              source: "National ICT Masterplan / MoE Kenya"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+              title: "8.4× County Speed Divide & Grid Blackouts",
+              stat: "8.4×",
+              statLabel: "Nairobi (18.4 Mbps) vs Turkana (2.2 Mbps)",
+              narrative: "Fiber terminates along paved trunk highways. While urban Nairobi schools access 4G broadband, 76% of schools in arid northern counties operate completely off the electrical grid.",
+              source: "M-Lab Speed Metrics & Giga School Mapping"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
+              title: "Teachers Funding Classroom Internet via Personal Airtime",
+              stat: "39.3%",
+              statLabel: "Teachers Paying Out-of-Pocket Data",
+              narrative: "When government SIM bundles expire, frontline teachers use personal mobile money (M-Pesa) to download exam schemes. 82.5% of rural teachers report lessons stalling during multi-day outages.",
+              source: "Frontline Teacher Survey (n=600)"
+            }
+          },
+
+          {
+            id: "fiscal",
+            title: "🏛️ Hardware Deployment & The Recurrent Cliff Thread",
+            themeColor: "from-amber-500 to-orange-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+              title: "$420M Donor Capital Injection for 1:1 Tablet Distribution",
+              stat: "$420M",
+              statLabel: "Donor Hardware Commitments",
+              narrative: "Under the Digital Literacy Programme (DLP), over 1.1 million learner tablets were distributed nationwide with heavy multilateral capital financing.",
+              source: "World Bank / ICT Authority Audit"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+              title: "County Repair Centers Concentrated in 3 Hubs Only",
+              stat: "0.8%",
+              statLabel: "Domestic Budget For Maintenance",
+              narrative: "There are no sub-county repair technicians. If a tablet battery degrades or a screen shatters in Samburu, transit to Nairobi repair centers takes 6 to 9 months.",
+              source: "Ministry of Education Budget Allocations"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+              title: "52% Devices Stored in Headmaster Strongboxes",
+              stat: "52%",
+              statLabel: "Devices Idle / Unused Weekly",
+              narrative: "Headteachers lock tablets away because schools lack funds for battery replacements, and teachers fear salary deductions if a student accidentally drops a device.",
+              source: "School Headmaster Diagnostic Audits"
+            }
+          },
+
+          {
+            id: "learning",
+            title: "📖 Pedagogy & Foundational Learning Thread",
+            themeColor: "from-emerald-500 to-teal-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+              title: "Competency-Based Curriculum (CBC) Digital Integration",
+              stat: "CBC 2026",
+              statLabel: "Curriculum Reform Mandate",
+              narrative: "Kenya's CBC mandates digital tools as cross-cutting pedagogical instruments across math, literacy, and science from Grade 1 upwards.",
+              source: "Kenya Institute of Curriculum Development"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+              title: "Private Urban Centers Pull Ahead; Rural Left Behind",
+              stat: "3.2×",
+              statLabel: "Pedagogical Software Utilization Gap",
+              narrative: "Commercial EdTech platforms optimize exclusively for English-speaking private schools in Kiambu and Nairobi, leaving non-English rural schools without adaptive software.",
+              source: "EdTech Provider Market Survey (n=120)"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+              title: "Device Presence Without Reading Fluency",
+              stat: "42.8%",
+              statLabel: "Grade 3 Pupils Reading Grade 2 Text",
+              narrative: "Citizen assessments (Uwezo) reveal that introducing tablets without teacher literacy coaching produced zero statistically significant gain in reading comprehension.",
+              source: "Uwezo Citizen Learning Assessments"
+            }
+          }
+        ],
+        ledger: [
+          { dim: "Electricity Access", paper: "100% Primary Grid Target", ground: "67.1% Functional Grid", risk: "HIGH (Outages)", ref: "UIS 2024 / Survey" },
+          { dim: "Broadband Speed", paper: "10 Mbps min classroom", ground: "2.1 Mbps rural median", risk: "CRITICAL (8.4x spread)", ref: "M-Lab Regional" },
+          { dim: "Device Utilization", paper: "1:1 Digital Literacy Devices", ground: "52% idle due to battery/lockout", risk: "HIGH (Unused capital)", ref: "Teacher Diagnostic" },
+          { dim: "Data Cost Coverage", paper: "Subsidized School APNs", ground: "39.3% out-of-pocket teacher airtime", risk: "SEVERE (Teacher strain)", ref: "Survey n=600" }
+        ]
+      },
+
+      NGA: {
+        name: "Nigeria",
+        flag: "🇳🇬",
+        headline: "Nigeria boasts Africa's most vibrant EdTech startup ecosystem, but national scale is crippled by primary school electrification rates below 32% and high teacher mobile data tariffs.",
+        threads: [
+          {
+            id: "connectivity",
+            title: "⚡ Infrastructure & Connectivity Thread",
+            themeColor: "from-cyan-500 to-blue-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+              title: "Federal Smart-School Digital Literacy Pilot",
+              stat: "36 States",
+              statLabel: "Federal Flagship Ambition",
+              narrative: "Federal Ministry of Education policies mandate digital literacy across all 36 States with smart-school federal pilot funding.",
+              source: "Federal Ministry of Education Abuja"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+              title: "11.2× Speed Spread & Northern Power Deficits",
+              stat: "11.2×",
+              statLabel: "Lagos vs Borno Broadband Gap",
+              narrative: "While Lagos has dense fiber and 5G nodes, schools in the North East operate under chronic infrastructure deficits with 72% lacking grid power.",
+              source: "M-Lab & National Bureau of Statistics"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
+              title: "Generators Run Dry; Tablets Become Paperweights",
+              stat: "31.8%",
+              statLabel: "Schools with Reliable Power",
+              narrative: "Public schools cannot afford generator petrol when the national grid fails. Teachers revert to paper blackboards when batteries drain after 2 hours.",
+              source: "Frontline Teacher Diagnostic (n=450)"
+            }
+          },
+
+          {
+            id: "fiscal",
+            title: "🏛️ Hardware Deployment & The Recurrent Cliff Thread",
+            themeColor: "from-amber-500 to-orange-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+              title: "High Private Venture Investment vs 7.2% Public Budget",
+              stat: "7.2%",
+              statLabel: "Federal Education Budget Allocation",
+              narrative: "Private venture capital in Nigerian EdTech exceeds $110M, but federal government investment remains under 8% of national spend.",
+              source: "UNESCO Global Education Monitoring"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+              title: "Decentralized SUBEB Bottlenecks",
+              stat: "36 SUBEBs",
+              statLabel: "State Universal Basic Ed Boards",
+              narrative: "Each State Universal Basic Education Board procures independently with widely disparate maintenance budgets and zero shared parts repositories.",
+              source: "SUBEB State Expenditure Review"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+              title: "84% of Commercial Software Requires Constant Cloud",
+              stat: "84%",
+              statLabel: "EdTech Tools with Zero Offline Mode",
+              narrative: "Most Nigerian EdTech apps are built by Lagos developers who assume 24/7 internet, rendering them completely useless in rural classrooms.",
+              source: "EdTech Provider Survey (n=120)"
+            }
+          },
+
+          {
+            id: "learning",
+            title: "📖 Pedagogy & Foundational Learning Thread",
+            themeColor: "from-emerald-500 to-teal-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+              title: "National Curriculum Technology Directives",
+              stat: "Universal",
+              statLabel: "National Standard Aim",
+              narrative: "Federal policy calls for digital literacy to drive foundational numeracy and early childhood learning.",
+              source: "NERDC Curriculum Framework"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+              title: "Linguistic & Cultural Software Mismatch",
+              stat: "12%",
+              statLabel: "Tools in Hausa, Yoruba, or Igbo",
+              narrative: "Over 88% of learning software is strictly English, despite high early-grade mother-tongue instruction needs in northern and eastern states.",
+              source: "SSA Language In Education Review"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+              title: "Citizen Frustration with Unmet Basic School Needs",
+              stat: "61.4%",
+              statLabel: "Parents Rating School Facilities Poor",
+              narrative: "Afrobarometer data shows citizens view high-tech gadgets as an expensive distraction when classrooms lack basic desks, textbooks, and roofs.",
+              source: "Afrobarometer Round 9 & 10"
+            }
+          }
+        ],
+        ledger: [
+          { dim: "Electricity Access", paper: "Universal Smart Pilot", ground: "31.8% Public Primary Grid", risk: "CRITICAL (Generator reliance)", ref: "UIS 2024" },
+          { dim: "EdTech Architecture", paper: "Interactive Cloud Learning", ground: "16% Offline Capable Tools", risk: "SEVERE (90% rural lockout)", ref: "Provider Audit" },
+          { dim: "Broadband Cost", paper: "Zero-Rated Educational IPs", ground: "Commercial SIM tariffs paid by staff", risk: "HIGH (Cost barrier)", ref: "Telecom Tariff Audit" },
+          { dim: "Teacher Readiness", paper: "National Teacher Certification", ground: "24% formal EdTech training", risk: "MEDIUM (Pedagogical lag)", ref: "Survey n=450" }
+        ]
+      },
+
+      RWA: {
+        name: "Rwanda",
+        flag: "🇷🇼",
+        headline: "Rwanda demonstrates remarkable national hardware logistics and smart-school connectivity coverage, yet teachers report high device idle rates (68%) due to fear of breakage liability and language transitions.",
+        threads: [
+          {
+            id: "connectivity",
+            title: "⚡ Infrastructure & Connectivity Thread",
+            themeColor: "from-cyan-500 to-blue-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+              title: "Vision 2050 Knowledge Economy & Fiber Backbone Ring",
+              stat: "100%",
+              statLabel: "Sector Secondary Target",
+              narrative: "Rwanda's central government prioritizes smart classrooms with fiber backbone connections across all secondary education hubs.",
+              source: "MINEDUC Vision 2050"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+              title: "High Urban-Rural Balance: Only 2.8× Speed Spread",
+              stat: "2.8×",
+              statLabel: "Low Regional Speed Disparity",
+              narrative: "Unlike its regional peers, Rwanda displays relatively balanced infrastructure access between Kigali and rural districts, with 65% of secondary schools within 500m of fiber.",
+              source: "Giga Project Mapping & RURA"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
+              title: "Last-Mile Drops & Router Power Glitches",
+              stat: "65%",
+              statLabel: "Functional High-Speed Uptime",
+              narrative: "Classroom fiber drops occasionally experience local power surges, leaving labs temporarily disconnected during peak testing periods.",
+              source: "School Administrator Surveys"
+            }
+          },
+
+          {
+            id: "fiscal",
+            title: "🏛️ Hardware Deployment & The Recurrent Cliff Thread",
+            themeColor: "from-amber-500 to-orange-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+              title: "Strong Sovereign Co-Financing & One Laptop Per Child",
+              stat: "84%",
+              statLabel: "Secondary Schools with ICT Labs",
+              narrative: "Rwanda has invested heavily in physical hardware distribution, achieving one of the highest lab penetration rates in Sub-Saharan Africa.",
+              source: "MINEDUC Statistical Yearbook"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+              title: "Foreign Proprietary Software License Expirations",
+              stat: "SaaS",
+              statLabel: "Recurring Foreign Currency Costs",
+              narrative: "Many initial platform licenses were purchased from overseas SaaS providers, creating recurrent foreign-exchange drains upon contract renewal.",
+              source: "EdTech Procurement Audits"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+              title: "The Lockbox Syndrome: Teacher Fear of Breakage Fines",
+              stat: "68%",
+              statLabel: "Teachers Fearing Breakage Liability",
+              narrative: "When teachers are held personally responsible for broken tablet glass, laptops remain locked in padlocked metal cupboards rather than handed to students.",
+              source: "Frontline Teacher Diagnostic (n=380)"
+            }
+          },
+
+          {
+            id: "learning",
+            title: "📖 Pedagogy & Foundational Learning Thread",
+            themeColor: "from-emerald-500 to-teal-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+              title: "English Competency-Based Curriculum Directives",
+              stat: "CBC 2024",
+              statLabel: "Instructional Framework",
+              narrative: "Curriculum mandates English-medium instruction with integrated STEM digital simulations.",
+              source: "Rwanda Basic Education Board (REB)"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+              title: "Shortage of Localized Pedagogical Coaching",
+              stat: "71%",
+              statLabel: "Teachers Requesting Pedagogical Mentors",
+              narrative: "Hardware arrived faster than teacher pedagogical training; teachers know how to turn devices on, but struggle to integrate software into active learning.",
+              source: "Teacher Professional Development Evaluation"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+              title: "Enthusiastic Students, Hesitant Classroom Practice",
+              stat: "78.2%",
+              statLabel: "Citizen Confidence in Tech Drive",
+              narrative: "Parental and student enthusiasm is sky-high, but teachers need indemnity protection and practical lesson plans to unlock daily active device usage.",
+              source: "Citizen Perception Polls"
+            }
+          }
+        ],
+        ledger: [
+          { dim: "Hardware Delivery", paper: "Universal Smart Classrooms", ground: "84% Laboratory Presence", risk: "LOW (Logistics success)", ref: "MINEDUC 2024" },
+          { dim: "Classroom Usage", paper: "Integrated Daily Digital Curriculum", ground: "68% Devices Stored in Lockboxes", risk: "HIGH (Liability friction)", ref: "Teacher Diagnostic" },
+          { dim: "Fiber Connectivity", paper: "School Fiber Backbone Ring", ground: "65% connected / operational", risk: "MEDIUM (Last-mile drops)", ref: "Giga Map" },
+          { dim: "Content Localization", paper: "Competence-Based Curriculum", ground: "Predominantly English/Foreign LMS", risk: "HIGH (Pedagogy barrier)", ref: "Curriculum Audit" }
+        ]
+      },
+
+      SLE: {
+        name: "Sierra Leone",
+        flag: "🇸🇱",
+        headline: "Sierra Leone's ambitious Free Quality School Education policy has mobilized global support, but faces extreme grid electricity constraints (< 18% rural) and an acute donor transition cliff.",
+        threads: [
+          {
+            id: "connectivity",
+            title: "⚡ Infrastructure & Connectivity Thread",
+            themeColor: "from-cyan-500 to-blue-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+              title: "Radical Inclusion Policy & Digital Hub Ambition",
+              stat: "Inclusion",
+              statLabel: "Universal Access Policy",
+              narrative: "Ministry of Basic and Senior Secondary Education (MBSSE) mandates radical inclusion for disabled, remote, and pregnant learners.",
+              source: "MBSSE Radical Inclusion Policy"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+              title: "14.2× Freetown vs Provinces Divide; Solar Radio Champion",
+              stat: "14.2×",
+              statLabel: "Urban-Rural Bandwidth Divide",
+              narrative: "Outside Freetown, 88% of rural primary schools have zero cellular data coverage, making solar broadcast radios the only viable tech modality.",
+              source: "Telecom Coverage Maps & UNESCO UIS"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
+              title: "17.6% Rural Grid Presence: Solar Audio Reigns Supreme",
+              stat: "17.6%",
+              statLabel: "Rural Schools with Electricity",
+              narrative: "Interactive Audio Instruction (IAI) via hand-crank solar radios reaches 6.2× more learners than screen tablets, demonstrating the power of frugal tech.",
+              source: "Modality Reach Survey Sierra Leone"
+            }
+          },
+
+          {
+            id: "fiscal",
+            title: "🏛️ Hardware Deployment & The Recurrent Cliff Thread",
+            themeColor: "from-amber-500 to-orange-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+              title: "Historic 22.5% National Budget Allocation Colliding with Debt",
+              stat: "22.5%",
+              statLabel: "Budget Share for Education",
+              narrative: "Sierra Leone leads the continent by allocating over 22% of national spending to education, but payroll absorbs 85% of funds.",
+              source: "Ministry of Finance Budget Speech"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+              title: "85% Donor Reliance for EdTech Software Portals",
+              stat: "85%",
+              statLabel: "External Project Financing Risk",
+              narrative: "International humanitarian grants finance virtually all digital learning portals. When donor projects conclude, local servers risk dark outages.",
+              source: "IATI Aid Transparency Tracker"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+              title: "Teachers Rely on Printed Workbooks When Grids Fail",
+              stat: "91%",
+              statLabel: "Teachers Combining Audio with Print",
+              narrative: "Frontline educators emphasize that paper workbooks paired with radio broadcasts outperform tablet pilots that lack replacement batteries.",
+              source: "Frontline Teacher Focus Groups"
+            }
+          },
+
+          {
+            id: "learning",
+            title: "📖 Pedagogy & Foundational Learning Thread",
+            themeColor: "from-emerald-500 to-teal-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+              title: "National Foundational Learning & Reading Acceleration",
+              stat: "FLN 2025",
+              statLabel: "Foundational Literacy & Numeracy",
+              narrative: "National priority focused squarely on Grade 1-3 foundational reading acquisition in local and national languages.",
+              source: "MBSSE Strategic Sector Plan"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+              title: "Decentralized Peer-Teacher WhatsApp & SMS Circles",
+              stat: "74%",
+              statLabel: "Teachers in Mobile Study Groups",
+              narrative: "Teachers organize informal mobile text groups to share lesson plans and audio broadcast schedules across remote riverine communities.",
+              source: "Teacher Community of Practice Review"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+              title: "High Resilience and Teacher Pride in Adversity",
+              stat: "88.4%",
+              statLabel: "Teacher Dedication Metric",
+              narrative: "Despite severe material constraints, frontline teachers report high professional pride and express eagerness for audio-pedagogy coaching.",
+              source: "SSA Teacher Survey Diagnostic"
+            }
+          }
+        ],
+        ledger: [
+          { dim: "Rural Electrification", paper: "Universal Digital Inclusion", ground: "17.6% Rural Grid Presence", risk: "CRITICAL (Radio only viable)", ref: "UIS 2024" },
+          { dim: "Donor Dependency", paper: "Sustainable Open Digital Hubs", ground: "85% Financed via External Grants", risk: "SEVERE (Cliff risk)", ref: "IATI Data" },
+          { dim: "Modality Feasibility", paper: "Web-Based Adaptive LMS", ground: "Solar Audio & SMS 90% reach", risk: "HIGH (Modality mismatch)", ref: "Reach Survey" },
+          { dim: "Teacher Support", paper: "Digital Continuous Dev (CPD)", ground: "Limited travel stipends for coaching", risk: "HIGH (Coaching deficit)", ref: "Teacher Diagnostic" }
+        ]
+      },
+
+      ZAF: {
+        name: "South Africa",
+        flag: "🇿🇦",
+        headline: "South Africa features world-class macro broadband and high tertiary EdTech innovation, but deep quintile inequality creates two distinct schooling universes in one country.",
+        threads: [
+          {
+            id: "connectivity",
+            title: "⚡ Infrastructure & Connectivity Thread",
+            themeColor: "from-cyan-500 to-blue-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+              title: "Universal DBE Coding & Robotics Mandate",
+              stat: "4IR",
+              statLabel: "National Coding Initiative",
+              narrative: "Department of Basic Education (DBE) action plan mandates robotics and AI curriculum rollout across all 9 provinces.",
+              source: "DBE Action Plan 2024"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+              title: "Stark Quintile Divide: 95% (Q5) vs 22% (Q1-3)",
+              stat: "12×",
+              statLabel: "School Connectivity Inequality",
+              narrative: "Quintile 5 schools boast fiber internet and 1:1 iPad labs; Quintile 1-3 township and rural schools face frequent load shedding and low signal.",
+              source: "ICASA & Provincial DBE Reports"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
+              title: "Physical Theft Fears & Load Shedding Power Drops",
+              stat: "42%",
+              statLabel: "Schools Experiencing Device Theft",
+              narrative: "Teachers in township schools keep digital kits locked in reinforced steel safes due to high burglary risks without on-site night security.",
+              source: "Provincial School Security Audits"
+            }
+          },
+
+          {
+            id: "fiscal",
+            title: "🏛️ Hardware Deployment & The Recurrent Cliff Thread",
+            themeColor: "from-amber-500 to-orange-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+              title: "Heavy Domestic Fiscal Spending (20% of National Budget)",
+              stat: "20%",
+              statLabel: "National Expenditure Share",
+              narrative: "South Africa funds its education system from domestic revenues without heavy foreign aid dependencies.",
+              source: "National Treasury Budget Review"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-orange-500/20 text-orange-300 border-orange-500/40",
+              title: "4.3× Provincial Disparity: Western Cape vs Eastern Cape",
+              stat: "4.3×",
+              statLabel: "Provincial Non-Personnel Spend Gap",
+              narrative: "Gauteng and Western Cape possess sophisticated provincial EdTech procurement units, while rural provinces struggle to replace pit latrines.",
+              source: "Financial and Fiscal Commission"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+              title: "High Maintenance & Insurance Overhead Drains Schools",
+              stat: "34%",
+              statLabel: "Non-Fee School Operating Costs",
+              narrative: "Schools spend excessive discretionary funds replacing stolen wiring and insurance fees rather than software licenses.",
+              source: "School Governing Body Surveys"
+            }
+          },
+
+          {
+            id: "learning",
+            title: "📖 Pedagogy & Foundational Learning Thread",
+            themeColor: "from-emerald-500 to-teal-500",
+            macro: {
+              badge: "Macro Policy · 30,000 ft",
+              badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+              title: "National Early Grade Reading Acceleration",
+              stat: "PIRLS",
+              statLabel: "Reading Benchmark Target",
+              narrative: "Government prioritizes eliminating learning poverty and lifting reading comprehension in 11 official languages.",
+              source: "DBE Reading Strategy"
+            },
+            meso: {
+              badge: "Meso Regional Disparity · 5,000 ft",
+              badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+              title: "Language of Learning & Mother Tongue Digital Gaps",
+              stat: "81%",
+              statLabel: "Grade 4 Learners Below Reading Benchmark",
+              narrative: "PIRLS evaluations reveal 81% of Grade 4 students cannot read for meaning, exposing the disconnect of pushing robotics before literacy.",
+              source: "PIRLS 2021/2023 Benchmarks"
+            },
+            micro: {
+              badge: "Micro Classroom Reality · Ground Level",
+              badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+              title: "Teachers Demanding Mother-Tongue Decodable Readers",
+              stat: "89%",
+              statLabel: "Teachers Prioritizing Reading over 4IR",
+              narrative: "Frontline educators urge policymakers to deploy audio decodable readers in isiZulu, isiXhosa, and Sepedi before investing in expensive AI tools.",
+              source: "Foundation Phase Teacher Diagnostic"
+            }
+          }
+        ],
+        ledger: [
+          { dim: "Broadband Coverage", paper: "Universal High-Speed DBE Conn", ground: "95% (Q5) vs 22% (Q1-3)", risk: "SEVERE (Extreme inequality)", ref: "DBE / ICASA" },
+          { dim: "Hardware Retention", paper: "1:1 Coding & Robotics Kits", ground: "42% Theft / Lockup Rate", risk: "CRITICAL (Security friction)", ref: "Provincial Audit" },
+          { dim: "Power Supply", paper: "Full Electric Grid Delivery", ground: "Load shedding disrupts schedules", risk: "HIGH (Grid instability)", ref: "Eskom Metrics" },
+          { dim: "Learning Focus", paper: "Robotics / 4IR Mastery", ground: "81% PIRLS reading deficit", risk: "SEVERE (Mismatch with basics)", ref: "PIRLS 2023" }
+        ]
+      }
+    };
+
+    let currentCountry = "KEN";
+    let activeZoom = "story"; // 'story', 'macro', 'meso', 'micro'
+    let activeThread = "all"; // 'all', 'connectivity', 'fiscal', 'learning'
+
+    function renderUnifiedView() {
+      const data = CAUSAL_DATA[currentCountry];
+
+      // Update Header & Headline
+      document.getElementById("ad-country-pill").innerText = `${data.flag} ${data.name}`;
+      document.getElementById("ad-headline").innerHTML = data.headline;
+
+      // Filter threads
+      let visibleThreads = data.threads;
+      if (activeThread !== 'all') {
+        visibleThreads = data.threads.filter(t => t.id === activeThread);
+      }
+
+      const container = document.getElementById("narrative-threads-container");
+      container.innerHTML = visibleThreads.map(thread => renderThread(thread)).join('');
+
+      // Reference Views updates
+      updateReferenceViews(data);
+    }
+
+    function renderThread(thread) {
+      // Logic for altitude visibility
+      const showMacro = (activeZoom === 'story' || activeZoom === 'macro');
+      const showMeso = (activeZoom === 'story' || activeZoom === 'meso');
+      const showMicro = (activeZoom === 'story' || activeZoom === 'micro');
+
+      return `
+        <div class="glass-panel glass-panel-glow rounded-2xl p-5 space-y-4 border border-slate-800" id="thread-box-${thread.id}">
+          
+          <!-- THREAD HEADER -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-base p-1.5 rounded-lg bg-slate-800 border border-slate-700">🧵</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">${thread.title}</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Vertical Chain:</span>
+              <div class="flex items-center text-[10px] font-bold gap-1 bg-slate-900/90 px-2 py-0.5 rounded-full border border-slate-800">
+                <span class="${showMacro ? 'text-cyan-400 font-extrabold' : 'text-slate-600'}">Macro</span>
+                <span class="text-slate-600">➔</span>
+                <span class="${showMeso ? 'text-blue-400 font-extrabold' : 'text-slate-600'}">Meso</span>
+                <span class="text-slate-600">➔</span>
+                <span class="${showMicro ? 'text-pink-400 font-extrabold' : 'text-slate-600'}">Micro</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- THE 3 VERTICAL TIERS -->
+          <div class="space-y-3 relative">
+
+            <!-- 1. MACRO TIER (POLICY & BUDGET) -->
+            ${showMacro ? `
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 space-y-2 relative" id="card-${thread.id}-macro">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${thread.macro.badgeColor}">
+                  ${thread.macro.badge}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-slate-400 font-mono">Source: ${thread.macro.source}</span>
+                  ${activeZoom !== 'story' ? `
+                    <button onclick="zoomTo('meso', '${thread.id}')" class="text-[10px] font-bold text-cyan-400 bg-cyan-950/80 hover:bg-cyan-900/80 px-2 py-0.5 rounded border border-cyan-700/60 transition flex items-center gap-1">
+                      <span>🔍 Zoom In to Regional Reality (Meso) ↓</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+                <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
+                  <div class="text-2xl font-black text-cyan-300 font-mono">${thread.macro.stat}</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">${thread.macro.statLabel}</div>
+                </div>
+                <div class="md:col-span-3 text-xs text-slate-300 leading-relaxed">
+                  <div class="font-extrabold text-white text-sm mb-0.5">${thread.macro.title}</div>
+                  <p>${thread.macro.narrative}</p>
+                </div>
+              </div>
+            </div>
+            ` : ''}
+
+            <!-- CONNECTOR LINE (IF STORY MODE) -->
+            ${(activeZoom === 'story') ? `
+            <div class="flex items-center justify-center my-1 text-[11px] font-mono text-slate-500 gap-2">
+              <div class="h-4 w-0.5 bg-gradient-to-b from-cyan-500 to-blue-500"></div>
+              <span>⬇️ Fractures across geographic &amp; county borders</span>
+              <div class="h-4 w-0.5 bg-gradient-to-b from-cyan-500 to-blue-500"></div>
+            </div>
+            ` : ''}
+
+            <!-- 2. MESO TIER (REGIONAL DISPARITY) -->
+            ${showMeso ? `
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-blue-500/30 space-y-2 relative" id="card-${thread.id}-meso">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${thread.meso.badgeColor}">
+                  ${thread.meso.badge}
+                </span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] text-slate-400 font-mono">Source: ${thread.meso.source}</span>
+                  ${activeZoom !== 'story' ? `
+                    <button onclick="zoomTo('macro', '${thread.id}')" class="text-[10px] font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded border border-slate-700 transition flex items-center gap-1">
+                      <span>🔭 Zoom Out (Macro) ↑</span>
+                    </button>
+                    <button onclick="zoomTo('micro', '${thread.id}')" class="text-[10px] font-bold text-pink-400 bg-pink-950/80 hover:bg-pink-900/80 px-2 py-0.5 rounded border border-pink-700/60 transition flex items-center gap-1">
+                      <span>🔍 Zoom In to Classroom (Micro) ↓</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+                <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
+                  <div class="text-2xl font-black text-blue-300 font-mono">${thread.meso.stat}</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">${thread.meso.statLabel}</div>
+                </div>
+                <div class="md:col-span-3 text-xs text-slate-300 leading-relaxed">
+                  <div class="font-extrabold text-white text-sm mb-0.5">${thread.meso.title}</div>
+                  <p>${thread.meso.narrative}</p>
+                </div>
+              </div>
+            </div>
+            ` : ''}
+
+            <!-- CONNECTOR LINE (IF STORY MODE) -->
+            ${(activeZoom === 'story') ? `
+            <div class="flex items-center justify-center my-1 text-[11px] font-mono text-slate-500 gap-2">
+              <div class="h-4 w-0.5 bg-gradient-to-b from-blue-500 to-pink-500"></div>
+              <span>⬇️ Directly impacts frontline teachers on Tuesday morning</span>
+              <div class="h-4 w-0.5 bg-gradient-to-b from-blue-500 to-pink-500"></div>
+            </div>
+            ` : ''}
+
+            <!-- 3. MICRO TIER (CLASSROOM FRONTLINE) -->
+            ${showMicro ? `
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-pink-500/30 space-y-2 relative" id="card-${thread.id}-micro">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${thread.micro.badgeColor}">
+                  ${thread.micro.badge}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-slate-400 font-mono">Source: ${thread.micro.source}</span>
+                  ${activeZoom !== 'story' ? `
+                    <button onclick="zoomTo('meso', '${thread.id}')" class="text-[10px] font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded border border-slate-700 transition flex items-center gap-1">
+                      <span>🔭 Zoom Out (Meso) ↑</span>
+                    </button>
+                    <button onclick="zoomTo('macro', '${thread.id}')" class="text-[10px] font-bold text-cyan-400 bg-cyan-950/80 hover:bg-cyan-900/80 px-2 py-0.5 rounded border border-cyan-700/60 transition flex items-center gap-1">
+                      <span>🏛️ Zoom Out to Policy (Macro) ⇈</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+                <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-center">
+                  <div class="text-2xl font-black text-pink-300 font-mono">${thread.micro.stat}</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">${thread.micro.statLabel}</div>
+                </div>
+                <div class="md:col-span-3 text-xs text-slate-300 leading-relaxed">
+                  <div class="font-extrabold text-white text-sm mb-0.5">${thread.micro.title}</div>
+                  <p>${thread.micro.narrative}</p>
+                </div>
+              </div>
+            </div>
+            ` : ''}
+
+          </div>
+        </div>
+      `;
+    }
+
+    // ZOOM CONTROLLER LOGIC
+    function setZoomMode(mode) {
+      activeZoom = mode;
+      ['story', 'macro', 'meso', 'micro'].forEach(m => {
+        const btn = document.getElementById(`zoom-${m}`);
+        if (m === mode) {
+          btn.className = "zoom-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5";
+        } else {
+          btn.className = "zoom-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200";
+        }
+      });
+      renderUnifiedView();
+    }
+
+    // THREAD FILTER LOGIC
+    function setThreadFilter(threadKey) {
+      activeThread = threadKey;
+      ['all', 'connectivity', 'fiscal', 'learning'].forEach(t => {
+        const btn = document.getElementById(`filter-${t}`);
+        if (t === threadKey) {
+          btn.className = "thread-btn active px-2.5 py-1 rounded-lg text-xs font-bold border border-cyan-500 bg-cyan-950/50 text-cyan-300 shadow-sm";
+        } else {
+          btn.className = "thread-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-700/60 bg-slate-900 text-slate-400 hover:text-slate-200";
+        }
+      });
+      renderUnifiedView();
+    }
+
+    // IN-CARD ZOOM JUMP
+    function zoomTo(level, threadId) {
+      setZoomMode(level);
+      setTimeout(() => {
+        const target = document.getElementById(`card-${threadId}-${level}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target.classList.add('card-highlight');
+          setTimeout(() => target.classList.remove('card-highlight'), 1800);
+        }
+      }, 50);
+    }
+
+    // REFERENCE VIEWS UPDATE
+    function updateReferenceViews(data) {
+      // Concept A Reference
+      document.getElementById("a-headline").innerHTML = data.headline;
+      const aTensions = document.getElementById("a-tensions");
+      aTensions.innerHTML = data.threads.map(t => `
+        <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/60 space-y-1.5 shadow-sm">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">${t.title}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${t.macro.narrative}</p>
+        </div>
+      `).join('');
+
+      // Concept C Reference
+      const cLedgerBody = document.getElementById("c-ledger-body");
+      cLedgerBody.innerHTML = data.ledger.map(row => {
+        let riskBadge = "text-amber-400 bg-amber-950/60 border border-amber-800/60";
+        if (row.risk.includes("CRITICAL") || row.risk.includes("SEVERE")) riskBadge = "text-rose-400 bg-rose-950/60 border border-rose-800/60";
+        if (row.risk.includes("LOW")) riskBadge = "text-emerald-400 bg-emerald-950/60 border border-emerald-800/60";
+        return `
+          <tr class="hover:bg-slate-800/50 transition">
+            <td class="py-3 px-3 font-semibold text-slate-200">${row.dim}</td>
+            <td class="py-3 px-3 text-sky-300">${row.paper}</td>
+            <td class="py-3 px-3 text-pink-300">${row.ground}</td>
+            <td class="py-3 px-3"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${riskBadge}">${row.risk}</span></td>
+            <td class="py-3 px-3 text-slate-400 text-[11px] underline cursor-pointer">${row.ref}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Concept D Reference
+      const dAlt = document.getElementById("d-altitude-content");
+      dAlt.innerHTML = `
+        <div class="text-xs text-slate-300 space-y-2">
+          <p class="font-bold text-white">Current Altitudes Available:</p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-400 font-mono text-[11px]">
+            <li>Macro: National policies and donor grants.</li>
+            <li>Meso: Regional and district distribution disparities.</li>
+            <li>Micro: Teacher out-of-pocket costs and classroom outages.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    // CONCEPT SWITCHING
+    function switchConcept(id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${id}`).classList.add('active');
+
+      const cards = document.querySelectorAll('.concept-card');
+      if (id === 'all') {
+        cards.forEach(c => c.style.display = 'block');
+      } else {
+        cards.forEach(c => c.style.display = 'none');
+        document.getElementById(`concept-${id}`).style.display = 'block';
+      }
+    }
+
+    // COUNTRY SELECT LISTENER
+    document.getElementById("countrySelect").addEventListener("change", function(e) {
+      currentCountry = e.target.value;
+      renderUnifiedView();
+    });
+
+    // INITIAL RENDER
+    renderUnifiedView();
+  </script>
+</body>
+</html>

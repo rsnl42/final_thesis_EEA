@@ -1,0 +1,1247 @@
+{
+  "schemaVersion": "2.1",
+  "mode": "demo",
+  "status": "ok",
+  "generatedAt": "2026-11-29T09:00:51.855843+00:00",
+  "suppressionThreshold": 5,
+  "metadata": {
+    "studyTitle": "Sub-Saharan Africa EdTech Landscape Review (Synthetic Demo \u00b7 N=800)",
+    "totalRespondents": 800,
+    "summaryStats": {
+      "totalRespondents": 800,
+      "totalTeachers": 600,
+      "totalProviders": 120,
+      "totalExperts": 80,
+      "countriesRepresented": 46
+    },
+    "lastUpdated": "2026-11-29T09:00:51.855843+00:00"
+  },
+  "teachers": {
+    "total": 600,
+    "elecByLocation": [
+      {
+        "location": "A major city",
+        "always": 33.3,
+        "mostly": 33.3,
+        "solar": 20.0,
+        "unreliable": 53.3,
+        "none": 5.7,
+        "dont_know": 7.6,
+        "n": 105
+      },
+      {
+        "location": "A smaller town",
+        "always": 9.8,
+        "mostly": 36.0,
+        "solar": 26.2,
+        "unreliable": 62.2,
+        "none": 16.8,
+        "dont_know": 11.2,
+        "n": 214
+      },
+      {
+        "location": "A rural area",
+        "always": 2.8,
+        "mostly": 27.4,
+        "solar": 24.9,
+        "unreliable": 52.3,
+        "none": 40.2,
+        "dont_know": 4.6,
+        "n": 281
+      }
+    ],
+    "internetDist": {
+      "n": 600,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Unreliable",
+          "count": 209,
+          "percentage": 34.8
+        },
+        {
+          "name": "No access",
+          "count": 201,
+          "percentage": 33.5
+        },
+        {
+          "name": "Mostly reliable",
+          "count": 127,
+          "percentage": 21.2
+        },
+        {
+          "name": "Fully reliable",
+          "count": 63,
+          "percentage": 10.5
+        }
+      ]
+    },
+    "connectionSourceDist": {
+      "n": 600,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Teacher personal hotspot (own cost)",
+          "count": 186,
+          "percentage": 31.0
+        },
+        {
+          "name": "No internet available",
+          "count": 100,
+          "percentage": 16.7
+        },
+        {
+          "name": "School-provided connection",
+          "count": 97,
+          "percentage": 16.2
+        },
+        {
+          "name": "Students' own devices/data",
+          "count": 94,
+          "percentage": 15.7
+        },
+        {
+          "name": "Other arrangement",
+          "count": 29,
+          "percentage": 4.8
+        }
+      ]
+    },
+    "workloadDist": {
+      "n": 532,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Adds a little workload",
+          "count": 155,
+          "percentage": 29.1
+        },
+        {
+          "name": "No difference",
+          "count": 140,
+          "percentage": 26.3
+        },
+        {
+          "name": "Reduces workload a little",
+          "count": 104,
+          "percentage": 19.5
+        },
+        {
+          "name": "Adds a lot of workload",
+          "count": 90,
+          "percentage": 16.9
+        },
+        {
+          "name": "Reduces workload a lot",
+          "count": 43,
+          "percentage": 8.1
+        }
+      ]
+    },
+    "quotes": []
+  },
+  "providers": {
+    "total": 120,
+    "offlineDist": {
+      "n": 120,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Partly offline",
+          "count": 42,
+          "percentage": 35.0
+        },
+        {
+          "name": "Fully offline",
+          "count": 40,
+          "percentage": 33.3
+        },
+        {
+          "name": "Needs a connection",
+          "count": 38,
+          "percentage": 31.7
+        }
+      ]
+    },
+    "deviceDist": {
+      "n": 120,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Low-cost smartphone",
+          "count": 42,
+          "percentage": 35.0
+        },
+        {
+          "name": "Tablet or computer",
+          "count": 29,
+          "percentage": 24.2
+        },
+        {
+          "name": "Basic phone",
+          "count": 27,
+          "percentage": 22.5
+        },
+        {
+          "name": "Dedicated device (supplied)",
+          "count": 14,
+          "percentage": 11.7
+        },
+        {
+          "name": "No personal device required",
+          "count": 8,
+          "percentage": 6.7
+        }
+      ]
+    },
+    "handsetPercentage": 57.5,
+    "dataPaymentDist": {
+      "n": 120,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Not applicable",
+          "count": 51,
+          "percentage": 42.5
+        },
+        {
+          "name": "Provider / programme pays",
+          "count": 29,
+          "percentage": 24.2
+        },
+        {
+          "name": "Users pay (personal data cost)",
+          "count": 24,
+          "percentage": 20.0
+        },
+        {
+          "name": "Zero-rated for users",
+          "count": 16,
+          "percentage": 13.3
+        }
+      ]
+    },
+    "evidenceDist": {
+      "n": 120,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Independent evaluation",
+          "count": 47,
+          "percentage": 39.2
+        },
+        {
+          "name": "None yet",
+          "count": 44,
+          "percentage": 36.7
+        },
+        {
+          "name": "RCT / comparison-group study",
+          "count": 42,
+          "percentage": 35.0
+        },
+        {
+          "name": "Provider's own outcome study",
+          "count": 41,
+          "percentage": 34.2
+        },
+        {
+          "name": "Usage & engagement data",
+          "count": 39,
+          "percentage": 32.5
+        },
+        {
+          "name": "User feedback / surveys",
+          "count": 34,
+          "percentage": 28.3
+        },
+        {
+          "name": "Other",
+          "count": 0,
+          "percentage": 0.0
+        }
+      ]
+    }
+  },
+  "experts": {
+    "total": 80,
+    "decisionDriverDist": {
+      "n": 80,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Donors and development agencies",
+          "count": 11,
+          "percentage": 13.8
+        },
+        {
+          "name": "Other",
+          "count": 11,
+          "percentage": 13.8
+        },
+        {
+          "name": "EdTech companies",
+          "count": 10,
+          "percentage": 12.5
+        },
+        {
+          "name": "Regional or local government",
+          "count": 9,
+          "percentage": 11.2
+        },
+        {
+          "name": "MNOs / large tech companies",
+          "count": 9,
+          "percentage": 11.2
+        },
+        {
+          "name": "Parents and households",
+          "count": 8,
+          "percentage": 10.0
+        },
+        {
+          "name": "Schools and head teachers",
+          "count": 7,
+          "percentage": 8.8
+        },
+        {
+          "name": "Other government bodies",
+          "count": 6,
+          "percentage": 7.5
+        },
+        {
+          "name": "NGOs and implementing orgs",
+          "count": 5,
+          "percentage": 6.2
+        },
+        {
+          "name": "Ministry / national agency",
+          "count": 4,
+          "percentage": 5.0
+        }
+      ]
+    },
+    "donorExitDist": {
+      "n": 80,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Programme stops / collapses",
+          "count": 31,
+          "percentage": 38.8
+        },
+        {
+          "name": "Varies widely",
+          "count": 18,
+          "percentage": 22.5
+        },
+        {
+          "name": "Significantly reduced",
+          "count": 14,
+          "percentage": 17.5
+        },
+        {
+          "name": "Taken over by another body",
+          "count": 6,
+          "percentage": 7.5
+        },
+        {
+          "name": "No view / insufficient experience",
+          "count": 6,
+          "percentage": 7.5
+        },
+        {
+          "name": "Absorbed and sustained",
+          "count": 5,
+          "percentage": 6.2
+        }
+      ]
+    },
+    "systemConstraintDist": {
+      "n": 77,
+      "suppressed": false,
+      "items": [
+        {
+          "name": "Language / localisation gaps",
+          "count": 28,
+          "percentage": 36.4
+        },
+        {
+          "name": "No clear mandate",
+          "count": 26,
+          "percentage": 33.8
+        },
+        {
+          "name": "Insufficient funding",
+          "count": 25,
+          "percentage": 32.5
+        },
+        {
+          "name": "Frequent staff turnover",
+          "count": 25,
+          "percentage": 32.5
+        },
+        {
+          "name": "No responsible body",
+          "count": 24,
+          "percentage": 31.2
+        },
+        {
+          "name": "Not a political priority",
+          "count": 24,
+          "percentage": 31.2
+        },
+        {
+          "name": "Other",
+          "count": 24,
+          "percentage": 31.2
+        },
+        {
+          "name": "Lack of technical expertise",
+          "count": 23,
+          "percentage": 29.9
+        },
+        {
+          "name": "Evidence stuck abroad / inaccessible",
+          "count": 17,
+          "percentage": 22.1
+        }
+      ]
+    },
+    "postGrantRiskCount": 45
+  },
+  "countrySignals": {
+    "ZAF": {
+      "iso": "ZAF",
+      "country": "South Africa",
+      "n": 42,
+      "pct": 66.7,
+      "teachers_n": 42,
+      "rural_n": 21,
+      "rural_outage_count": 21,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 20,
+      "personal_data_pct": 47.6,
+      "providers_n": 7,
+      "phone_pct": 71.4,
+      "offline_pct": 14.3,
+      "experts_n": 3,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 66.7
+    },
+    "SLE": {
+      "iso": "SLE",
+      "country": "Sierra Leone",
+      "n": 8,
+      "pct": 50.0,
+      "teachers_n": 8,
+      "rural_n": 4,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 75.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 25.0,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 0.0,
+      "experts_n": 1,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 100.0
+    },
+    "UGA": {
+      "iso": "UGA",
+      "country": "Uganda",
+      "n": 20,
+      "pct": 55.0,
+      "teachers_n": 20,
+      "rural_n": 10,
+      "rural_outage_count": 10,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 6,
+      "personal_data_pct": 30.0,
+      "providers_n": 3,
+      "phone_pct": 100.0,
+      "offline_pct": 33.3,
+      "experts_n": 2,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 50.0
+    },
+    "RWA": {
+      "iso": "RWA",
+      "country": "Rwanda",
+      "n": 25,
+      "pct": 68.0,
+      "teachers_n": 25,
+      "rural_n": 14,
+      "rural_outage_count": 12,
+      "rural_outage_pct": 85.7,
+      "personal_data_count": 9,
+      "personal_data_pct": 36.0,
+      "providers_n": 5,
+      "phone_pct": 60.0,
+      "offline_pct": 60.0,
+      "experts_n": 4,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 50.0
+    },
+    "MWI": {
+      "iso": "MWI",
+      "country": "Malawi",
+      "n": 14,
+      "pct": 57.1,
+      "teachers_n": 14,
+      "rural_n": 4,
+      "rural_outage_count": 4,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 5,
+      "personal_data_pct": 35.7,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 0.0,
+      "experts_n": 2,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 100.0
+    },
+    "TGO": {
+      "iso": "TGO",
+      "country": "Togo",
+      "n": 5,
+      "pct": 40.0,
+      "teachers_n": 5,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 20.0,
+      "providers_n": 4,
+      "phone_pct": 0.0,
+      "offline_pct": 25.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "COD": {
+      "iso": "COD",
+      "country": "Congo, Dem. Rep.",
+      "n": 25,
+      "pct": 56.0,
+      "teachers_n": 25,
+      "rural_n": 14,
+      "rural_outage_count": 12,
+      "rural_outage_pct": 85.7,
+      "personal_data_count": 5,
+      "personal_data_pct": 20.0,
+      "providers_n": 5,
+      "phone_pct": 40.0,
+      "offline_pct": 20.0,
+      "experts_n": 3,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 33.3
+    },
+    "MOZ": {
+      "iso": "MOZ",
+      "country": "Mozambique",
+      "n": 17,
+      "pct": 35.3,
+      "teachers_n": 17,
+      "rural_n": 6,
+      "rural_outage_count": 6,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 6,
+      "personal_data_pct": 35.3,
+      "providers_n": 3,
+      "phone_pct": 33.3,
+      "offline_pct": 33.3,
+      "experts_n": 2,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 50.0
+    },
+    "ZMB": {
+      "iso": "ZMB",
+      "country": "Zambia",
+      "n": 24,
+      "pct": 50.0,
+      "teachers_n": 24,
+      "rural_n": 12,
+      "rural_outage_count": 11,
+      "rural_outage_pct": 91.7,
+      "personal_data_count": 10,
+      "personal_data_pct": 41.7,
+      "providers_n": 5,
+      "phone_pct": 40.0,
+      "offline_pct": 20.0,
+      "experts_n": 2,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 100.0
+    },
+    "CIV": {
+      "iso": "CIV",
+      "country": "Cote d'Ivoire",
+      "n": 21,
+      "pct": 52.4,
+      "teachers_n": 21,
+      "rural_n": 8,
+      "rural_outage_count": 6,
+      "rural_outage_pct": 75.0,
+      "personal_data_count": 9,
+      "personal_data_pct": 42.9,
+      "providers_n": 4,
+      "phone_pct": 100.0,
+      "offline_pct": 0.0,
+      "experts_n": 5,
+      "donor_risk_count": 3,
+      "donor_risk_pct": 60.0
+    },
+    "KEN": {
+      "iso": "KEN",
+      "country": "Kenya",
+      "n": 55,
+      "pct": 63.6,
+      "teachers_n": 55,
+      "rural_n": 18,
+      "rural_outage_count": 16,
+      "rural_outage_pct": 88.9,
+      "personal_data_count": 20,
+      "personal_data_pct": 36.4,
+      "providers_n": 8,
+      "phone_pct": 37.5,
+      "offline_pct": 62.5,
+      "experts_n": 5,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 40.0
+    },
+    "NGA": {
+      "iso": "NGA",
+      "country": "Nigeria",
+      "n": 54,
+      "pct": 59.3,
+      "teachers_n": 54,
+      "rural_n": 28,
+      "rural_outage_count": 27,
+      "rural_outage_pct": 96.4,
+      "personal_data_count": 11,
+      "personal_data_pct": 20.4,
+      "providers_n": 5,
+      "phone_pct": 60.0,
+      "offline_pct": 60.0,
+      "experts_n": 8,
+      "donor_risk_count": 5,
+      "donor_risk_pct": 62.5
+    },
+    "ETH": {
+      "iso": "ETH",
+      "country": "Ethiopia",
+      "n": 25,
+      "pct": 64.0,
+      "teachers_n": 25,
+      "rural_n": 14,
+      "rural_outage_count": 12,
+      "rural_outage_pct": 85.7,
+      "personal_data_count": 7,
+      "personal_data_pct": 28.0,
+      "providers_n": 8,
+      "phone_pct": 62.5,
+      "offline_pct": 25.0,
+      "experts_n": 2,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 100.0
+    },
+    "GHA": {
+      "iso": "GHA",
+      "country": "Ghana",
+      "n": 26,
+      "pct": 53.8,
+      "teachers_n": 26,
+      "rural_n": 14,
+      "rural_outage_count": 12,
+      "rural_outage_pct": 85.7,
+      "personal_data_count": 7,
+      "personal_data_pct": 26.9,
+      "providers_n": 9,
+      "phone_pct": 77.8,
+      "offline_pct": 22.2,
+      "experts_n": 3,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 66.7
+    },
+    "GIN": {
+      "iso": "GIN",
+      "country": "Guinea",
+      "n": 9,
+      "pct": 44.4,
+      "teachers_n": 9,
+      "rural_n": 4,
+      "rural_outage_count": 4,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 33.3,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "LSO": {
+      "iso": "LSO",
+      "country": "Lesotho",
+      "n": 5,
+      "pct": 80.0,
+      "teachers_n": 5,
+      "rural_n": 5,
+      "rural_outage_count": 5,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 20.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "ZWE": {
+      "iso": "ZWE",
+      "country": "Zimbabwe",
+      "n": 9,
+      "pct": 66.7,
+      "teachers_n": 9,
+      "rural_n": 4,
+      "rural_outage_count": 4,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 22.2,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 100.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "SEN": {
+      "iso": "SEN",
+      "country": "Senegal",
+      "n": 23,
+      "pct": 56.5,
+      "teachers_n": 23,
+      "rural_n": 9,
+      "rural_outage_count": 9,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 5,
+      "personal_data_pct": 21.7,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 0.0,
+      "experts_n": 3,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 33.3
+    },
+    "AGO": {
+      "iso": "AGO",
+      "country": "Angola",
+      "n": 10,
+      "pct": 70.0,
+      "teachers_n": 10,
+      "rural_n": 5,
+      "rural_outage_count": 5,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 5,
+      "personal_data_pct": 50.0,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 0.0,
+      "experts_n": 1,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 100.0
+    },
+    "SOM": {
+      "iso": "SOM",
+      "country": "Somalia, Fed. Rep.",
+      "n": 2,
+      "pct": 100.0,
+      "teachers_n": 2,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "BEN": {
+      "iso": "BEN",
+      "country": "Benin",
+      "n": 10,
+      "pct": 40.0,
+      "teachers_n": 10,
+      "rural_n": 5,
+      "rural_outage_count": 5,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 30.0,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "CMR": {
+      "iso": "CMR",
+      "country": "Cameroon",
+      "n": 16,
+      "pct": 62.5,
+      "teachers_n": 16,
+      "rural_n": 8,
+      "rural_outage_count": 8,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 18.8,
+      "providers_n": 8,
+      "phone_pct": 50.0,
+      "offline_pct": 50.0,
+      "experts_n": 3,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 66.7
+    },
+    "MDG": {
+      "iso": "MDG",
+      "country": "Madagascar",
+      "n": 16,
+      "pct": 50.0,
+      "teachers_n": 16,
+      "rural_n": 7,
+      "rural_outage_count": 7,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 18.8,
+      "providers_n": 2,
+      "phone_pct": 100.0,
+      "offline_pct": 50.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "MLI": {
+      "iso": "MLI",
+      "country": "Mali",
+      "n": 7,
+      "pct": 42.9,
+      "teachers_n": 7,
+      "rural_n": 0,
+      "rural_outage_count": 0,
+      "rural_outage_pct": 57.1,
+      "personal_data_count": 3,
+      "personal_data_pct": 42.9,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 0.0,
+      "experts_n": 2,
+      "donor_risk_count": 0,
+      "donor_risk_pct": 0.0
+    },
+    "BFA": {
+      "iso": "BFA",
+      "country": "Burkina Faso",
+      "n": 8,
+      "pct": 50.0,
+      "teachers_n": 8,
+      "rural_n": 3,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 37.5,
+      "providers_n": 3,
+      "phone_pct": 33.3,
+      "offline_pct": 33.3,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "BWA": {
+      "iso": "BWA",
+      "country": "Botswana",
+      "n": 6,
+      "pct": 100.0,
+      "teachers_n": 6,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 3,
+      "personal_data_pct": 50.0,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 50.0,
+      "experts_n": 2,
+      "donor_risk_count": 0,
+      "donor_risk_pct": 0.0
+    },
+    "TZA": {
+      "iso": "TZA",
+      "country": "Tanzania",
+      "n": 29,
+      "pct": 65.5,
+      "teachers_n": 29,
+      "rural_n": 14,
+      "rural_outage_count": 13,
+      "rural_outage_pct": 92.9,
+      "personal_data_count": 9,
+      "personal_data_pct": 31.0,
+      "providers_n": 6,
+      "phone_pct": 50.0,
+      "offline_pct": 50.0,
+      "experts_n": 6,
+      "donor_risk_count": 4,
+      "donor_risk_pct": 66.7
+    },
+    "ERI": {
+      "iso": "ERI",
+      "country": "Eritrea",
+      "n": 4,
+      "pct": 50.0,
+      "teachers_n": 4,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "GAB": {
+      "iso": "GAB",
+      "country": "Gabon",
+      "n": 12,
+      "pct": 66.7,
+      "teachers_n": 12,
+      "rural_n": 4,
+      "rural_outage_count": 4,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 8.3,
+      "providers_n": 2,
+      "phone_pct": 100.0,
+      "offline_pct": 50.0,
+      "experts_n": 3,
+      "donor_risk_count": 0,
+      "donor_risk_pct": 0.0
+    },
+    "MUS": {
+      "iso": "MUS",
+      "country": "Mauritius",
+      "n": 15,
+      "pct": 40.0,
+      "teachers_n": 15,
+      "rural_n": 8,
+      "rural_outage_count": 8,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 7,
+      "personal_data_pct": 46.7,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 100.0,
+      "experts_n": 2,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 100.0
+    },
+    "COM": {
+      "iso": "COM",
+      "country": "Comoros",
+      "n": 5,
+      "pct": 60.0,
+      "teachers_n": 5,
+      "rural_n": 1,
+      "rural_outage_count": 0,
+      "rural_outage_pct": 0.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 40.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "NER": {
+      "iso": "NER",
+      "country": "Niger",
+      "n": 10,
+      "pct": 60.0,
+      "teachers_n": 10,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 4,
+      "personal_data_pct": 40.0,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 100.0,
+      "experts_n": 2,
+      "donor_risk_count": 0,
+      "donor_risk_pct": 0.0
+    },
+    "LBR": {
+      "iso": "LBR",
+      "country": "Liberia",
+      "n": 4,
+      "pct": 100.0,
+      "teachers_n": 4,
+      "rural_n": 0,
+      "rural_outage_count": 0,
+      "rural_outage_pct": 75.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 50.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "MRT": {
+      "iso": "MRT",
+      "country": "Mauritania",
+      "n": 6,
+      "pct": 83.3,
+      "teachers_n": 6,
+      "rural_n": 3,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 16.7,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 0.0,
+      "experts_n": 3,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 33.3
+    },
+    "TCD": {
+      "iso": "TCD",
+      "country": "Chad",
+      "n": 6,
+      "pct": 33.3,
+      "teachers_n": 6,
+      "rural_n": 4,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 75.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 16.7,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 100.0,
+      "experts_n": 1,
+      "donor_risk_count": 0,
+      "donor_risk_pct": 0.0
+    },
+    "BDI": {
+      "iso": "BDI",
+      "country": "Burundi",
+      "n": 2,
+      "pct": 50.0,
+      "teachers_n": 2,
+      "rural_n": 1,
+      "rural_outage_count": 0,
+      "rural_outage_pct": 0.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": 2,
+      "phone_pct": 100.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "SDN": {
+      "iso": "SDN",
+      "country": "Sudan",
+      "n": 2,
+      "pct": 100.0,
+      "teachers_n": 2,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "COG": {
+      "iso": "COG",
+      "country": "Congo, Rep.",
+      "n": 4,
+      "pct": 50.0,
+      "teachers_n": 4,
+      "rural_n": 3,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 50.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "SWZ": {
+      "iso": "SWZ",
+      "country": "Eswatini",
+      "n": 3,
+      "pct": 33.3,
+      "teachers_n": 3,
+      "rural_n": 3,
+      "rural_outage_count": 3,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 66.7,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "SYC": {
+      "iso": "SYC",
+      "country": "Seychelles",
+      "n": 3,
+      "pct": 66.7,
+      "teachers_n": 3,
+      "rural_n": 1,
+      "rural_outage_count": 1,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 2,
+      "personal_data_pct": 66.7,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 100.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "NAM": {
+      "iso": "NAM",
+      "country": "Namibia",
+      "n": 2,
+      "pct": 50.0,
+      "teachers_n": 2,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": 2,
+      "donor_risk_count": 2,
+      "donor_risk_pct": 100.0
+    },
+    "CPV": {
+      "iso": "CPV",
+      "country": "Cabo Verde",
+      "n": 2,
+      "pct": 50.0,
+      "teachers_n": 2,
+      "rural_n": 1,
+      "rural_outage_count": 1,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": null,
+      "phone_pct": null,
+      "offline_pct": null,
+      "experts_n": 4,
+      "donor_risk_count": 3,
+      "donor_risk_pct": 75.0
+    },
+    "SSD": {
+      "iso": "SSD",
+      "country": "South Sudan",
+      "n": 3,
+      "pct": 33.3,
+      "teachers_n": 3,
+      "rural_n": 2,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 33.3,
+      "providers_n": 2,
+      "phone_pct": 100.0,
+      "offline_pct": 0.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "GNQ": {
+      "iso": "GNQ",
+      "country": "Equatorial Guinea",
+      "n": 2,
+      "pct": 100.0,
+      "teachers_n": 2,
+      "rural_n": 2,
+      "rural_outage_count": 1,
+      "rural_outage_pct": 50.0,
+      "personal_data_count": 0,
+      "personal_data_pct": 0.0,
+      "providers_n": 2,
+      "phone_pct": 50.0,
+      "offline_pct": 50.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    },
+    "CAF": {
+      "iso": "CAF",
+      "country": "Central African Republic",
+      "n": 3,
+      "pct": 100.0,
+      "teachers_n": 3,
+      "rural_n": 3,
+      "rural_outage_count": 2,
+      "rural_outage_pct": 66.7,
+      "personal_data_count": 1,
+      "personal_data_pct": 33.3,
+      "providers_n": 1,
+      "phone_pct": 0.0,
+      "offline_pct": 0.0,
+      "experts_n": 1,
+      "donor_risk_count": 1,
+      "donor_risk_pct": 100.0
+    },
+    "GMB": {
+      "iso": "GMB",
+      "country": "Gambia, The",
+      "n": 1,
+      "pct": 100.0,
+      "teachers_n": 1,
+      "rural_n": 0,
+      "rural_outage_count": 0,
+      "rural_outage_pct": 100.0,
+      "personal_data_count": 1,
+      "personal_data_pct": 100.0,
+      "providers_n": 1,
+      "phone_pct": 100.0,
+      "offline_pct": 100.0,
+      "experts_n": null,
+      "donor_risk_count": null,
+      "donor_risk_pct": null
+    }
+  },
+  "followup": {
+    "total": 0,
+    "suppressed": true
+  }
+}
