@@ -583,6 +583,29 @@ def load_country_profiles_context(
     return context
 
 
+def load_uis_context(uis_latest_path: Path = Path("data/uis/uis_latest.csv")) -> dict[str, dict]:
+    """Load latest UNESCO UIS budget indicators (XGOVEXP.IMF, XGDP.FSGOV) as recency-guard fallback."""
+    context: dict[str, dict] = {}
+    if not uis_latest_path.exists():
+        return context
+    with open(uis_latest_path, "r", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            iso3 = r.get("ISO3", "").strip().upper()
+            ind = r.get("indicatorId", "").strip()
+            if not iso3 or ind not in ("XGOVEXP.IMF", "XGDP.FSGOV"):
+                continue
+            entry = context.setdefault(iso3, {})
+            val = round(float(r["value"]), 2) if r.get("value") not in (None, "") else None
+            yr = int(float(r["year"])) if r.get("year") else None
+            if ind == "XGOVEXP.IMF":
+                entry["uis_edu_pct_budget"] = val
+                entry["uis_edu_budget_year"] = yr
+            elif ind == "XGDP.FSGOV":
+                entry["uis_edu_pct_gdp"] = val
+                entry["uis_edu_gdp_year"] = yr
+    return context
+
+
 # --------------------------------------------------------------------------
 # Dual-Gatekeeping & "The Digital Recurrent Cliff" Synthesis
 # --------------------------------------------------------------------------
@@ -591,8 +614,10 @@ def synthesize_macro_fiscal(
     imf_data: dict[str, Any],
     iati_data: dict[str, Any],
     wb_context: dict[str, Any],
+    uis_context: dict[str, dict] | None = None,
 ) -> dict[str, Any]:
     ecosystem_countries: dict[str, dict] = {}
+    uis_context = uis_context or {}
 
     for iso3, meta in target_countries.items():
         name = meta["name"]
@@ -600,18 +625,44 @@ def synthesize_macro_fiscal(
         imf = imf_data.get(iso3, {})
         iati = iati_data.get(iso3, {})
         wb = wb_context.get(iso3, {})
+        uis = uis_context.get(iso3, {})
 
         has_imf = imf.get("has_imf_data", False)
         latest_imf = imf.get("latest_indicators", {})
+        imf_yr = imf.get("latest_year") or 0
+        cofog_is_recent = (
+            has_imf
+            and latest_imf.get("education_pct_budget") is not None
+            and imf_yr >= 2020
+        )
 
-        if has_imf and latest_imf.get("education_pct_budget") is not None:
+        if cofog_is_recent:
             edu_budget_pct = latest_imf.get("education_pct_budget")
             edu_gdp_pct = latest_imf.get("education_pct_gdp")
-            edu_src = f"IMF STA GFS ({imf.get('sector_used')}, {imf.get('latest_year')})"
+            edu_src = f"IMF STA GFS ({imf.get('sector_used')}, {imf_yr})"
+            edu_is_fallback = False
+            edu_fallback_reason = None
+        elif uis.get("uis_edu_pct_budget") is not None:
+            edu_budget_pct = uis.get("uis_edu_pct_budget")
+            edu_gdp_pct = uis.get("uis_edu_pct_gdp") or wb.get("wb_education_pct_gdp")
+            uis_yr = uis.get("uis_edu_budget_year")
+            if has_imf and imf_yr and imf_yr < 2020:
+                edu_src = f"UNESCO UIS ({uis_yr})* [Fallback: COFOG {imf_yr} < 2020]"
+                edu_fallback_reason = f"IMF COFOG latest ({imf_yr}) is pre-2020; substituted UNESCO UIS ({uis_yr})."
+            else:
+                edu_src = f"UNESCO UIS ({uis_yr})* [Fallback: No COFOG]"
+                edu_fallback_reason = f"IMF COFOG unavailable; substituted UNESCO UIS ({uis_yr})."
+            edu_is_fallback = True
         else:
             edu_budget_pct = wb.get("wb_education_pct_budget")
             edu_gdp_pct = wb.get("wb_education_pct_gdp")
-            edu_src = "World Bank / UNESCO UIS Benchmark"
+            if has_imf and imf_yr and imf_yr < 2020:
+                edu_src = f"World Bank / UIS Benchmark* [Fallback: COFOG {imf_yr} < 2020]"
+                edu_fallback_reason = f"IMF COFOG latest ({imf_yr}) is pre-2020; substituted World Bank / UIS."
+            else:
+                edu_src = "World Bank / UNESCO UIS Benchmark* [Fallback: No COFOG]"
+                edu_fallback_reason = "IMF COFOG unavailable; substituted World Bank / UIS."
+            edu_is_fallback = True
 
         comm_budget_pct = latest_imf.get("communication_pct_budget") if has_imf else None
         comm_gdp_pct = latest_imf.get("communication_pct_gdp") if has_imf else None
@@ -657,6 +708,8 @@ def synthesize_macro_fiscal(
             "domestic_fiscal": {
                 "source": edu_src,
                 "has_imf_cofog": has_imf,
+                "education_is_fallback": edu_is_fallback,
+                "education_fallback_reason": edu_fallback_reason,
                 "education_pct_budget": edu_budget_pct,
                 "education_pct_gdp": edu_gdp_pct,
                 "communication_pct_budget": comm_budget_pct,
@@ -823,9 +876,10 @@ def main(argv: list[str] | None = None) -> int:
         iati_tx_rows, target_countries, since_year=args.since, until_year=args.until
     )
     context_processed = load_country_profiles_context(profiles_rows, target_countries)
+    uis_context = load_uis_context()
 
     dataset = synthesize_macro_fiscal(
-        target_countries, imf_processed, iati_processed, context_processed
+        target_countries, imf_processed, iati_processed, context_processed, uis_context
     )
 
     args.out_json.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,55 @@
+name: Quarterly DHS Household Access Fetch
+
+on:
+  schedule:
+    # Runs at 05:00 UTC on the 1st of Jan, Apr, Jul, Oct (quarterly)
+    - cron: '0 5 1 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Country scope: ssa (all Sub-Saharan Africa) or focus (7 pilot economies)'
+        required: false
+        default: 'ssa'
+        type: choice
+        options:
+          - ssa
+          - focus
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-dhs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pandas requests
+
+      - name: Fetch DHS Household Access Indicators
+        run: |
+          if [ "${{ github.event.inputs.scope }}" = "focus" ]; then
+            python scripts/fetch_dhs.py --outdir data/dhs
+          else
+            python scripts/fetch_dhs.py --ssa --outdir data/dhs
+          fi
+
+      - name: Commit Updated DHS Data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "DHS Sync Bot"
+          git add data/dhs/
+          if git diff --staged --quiet; then
+            echo "No new DHS survey releases — already up to date."
+          else
+            git commit -m "data(dhs): quarterly DHS household access update — $(date -u '+%Y-%m-%d') [skip ci]"
+            git push
+          fi

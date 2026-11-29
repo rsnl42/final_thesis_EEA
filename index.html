@@ -4381,6 +4381,7 @@
 
   <!-- Interactive JavaScript Controller -->
   <script src="./data/processed/macro_fiscal_data.js"></script>
+  <script src="./data/processed/trends_data.js"></script>
   <script>
     // Embedded Living DPG Registry Data (Synced with data/resources_registry.json)
     const DPG_REGISTRY = [
@@ -5701,7 +5702,15 @@
       }
 
       const eduBudgetEl = document.getElementById('lens4-edu-budget');
-      if (eduBudgetEl) eduBudgetEl.textContent = dom.education_pct_budget != null ? `${dom.education_pct_budget}%` : 'N/A';
+      if (eduBudgetEl) {
+        if (dom.education_pct_budget != null) {
+          const star = dom.education_is_fallback ? '<sup class="text-amber-600 font-bold ml-0.5" title="' + (dom.education_fallback_reason || 'Fallback source') + '">*</sup>' : '';
+          const spark = typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'uis', 'XGOVEXP.IMF', '#2563eb') : '';
+          eduBudgetEl.innerHTML = `<span class="inline-flex items-center gap-1.5 cursor-pointer hover:opacity-80" onclick="openTrendModal('${iso}', 'uis', 'XGOVEXP.IMF', 'Education Budget Share (% of Gov Expenditure)')">${dom.education_pct_budget}%${star}${spark}</span>`;
+        } else {
+          eduBudgetEl.textContent = 'N/A';
+        }
+      }
 
       const commBudgetEl = document.getElementById('lens4-comm-budget');
       if (commBudgetEl) commBudgetEl.textContent = dom.communication_pct_budget != null ? `${dom.communication_pct_budget}%` : 'Unreported';
@@ -5798,7 +5807,13 @@
           const isGood = r.edu_pct_budget >= 15.0;
           const colClass = isGood ? 'text-emerald-700' : 'text-rose-700';
           const tag = isGood ? '✓ Benchmark' : '⚠ Below 15%';
-          eduB = `<span class="${colClass} font-bold">${r.edu_pct_budget}%</span> <span class="text-[9px] font-mono text-slate-400 block">${tag}</span>`;
+          const domEntry = MACRO_FISCAL_DATA.countries?.[r.iso3]?.domestic_fiscal;
+          const isFb = domEntry?.education_is_fallback;
+          const fbReason = domEntry?.education_fallback_reason || '';
+          const starHtml = isFb ? `<sup class="text-amber-600 font-bold ml-0.5 cursor-help" title="${fbReason}">*</sup>` : '';
+          const fbTag = isFb ? `<span class="text-[9px] font-mono text-amber-700 block">*UIS fallback</span>` : '';
+          const spark = typeof renderMicroSparkline === 'function' ? renderMicroSparkline(r.iso3, 'uis', 'XGOVEXP.IMF', isGood ? '#047857' : '#be123c') : '';
+          eduB = `<span class="inline-flex items-center gap-1.5 cursor-pointer" onclick="event.stopPropagation(); openTrendModal('${r.iso3}', 'uis', 'XGOVEXP.IMF', 'Education Budget Share (% of Gov)')"><span class="${colClass} font-bold">${r.edu_pct_budget}%${starHtml}</span>${spark}</span> <span class="text-[9px] font-mono text-slate-400 block">${tag}</span>${fbTag}`;
         }
 
         const commB = r.comm_pct_budget != null ? `<span class="text-slate-700 font-semibold">${r.comm_pct_budget}%</span>` : '<span class="text-slate-400 italic text-[11px]">Unreported</span>';
@@ -6363,15 +6378,22 @@
         if (Number.isFinite(mc.rural_electricity_pct)) c.elec = mc.rural_electricity_pct.toFixed(1) + '%';
         if (Number.isFinite(mc.fixed_broadband_per100)) c.bb = mc.fixed_broadband_per100.toFixed(1);
 
-        // COFOG primary, WB/UIS fallback
-        if (dom?.has_imf_cofog && Number.isFinite(dom.education_pct_budget)) {
+        // COFOG primary (only when >= 2020), UIS/WB fallback otherwise
+        if (dom?.has_imf_cofog && !dom?.education_is_fallback && Number.isFinite(dom.education_pct_budget)) {
           c.edbudget = dom.education_pct_budget.toFixed(1) + '%';
           c.edbudgetSource = dom.source || 'IMF STA GFS COFOG';
           c.edbudgetIsFallback = false;
+          c.edbudgetFallbackReason = null;
+        } else if (Number.isFinite(dom?.education_pct_budget)) {
+          c.edbudget = dom.education_pct_budget.toFixed(1) + '%';
+          c.edbudgetSource = dom.source || 'UNESCO UIS / WB*';
+          c.edbudgetIsFallback = true;
+          c.edbudgetFallbackReason = dom.education_fallback_reason || 'Fallback to UIS/WB due to missing or pre-2020 COFOG';
         } else if (Number.isFinite(mc.wb_education_pct_budget)) {
           c.edbudget = mc.wb_education_pct_budget.toFixed(1) + '%';
-          c.edbudgetSource = 'WB / UNESCO UIS (COFOG unavailable)';
+          c.edbudgetSource = 'WB / UNESCO UIS* (COFOG unavailable)';
           c.edbudgetIsFallback = true;
+          c.edbudgetFallbackReason = 'COFOG unavailable; using WB/UIS';
         }
         c.edbudgetWb = Number.isFinite(mc.wb_education_pct_budget) ? mc.wb_education_pct_budget.toFixed(1) + '%' : null;
 
@@ -6380,6 +6402,171 @@
         }
       });
     })();
+
+    // Hydrate DHS (modAccess + Urban/Rural) & Direct UIS (PTR, School Electricity) from window.TRENDS_DATA
+    (function hydrateCountryDataFromTrends() {
+      if (typeof window === 'undefined' || !window.TRENDS_DATA?.countries) return;
+      Object.keys(countryData).forEach(iso => {
+        const t = window.TRENDS_DATA.countries[iso];
+        if (!t) return;
+        const c = countryData[iso];
+        const dd = c.deepDive || {};
+        const dhs = t.dhs || {};
+        const uis = t.uis || {};
+
+        // 1. DHS Household Hardware Baseline (Phone · Radio · TV) for Total, Urban, Rural
+        if (dhs.mobile_phone && dhs.radio && dhs.television) {
+          c.dhsSurveyYear = dhs.mobile_phone.latest_year;
+          c.dhsSurveyId = dhs.mobile_phone.survey_id;
+          const fmtMod = (seg) => {
+            const p = dhs.mobile_phone[seg];
+            const r = dhs.radio[seg];
+            const tv = dhs.television[seg];
+            if (p == null || r == null || tv == null) return null;
+            return `Phone: ${Math.round(p)}% · Radio: ${Math.round(r)}% · TV: ${Math.round(tv)}%`;
+          };
+          const natMod = fmtMod('total');
+          if (natMod && dd.lens3) dd.lens3.modAccess = natMod;
+          ['r9', 'r10'].forEach(rnd => {
+            const grp = dd.demographics?.[rnd];
+            if (!grp) return;
+            if (grp.national && natMod) grp.national.modAccess = natMod;
+            const urbMod = fmtMod('urban');
+            if (grp.urban && urbMod) grp.urban.modAccess = urbMod;
+            const rurMod = fmtMod('rural');
+            if (grp.rural && rurMod) grp.rural.modAccess = rurMod;
+          });
+        }
+
+        // 2. Direct UIS Primary PTR (PTRHC.1, 2021-2025)
+        if (uis['PTRHC.1'] && Number.isFinite(uis['PTRHC.1'].latest_value)) {
+          const ptrVal = uis['PTRHC.1'].latest_value.toFixed(1);
+          c.ptr = ptrVal;
+          c.ptrYear = uis['PTRHC.1'].latest_year;
+          if (dd.lens2) dd.lens2.ptr = `${ptrVal}:1`;
+          ['r9', 'r10'].forEach(rnd => {
+            if (dd.demographics?.[rnd]?.national) dd.demographics[rnd].national.tchPtr = `${ptrVal}:1`;
+          });
+        }
+
+        // 3. Direct UIS School Electricity (SCHBSP.1.WELEC) or DHS Household Electricity Proxy for NGA
+        if (uis['SCHBSP.1.WELEC'] && Number.isFinite(uis['SCHBSP.1.WELEC'].latest_value)) {
+          const eVal = uis['SCHBSP.1.WELEC'].latest_value.toFixed(1) + '%';
+          c.elecYear = uis['SCHBSP.1.WELEC'].latest_year;
+          c.elecIsProxy = false;
+          if (dd.lens4) dd.lens4.schoolPower = `${eVal} (UIS ${c.elecYear})`;
+          ['r9', 'r10'].forEach(rnd => {
+            if (dd.demographics?.[rnd]?.national) dd.demographics[rnd].national.polElec = eVal;
+          });
+        } else if (dhs.electricity && Number.isFinite(dhs.electricity.total)) {
+          const eVal = dhs.electricity.total.toFixed(1) + '%';
+          c.elecYear = dhs.electricity.latest_year;
+          c.elecIsProxy = true;
+          if (dd.lens4) dd.lens4.schoolPower = `${eVal} (DHS HH Proxy* ${c.elecYear})`;
+          ['r9', 'r10'].forEach(rnd => {
+            if (dd.demographics?.[rnd]?.national) dd.demographics[rnd].national.polElec = `${eVal}*`;
+            if (dd.demographics?.[rnd]?.urban && dhs.electricity.urban != null) dd.demographics[rnd].urban.polElec = `${dhs.electricity.urban.toFixed(1)}%*`;
+            if (dd.demographics?.[rnd]?.rural && dhs.electricity.rural != null) dd.demographics[rnd].rural.polElec = `${dhs.electricity.rural.toFixed(1)}%*`;
+          });
+        }
+      });
+    })();
+
+    // Option A: Inline micro-sparkline + click-to-expand 10-year trend modal
+    function renderMicroSparkline(iso, sourceType, key, strokeColor = '#2563eb') {
+      const t = window.TRENDS_DATA?.countries?.[iso];
+      const rawSeries = t?.[sourceType]?.[key]?.series;
+      if (!rawSeries || rawSeries.length < 2) return '';
+      const pts = rawSeries.map(d => ({
+        y: d.y,
+        v: sourceType === 'dhs' ? (d.total ?? d.rural ?? d.urban) : d.v
+      })).filter(d => Number.isFinite(d.v));
+      if (pts.length < 2) return '';
+      const w = 56, h = 18, pad = 2;
+      const minV = Math.min(...pts.map(p => p.v));
+      const maxV = Math.max(...pts.map(p => p.v));
+      const spanV = maxV - minV || 1;
+      const coords = pts.map((p, idx) => {
+        const x = pad + (idx / (pts.length - 1)) * (w - 2 * pad);
+        const y = h - pad - ((p.v - minV) / spanV) * (h - 2 * pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const last = coords[coords.length - 1].split(',');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block align-middle shrink-0" aria-label="10-year trend"><polyline fill="none" stroke="${strokeColor}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" /><circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${strokeColor}" /></svg>`;
+    }
+
+    function openTrendModal(iso, sourceType, key, title) {
+      const t = window.TRENDS_DATA?.countries?.[iso];
+      const item = t?.[sourceType]?.[key];
+      if (!item || !item.series || !item.series.length) return;
+      let modal = document.getElementById('trend-drawer-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'trend-drawer-modal';
+        modal.className = 'fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4';
+        modal.onclick = (e) => { if (e.target === modal) modal.classList.add('hidden'); };
+        document.body.appendChild(modal);
+      }
+      const cName = countryData[iso]?.name || iso;
+      const series = item.series;
+      const isDhs = sourceType === 'dhs';
+      const vals = series.flatMap(d => isDhs ? [d.total, d.urban, d.rural].filter(Number.isFinite) : [d.v]).filter(Number.isFinite);
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const padV = (maxV - minV) * 0.12 || 2;
+      const yMin = Math.max(0, minV - padV);
+      const yMax = maxV + padV;
+      const W = 480, H = 190, L = 42, R = 16, T = 16, B = 28;
+      const toX = (idx) => L + (series.length > 1 ? (idx / (series.length - 1)) * (W - L - R) : (W - L - R) / 2);
+      const toY = (v) => H - B - ((v - yMin) / ((yMax - yMin) || 1)) * (H - T - B);
+
+      const makeLine = (field, color, dash = '') => {
+        const valid = series.map((d, idx) => ({ idx, y: d.y, v: d[field] })).filter(p => Number.isFinite(p.v));
+        if (!valid.length) return '';
+        const pts = valid.map(p => `${toX(p.idx).toFixed(1)},${toY(p.v).toFixed(1)}`).join(' ');
+        const dots = valid.map(p => `<circle cx="${toX(p.idx).toFixed(1)}" cy="${toY(p.v).toFixed(1)}" r="3.2" fill="${color}"><title>${p.y}: ${p.v}</title></circle>`).join('');
+        return `<polyline fill="none" stroke="${color}" stroke-width="2.2" ${dash ? `stroke-dasharray="${dash}"` : ''} points="${pts}" />${dots}`;
+      };
+
+      const linesSvg = isDhs
+        ? `${makeLine('urban', '#2563eb')}${makeLine('total', '#0f172a', '4 3')}${makeLine('rural', '#e11d48')}`
+        : makeLine('v', '#2563eb');
+
+      const xLabels = series.map((d, idx) => (idx === 0 || idx === series.length - 1 || idx % Math.max(1, Math.floor(series.length / 5)) === 0)
+        ? `<text x="${toX(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${d.y}</text>`
+        : '').join('');
+
+      const disclaimer = (sourceType === 'uis' && key === 'XGOVEXP.IMF' && countryData[iso]?.edbudgetIsFallback)
+        ? `<div class="mt-2 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900"><strong>*Fallback Disclaimer:</strong> ${countryData[iso].edbudgetFallbackReason}</div>`
+        : '';
+
+      const legend = isDhs
+        ? `<div class="flex items-center gap-4 text-[11px] text-slate-600 mt-2"><span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-blue-600 inline-block"></span> Urban</span><span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-900 inline-block"></span> National</span><span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span> Rural</span></div>`
+        : `<div class="text-[11px] text-slate-500 mt-2 font-mono">Source: UNESCO UIS Public API (${key}) · ${series[0].y}–${series[series.length - 1].y}</div>`;
+
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full p-5">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-blue-700 font-bold">${cName} · Historical Trajectory</div>
+              <h3 class="text-base font-bold text-slate-900">${title}</h3>
+            </div>
+            <button onclick="document.getElementById('trend-drawer-modal').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">✕</button>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-48 bg-slate-50 rounded-xl border border-slate-200">
+            <line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#cbd5e1" stroke-width="1" />
+            <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#cbd5e1" stroke-width="1" />
+            <text x="${L - 6}" y="${T + 8}" text-anchor="end" font-size="10" fill="#64748b">${yMax.toFixed(1)}</text>
+            <text x="${L - 6}" y="${H - B}" text-anchor="end" font-size="10" fill="#64748b">${yMin.toFixed(1)}</text>
+            ${linesSvg}
+            ${xLabels}
+          </svg>
+          ${legend}
+          ${disclaimer}
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
 
     // Refresh SURVEY_COUNTRY_SIGNALS from ./data/processed/survey_country_signals.json when served over HTTP(S)
     if (typeof window !== 'undefined' && /^https?:/.test(window.location.protocol)) {
@@ -7757,15 +7944,17 @@
           </div>
 
           <!-- Pupil-Teacher Ratio -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between cursor-pointer hover:border-blue-300 transition" onclick="openTrendModal('${iso}', 'uis', 'PTRHC.1', 'Primary Pupil-Teacher Ratio (UIS)')">
             <div>
               <div class="flex items-center justify-between mb-1">
-                <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Pupil-Teacher Ratio (PTR) in public primary schools. Ratios above 40:1 make individual hardware tablet orchestration logistically unmanageable.">Pupil-Teacher Ratio</span>
+                <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Pupil-Teacher Ratio (PTR) in public primary schools (UNESCO UIS PTRHC.1). Click to view 10-year trend.">Pupil-Teacher Ratio</span>
+                ${typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'uis', 'PTRHC.1', '#2563eb') : ''}
               </div>
-              <div class="text-2xl font-black ${ptrSem.text} tracking-tight my-1">${dd.lens2?.ptr || dDem.tchPtr || 'N/A'}</div>
+              <div class="text-2xl font-black ${ptrSem.text} tracking-tight my-1">${dd.lens2?.ptr || dDem.tchPtr || 'N/A'} ${countryData[iso]?.ptrYear ? `<span class="text-[10px] font-mono font-semibold text-slate-500">(${countryData[iso].ptrYear})</span>` : ''}</div>
             </div>
-            <div class="mt-2">
+            <div class="mt-2 flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md ${ptrSem.badgeClass}">${ptrSem.badgeText}</span>
+              <span class="text-[10px] font-mono text-blue-600 font-semibold">10-Yr ↗</span>
             </div>
           </div>
 
@@ -7816,13 +8005,14 @@
         </div>
 
         <!-- Household Hardware Baseline Spaced Emoji Bar -->
-        <div class="mb-4 p-3.5 rounded-xl bg-slate-100/80 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+        <div class="mb-4 p-3.5 rounded-xl bg-slate-100/80 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs ${countryData[iso]?.dhsSurveyYear ? 'cursor-pointer hover:border-blue-300 transition' : ''}" ${countryData[iso]?.dhsSurveyYear ? `onclick="openTrendModal('${iso}', 'dhs', 'mobile_phone', 'Household Mobile Phone Access (DHS Urban vs Rural)')"` : ''}>
           <div>
             <span class="font-bold text-slate-800 flex items-center gap-1.5">
               <span>Household Hardware Baseline</span>
-              <span class="text-[10px] font-normal text-slate-500 font-mono">(Afrobarometer R9/R10)</span>
+              <span class="text-[10px] font-normal text-slate-500 font-mono">${countryData[iso]?.dhsSurveyId ? `(DHS ${countryData[iso].dhsSurveyId})` : '(Statistics Mauritius · No DHS)'}</span>
+              ${typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'dhs', 'mobile_phone', '#0f172a') : ''}
             </span>
-            <div class="text-[11px] text-slate-500 mt-0.5">Physical device penetration in student households</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Physical device penetration in student households${countryData[iso]?.dhsSurveyYear ? ' · Click for DHS Urban/Rural trend ↗' : ''}</div>
           </div>
           ${formatHardwareBaseline(dDem.modAccess || dd.lens3?.modAccess)}
         </div>

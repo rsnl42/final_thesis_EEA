@@ -356,6 +356,8 @@ The repository incorporates 52 automated tests spanning decision logic, macro-fi
 * [`.github/workflows/weekly_kobo_fetch.yml`](./.github/workflows/weekly_kobo_fetch.yml) — Scheduled weekly fetch and de-identification of Kobo field surveys with manual approval gate.
 * [`.github/workflows/monthly_mlab_fetch.yml`](./.github/workflows/monthly_mlab_fetch.yml) — Scheduled monthly harvesting of M-Lab subnational QoS metrics.
 * [`.github/workflows/quarterly_imf_cofog_fetch.yml`](./.github/workflows/quarterly_imf_cofog_fetch.yml) — Scheduled quarterly update of IMF GFS COFOG domestic outlays.
+* [`.github/workflows/quarterly_dhs_fetch.yml`](./.github/workflows/quarterly_dhs_fetch.yml) — Scheduled quarterly fetch of DHS Program household access indicators (electricity, mobile phone, radio, TV; Total/Urban/Rural) across all SSA countries (`scripts/fetch_dhs.py --ssa --outdir data/dhs`). No API key required; to replicate in another repo, copy `scripts/fetch_dhs.py` and `.github/workflows/quarterly_dhs_fetch.yml` and ensure `pandas` + `requests` are installed.
+* [`.github/workflows/quarterly_uis_fetch.yml`](./.github/workflows/quarterly_uis_fetch.yml) — Scheduled quarterly incremental fetch of UNESCO UIS SDG 4 & expenditure indicators (`2015–present`) across all SSA countries (`scripts/fetch_uis_ssa.py --ssa --start 2015 --incremental --outdir data/uis`). No API key required; skips as a no-op if `/versions/default` is unchanged.
 * [`.github/workflows/verify_dpg_links.yml`](./.github/workflows/verify_dpg_links.yml) — Monthly health check and link verification for certified Digital Public Goods.
 
 ---

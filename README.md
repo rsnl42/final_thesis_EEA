@@ -66,10 +66,10 @@ The research investigates why top-down educational technology initiatives chroni
 | **Field Diagnostic Screener** | [`Teacher_Diagnostic_Survey.html`](./Teacher_Diagnostic_Survey.html) | Standalone mobile-responsive teacher feasibility screener with instant scoring. |
 | **Subnational Explorer Module** | [`js/admin1_explorer.js`](./js/admin1_explorer.js)<br>[`js/dashboard_state.js`](./js/dashboard_state.js) | ES module powering D3 v7 subnational choropleth map, sparklines, and URL deep-linking. |
 | **Printable Offline Packs** | [`EdTech_Readiness_Check_Printable.html`](./EdTech_Readiness_Check_Printable.html)<br>[`Rotation_Planner_Printable.html`](./Rotation_Planner_Printable.html)<br>[`Vetted_Solutions_Directory_Printable.html`](./Vetted_Solutions_Directory_Printable.html) | Standalone printable packs for off-grid teachers, headteachers, and SMCs. |
-| **Data Harvesting Pipelines** | [`scripts/`](./scripts/) | Modular Python pipelines for IMF COFOG, IATI, M-Lab, WDI, UIS, and Giga layers. |
+| **Data Harvesting Pipelines** | [`scripts/`](./scripts/) | Modular Python pipelines (`run_ssa_pipeline.sh`) for DHS, UNESCO UIS (`2015+` incremental), UNICEF MICS FLS, IMF COFOG (`>= 2020` recency guard), IATI, M-Lab, WDI, and Giga layers. |
 | **Survey XLSForms & Schemas** | [`AoA survey/xlsform/`](./AoA%20survey/xlsform/) | Form definitions for Teacher, Provider, Expert, and Follow-up instruments. |
 | **Subnational Data Bundles** | [`out/dashboard/`](./out/dashboard/) | GeoJSON boundaries, time series, change detections, and school layers across 7 economies. |
-| **Automated Workflows** | [`.github/workflows/`](./.github/workflows/) | Scheduled GitHub Actions: weekly Kobo fetch, monthly M-Lab, quarterly IMF COFOG, DPG link health. |
+| **Automated Workflows** | [`.github/workflows/`](./.github/workflows/) | Scheduled GitHub Actions: weekly Kobo fetch, monthly M-Lab, quarterly IMF COFOG, quarterly DHS (`quarterly_dhs_fetch.yml`), quarterly UIS (`quarterly_uis_fetch.yml`), DPG link health. |
 | **Automated Test Suite** | [`tests/`](./tests/) | 52 automated tests covering decision logic, compilers, Kobo processing, and Giga layers. |
 
 ---

@@ -1,0 +1,24 @@
+{
+  "source": "UNESCO UIS Public API",
+  "endpoint": "https://api.uis.unesco.org/api/public/data/indicators",
+  "uis_version": "20261125-0771d5ca",
+  "retrieved_utc": "2026-11-29T22:11:16.555597+00:00",
+  "countries_requested": 55,
+  "countries_with_data": 53,
+  "year_min": 2015,
+  "year_max": 2026,
+  "total_rows": 2688,
+  "indicators": {
+    "PTRHC.1": "pupil_teacher_ratio_primary",
+    "TRTP.1": "trained_teachers_primary_pct",
+    "SCHBSP.1.WELEC": "school_electricity_primary_pct",
+    "SCHBSP.1.WINTERN": "school_internet_primary_pct",
+    "SCHBSP.1.WCOMPUT": "school_computers_primary_pct",
+    "XGOVEXP.IMF": "edu_exp_pct_gov_budget",
+    "XGDP.FSGOV": "edu_exp_pct_gdp",
+    "XSPENDP.FDPUB.FNCUR": "current_exp_pct_public_edu",
+    "XSPENDP.FDPUB.FNS": "staff_comp_pct_public_edu",
+    "READ.PRIMARY": "reading_proficiency_primary_pct",
+    "ROFST.1.CP": "out_of_school_rate_primary_pct"
+  }
+}
