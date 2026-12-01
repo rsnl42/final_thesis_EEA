@@ -23,13 +23,13 @@
       "Learning Equality",
       "offline"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Open-source educational platform engineered for off-grid classrooms. Syncs curriculum units, books, and exercises over local micro-Wi-Fi without consuming cellular airtime.",
     "http_status": 200,
-    "latency_ms": 792,
+    "latency_ms": 522,
     "verification_note": "Notice: Permanent redirect to https://learningequality.org/kolibri/about-kolibri/",
     "suggested_canonical_url": "https://learningequality.org/kolibri/about-kolibri/",
     "consecutive_failures": 0
@@ -59,13 +59,13 @@
       "offline",
       "Wikipedia"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "The gold standard for zero-connectivity schools. Stores complete Wikipedia editions, medical encyclopedias, Wiktionary, and Project Gutenberg books on micro-SD cards without any cellular data.",
     "http_status": 200,
-    "latency_ms": 1613,
+    "latency_ms": 1172,
     "verification_note": "Notice: Permanent redirect to https://kiwix.org/en/",
     "suggested_canonical_url": "https://kiwix.org/en/",
     "consecutive_failures": 0
@@ -95,13 +95,13 @@
       "physics",
       "chemistry"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Over 100 interactive physics, chemistry, and math simulations. Downloadable as standalone offline HTML5 packages that run on basic tablets and laptops in off-grid classrooms.",
     "http_status": 200,
-    "latency_ms": 45,
+    "latency_ms": 71,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -131,13 +131,13 @@
       "edutainment",
       "Africa"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Africa’s largest localized edutainment DPG. Delivers foundational numeracy and literacy in Kiswahili, Kinyarwanda, Hausa, Yoruba, English, and French via free-to-air broadcast and cached media.",
     "http_status": 200,
-    "latency_ms": 845,
+    "latency_ms": 672,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -166,13 +166,13 @@
       "Saide",
       "stories"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Open-access illustrated children's storybooks published in over 200 African languages (including Kiswahili, Kinyarwanda, and Bemba), downloadable as lightweight printable PDFs.",
     "http_status": 200,
-    "latency_ms": 1104,
+    "latency_ms": 1460,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -201,13 +201,13 @@
       "maths",
       "science"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Curriculum-aligned mathematics and physical sciences adaptive practice modules, optimized for low-bandwidth mobile browsers with open CC-BY licenses and telecom zero-rating.",
     "http_status": 200,
-    "latency_ms": 1028,
+    "latency_ms": 1121,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -232,13 +232,13 @@
       "Curriculum",
       "Kenya"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Official competency-based curriculum lessons broadcast via free-to-air radio and television channels, bypassing smartphone and cellular airtime requirements.",
     "http_status": 200,
-    "latency_ms": 1457,
+    "latency_ms": 2092,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -264,13 +264,13 @@
       "e-learning",
       "curriculum"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "Official digital textbook repository. Zero-rated on designated local mobile networks, allowing syllabus downloads without deducting airtime balances.",
     "http_status": 200,
-    "latency_ms": 2600,
+    "latency_ms": 2406,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   },
@@ -294,13 +294,13 @@
       "Ministry of Education",
       "Zambia"
     ],
-    "last_verified_date": "2026-11-26",
+    "last_verified_date": "2026-12-01",
     "verification_cadence_days": 30,
     "status": "active",
     "community_flags_count": 0,
     "description": "National primary and secondary syllabus units and curriculum teacher guides, formatted for low-bandwidth mobile viewing and physical print distribution.",
     "http_status": 200,
-    "latency_ms": 1986,
+    "latency_ms": 3383,
     "verification_note": "Fully verified active.",
     "consecutive_failures": 0
   }
