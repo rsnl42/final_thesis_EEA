@@ -136,3 +136,56 @@ def test_update_options_endpoint_and_invalid_source_request():
         httpd.shutdown()
         httpd.server_close()
         thread.join()
+
+
+def test_preflight_allows_only_configured_origin():
+    httpd = server.http.server.ThreadingHTTPServer(("127.0.0.1", 0), server.ObservatoryHandler)
+    thread = threading.Thread(target=httpd.serve_forever)
+    thread.start()
+    base_url = f"http://127.0.0.1:{httpd.server_port}"
+    headers = {
+        "Origin": "https://rsnl42.github.io",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+        "Access-Control-Request-Private-Network": "true",
+    }
+    try:
+        with patch.object(server, "ALLOWED_ORIGINS", {"https://rsnl42.github.io"}):
+            allowed = urllib.request.Request(
+                base_url, headers=headers, method="OPTIONS"
+            )
+            with urllib.request.urlopen(allowed) as response:
+                assert response.status == 204
+                assert response.headers["Access-Control-Allow-Origin"] == "https://rsnl42.github.io"
+                assert response.headers["Access-Control-Allow-Private-Network"] == "true"
+
+            rejected = urllib.request.Request(
+                base_url,
+                headers={**headers, "Origin": "https://attacker.example"},
+                method="OPTIONS",
+            )
+            try:
+                urllib.request.urlopen(rejected)
+                raise AssertionError("Unconfigured origin should be rejected")
+            except urllib.error.HTTPError as error:
+                assert error.code == 403
+                assert "Access-Control-Allow-Origin" not in error.headers
+
+            forged_post = urllib.request.Request(
+                f"{base_url}/api/update-data",
+                data=json.dumps({"scope": "pilot", "source": "dhs"}).encode(),
+                headers={
+                    "Origin": "https://attacker.example",
+                    "Content-Type": "text/plain",
+                },
+                method="POST",
+            )
+            try:
+                urllib.request.urlopen(forged_post)
+                raise AssertionError("Cross-origin simple POST should be rejected")
+            except urllib.error.HTTPError as error:
+                assert error.code == 403
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join()

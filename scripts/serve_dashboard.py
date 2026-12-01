@@ -37,6 +37,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "downloaded_countries.json"
 SOURCE_FETCH_MANIFEST_PATH = ROOT / "data" / "source_fetch_manifest.json"
+DEFAULT_ALLOWED_ORIGINS = {"https://rsnl42.github.io"}
+ALLOWED_ORIGINS = set(DEFAULT_ALLOWED_ORIGINS)
 UPDATE_SOURCES = {
     "wb": {"name": "World Bank WDI"},
     "uis": {"name": "UNESCO UIS"},
@@ -1215,15 +1217,35 @@ class ObservatoryHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def _origin_is_allowed(self) -> bool:
+        origin = self.headers.get("Origin")
+        if not origin:
+            return True
+        if origin in ALLOWED_ORIGINS:
+            return True
+        parsed = urllib.parse.urlparse(origin)
+        request_host = self.headers.get("Host", "").lower()
+        return (
+            parsed.scheme == "http"
+            and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+            and parsed.netloc.lower() == request_host
+        )
+
     def end_headers(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        if self.headers.get("Access-Control-Request-Private-Network") == "true":
-            self.send_header("Access-Control-Allow-Private-Network", "true")
+        origin = self.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            if self.headers.get("Access-Control-Request-Private-Network") == "true":
+                self.send_header("Access-Control-Allow-Private-Network", "true")
         super().end_headers()
 
     def do_OPTIONS(self):
+        if not self.headers.get("Origin") or not self._origin_is_allowed():
+            self.send_error(403, "Origin not allowed")
+            return
         self.send_response(204)
         self.send_header("Content-Length", "0")
         self.end_headers()
@@ -1278,6 +1300,9 @@ class ObservatoryHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if not self._origin_is_allowed():
+            self.send_error(403, "Origin not allowed")
+            return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path not in {"/api/fetch-country", "/api/update-data"}:
             self._send_json(404, {"error": "Unknown endpoint"})
@@ -1395,8 +1420,17 @@ class ObservatoryHandler(http.server.SimpleHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description="Serve dashboard + on-demand SSA pipeline API")
     ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument(
+        "--allowed-origin",
+        action="append",
+        help="Additional exact browser origin allowed to call the API (repeatable)",
+    )
     args = ap.parse_args()
+    ALLOWED_ORIGINS.clear()
+    ALLOWED_ORIGINS.update(DEFAULT_ALLOWED_ORIGINS)
+    if args.allowed_origin:
+        ALLOWED_ORIGINS.update(args.allowed_origin)
 
     class ThreadingHTTPServer(http.server.ThreadingHTTPServer):
         daemon_threads = True

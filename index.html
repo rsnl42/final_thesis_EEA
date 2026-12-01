@@ -30592,10 +30592,10 @@ const SURVEY_CODEBOOK = [
           ? 'GitHub Pages only serves static files and cannot run Python scripts directly. Start the local observatory server on your machine (or Codespace) and connect below:'
           : 'Running Python fetching scripts requires the local observatory server. Start it from your terminal with:';
         const retryJs = retryAction === 'update'
-          ? 'window.openUpdateDataModal()'
+          ? 'window.openDataUpdateModal()'
           : retryAction
             ? `window._ssaStartFetch('${escapePreflightHtml(retryAction)}')`
-            : 'window.openAddDataModal()';
+            : 'window.openSsaAddDataModal()';
         return `
           <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2.5">
             <div class="font-bold text-sm">Local Pipeline Server Not Detected</div>
@@ -30609,7 +30609,7 @@ const SURVEY_CODEBOOK = [
                 <button type="button" onclick="window._ssaSaveServerAndRetry(() => ${retryJs})"
                   class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] cursor-pointer shrink-0">Save &amp; Retry</button>
               </div>
-              <p class="text-[10px] text-amber-800">Use <code class="font-mono">http://localhost:8000</code> locally, or your forwarded Codespaces port-8000 URL.</p>
+              <p class="text-[10px] text-amber-800">Use <code class="font-mono">http://localhost:8000</code> locally. In Codespaces, start with <code class="font-mono">--host 0.0.0.0</code> and use the forwarded port URL. For a custom Pages domain, add <code class="font-mono">--allowed-origin https://your-domain</code>.</p>
             </div>
             ${details ? `<p class="text-[11px] text-amber-800">Details: ${escapePreflightHtml(details)}</p>` : ''}
           </div>
