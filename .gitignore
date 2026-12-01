@@ -24,6 +24,12 @@ data/raw/*.xlsx
 data/raw/*.dta
 data/raw/*.spss
 
+# On-demand country downloads and derived map artefacts are local-only.
+data/custom_countries/
+data/downloaded_countries.json
+data/maps/boundaries/
+data/maps/mlab/
+
 # PISA PDFs — reference documents, too large for git
 PISA/
 

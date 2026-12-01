@@ -18,7 +18,8 @@
 
 ---
 
-## 1. Project Overview & Research Problematic
+<details>
+<summary><h2>1. Project Overview & Research Problematic</h2></summary>
 
 This repository hosts the academic research, reproducible data engineering pipelines, empirical subnational datasets, and interactive decision-support instruments for the Master's Thesis investigating **Educational Technology (EdTech) fit across Sub-Saharan Africa (SSA)**.
 
@@ -49,9 +50,12 @@ The research investigates why top-down educational technology initiatives chroni
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+</details>
+
 ---
 
-## 2. Core Repository Structure
+<details>
+<summary><h2>2. Core Repository Structure</h2></summary>
 
 | Component | Path / File | Purpose & Contents |
 | :--- | :--- | :--- |
@@ -72,9 +76,12 @@ The research investigates why top-down educational technology initiatives chroni
 | **Automated Workflows** | [`.github/workflows/`](./.github/workflows/) | Scheduled GitHub Actions: weekly Kobo fetch, monthly M-Lab, quarterly IMF COFOG, quarterly DHS (`quarterly_dhs_fetch.yml`), quarterly UIS (`quarterly_uis_fetch.yml`), DPG link health. |
 | **Automated Test Suite** | [`tests/`](./tests/) | 52 automated tests covering decision logic, compilers, Kobo processing, and Giga layers. |
 
+</details>
+
 ---
 
-## 3. User Navigation Guide: Accessing Tools & Observatories
+<details>
+<summary><h2>3. User Navigation Guide: Accessing Tools & Observatories</h2></summary>
 
 The web observatory (`index.html`) is structured into **three primary view canvases** accessible via the top navigation bar and contextual drill-down buttons:
 * **Canvas 0: Observatory Landing Page (`#canvas-landing`)** — Executive summaries, subnational QoS explorer, Giga school maps, and field voices.
@@ -157,9 +164,12 @@ The web observatory (`index.html`) is structured into **three primary view canva
   - [`Rotation_Planner_Printable.html`](./Rotation_Planner_Printable.html) (Weekly TaRL 3-station rotational schedule)
   - [`Vetted_Solutions_Directory_Printable.html`](./Vetted_Solutions_Directory_Printable.html) (Vetted offline DPG catalog)
 
+</details>
+
 ---
 
-## 4. Core Analytical Modules Summary
+<details>
+<summary><h2>4. Core Analytical Modules Summary</h2></summary>
 
 The interactive platform synthesizes the research across several core analytical models:
 * **The "Digital Recurrent Cliff" Quad-Lens:** Contrasts domestic education budgets against central ICT allocations (40:1 domestic financing gap) alongside external aid asymmetries (35.4:1 external aid gap across $1.84B education vs $52M ICT aid).
@@ -170,9 +180,12 @@ The interactive platform synthesizes the research across several core analytical
 * **KoboToolbox Field Evidence Hub:** Privacy-governed multi-instrument field survey repository with live allowlisted aggregates and calibrated demo preview.
 * **Dual-Gatekeeping Screener & TaRL Rotation Planner:** Actionable tools for frontline educators and school management committees to audit feasibility and schedule device sharing.
 
+</details>
+
 ---
 
-## 5. Quick Start & Execution
+<details>
+<summary><h2>5. Quick Start & Execution</h2></summary>
 
 > [!TIP]
 > For a comprehensive guide on environment variables, API keys, offline vs live execution, and step-by-step local replication instructions, consult [**`LOCAL_SETUP_AND_KEYS_GUIDE.md`**](./LOCAL_SETUP_AND_KEYS_GUIDE.md).
@@ -227,12 +240,17 @@ python3 scripts/fetch_kobo_submissions.py --demo
 python3 scripts/process_kobo_surveys.py --input-dir data/demo/kobo --output data/processed/survey_dashboard_demo.json
 ```
 
+</details>
+
 ---
 
-## 6. Data Governance, Ethics & Academic Integrity
+<details>
+<summary><h2>6. Data Governance, Ethics & Academic Integrity</h2></summary>
 
 * **Academic Mandate:** This project is licensed under the MIT License — see [`LICENSE`](./LICENSE). All research, models, and code are produced for non-commercial academic evaluation.
 * **Privacy & De-identification:** The Kobo survey ingestion pipeline operates under strict fail-closed boundaries: raw respondent records, phone numbers, email addresses, precise GPS coordinates, school names, and free text are never committed to Git or exposed via public APIs (see [`KOBO_PIPELINE_CHANGELOG.md`](./KOBO_PIPELINE_CHANGELOG.md)).
 * **Institutional Provenance:** Macro indicators originate from official institutional APIs (World Bank Open Data, UNESCO UIS, ITU WTIS, IMF GFS, IATI Datastore).
 * **Citizen Voice Datasets:** Afrobarometer Rounds 9 & 10 datasets and Uwezo Citizen-Led Assessments are used in strict compliance with their respective research usage covenants.
 * **Third-Party Intellectual Property:** Ookla Open Data cellular and fixed tiles are used strictly for non-commercial academic research under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0). Subnational administrative boundaries are derived from geoBoundaries (CC BY 4.0).
+
+</details>

@@ -35,14 +35,13 @@ jobs:
       - name: Test Kobo pipeline
         run: python -m unittest discover -s tests -p 'test_*kobo*.py'
 
-      - name: Fetch all four Kobo instruments
+      - name: Fetch the three dashboard survey instruments
         env:
           KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
           KOBO_SERVER: ${{ vars.KOBO_SERVER }}
           KOBO_UID_TEACHER: ${{ secrets.KOBO_UID_TEACHER }}
           KOBO_UID_PROVIDER: ${{ secrets.KOBO_UID_PROVIDER }}
           KOBO_UID_EXPERT: ${{ secrets.KOBO_UID_EXPERT }}
-          KOBO_UID_FOLLOWUP: ${{ secrets.KOBO_UID_FOLLOWUP }}
         run: |
           python scripts/fetch_kobo_submissions.py \
             --output-dir "$RUNNER_TEMP/kobo-raw"
@@ -65,10 +64,13 @@ jobs:
           retention-days: 7
 
   publish-dashboard-data:
-    needs: fetch-and-aggregate
+    needs:
+      - fetch-and-aggregate
+      - quality-gate
     if: >-
       ${{
-        contains(fromJSON('["available","insufficient","no_data"]'), needs.fetch-and-aggregate.outputs.dashboard_status) &&
+        needs.fetch-and-aggregate.outputs.dashboard_status == 'available' &&
+        needs.quality-gate.result == 'success' &&
         github.ref == 'refs/heads/main' &&
         (
           (github.event_name == 'workflow_dispatch' && inputs.publish == true) ||
@@ -107,10 +109,15 @@ jobs:
 
   quality-gate:
     needs: fetch-and-aggregate
-    if: needs.fetch-and-aggregate.outputs.dashboard_status != 'available'
+    if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Fail on no or insufficient data
+      - name: Require sufficient data before publishing
+        env:
+          DASHBOARD_STATUS: ${{ needs.fetch-and-aggregate.outputs.dashboard_status }}
         run: |
-          echo "::error::Kobo aggregate status is ${{ needs.fetch-and-aggregate.outputs.dashboard_status }}; review per-form counts and schema before considering the run complete."
-          exit 1
+          if [ "$DASHBOARD_STATUS" != "available" ]; then
+            echo "::error::Kobo aggregate status is ${DASHBOARD_STATUS:-missing}; review per-form counts and schema before publishing."
+            exit 1
+          fi
+          echo "Kobo aggregate meets the publish quality gate."

@@ -452,6 +452,12 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     setSince: (k) => { st.since = k || null; st.showAll = false; selSince.property("value", st.since || ""); renderMap(); },
     setPeriod: (i) => { st.t = i; slider.property("value", i); renderMap(); },
     setPeriodLabel: (label) => { const k = st.data.series.periods.indexOf(label); if (k >= 0 && k !== st.t) api.setPeriod(k); },
+    setSchoolMode: async (mode = "off") => {
+      st.schoolMode = mode === "synthetic" ? "synthetic" : "off";
+      if (st.schoolMode !== "synthetic") st.selectedSchool = null;
+      selSchools.property("value", st.schoolMode);
+      await refresh(false);
+    },
     select: (id, { silent = false } = {}) => { st.sel = id; renderMap(); if (!silent) opts.onSelect?.({ iso3: st.country,
       shapeId: id, name: st.data.series.shapes[id]?.name }); },
     destroy: () => { root.html("").classed("a1x", false); },

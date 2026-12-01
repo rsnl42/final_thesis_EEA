@@ -369,7 +369,13 @@ def main():
     ap.add_argument("--mlab-csv", help="match: path to the M-Lab subdivision CSV")
     ap.add_argument("--accept-fuzzy", action="store_true", help="match: apply fuzzy suggestions (preview only)")
     a = ap.parse_args()
-    cfg = json.load(open(a.config, encoding="utf-8"))
+    config_path = Path(a.config)
+    if config_path.exists():
+        cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    elif a.countries:
+        cfg = {}
+    else:
+        ap.error(f"Config file not found: {config_path}; provide --countries to use default boundary settings")
     codes = [c.upper() for c in (a.countries or cfg["countries"])]
     pairs = country_pairs(codes, Path(a.out) / "mlab" / "iso2_map.json")
     if a.command == "fetch":

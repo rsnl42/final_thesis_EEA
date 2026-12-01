@@ -43,15 +43,15 @@ uncommitted and have not been pushed.
     fallback data.
 - `tests/test_fetch_kobo_submissions.py`
   - Adds offline tests for pagination, cross-host pagination rejection,
-    required configuration, all-four instrument handling, repository output
+    required configuration, three-primary-instrument handling, repository output
     protection, and explicit synthetic marking.
 - `KOBO_PIPELINE_CHANGELOG.md`
   - Records this work and its known limitations.
 
 ### Known follow-up work
 
-- The Excel bridge still analyzes only teacher, provider, and expert sheets;
-  follow-up responses are fetched but not analyzed.
+- The dashboard fetch workflow downloads only teacher, provider, and expert
+  submissions; the separate contact follow-up form is not fetched.
 - The calibrated processor still has schema mismatches, including the missing
   `AI_Confidence` field seen when processing the current mock cache. The
   scheduled job therefore remains a non-publishing preflight until the

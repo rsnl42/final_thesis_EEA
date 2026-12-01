@@ -356,7 +356,7 @@ def build_aggregate(input_dir, generated_at=None):
     input_dir = Path(input_dir)
     records = {
         instrument: _read_records(input_dir / f"kobo_{instrument}_submissions.json")
-        for instrument in ("teacher", "provider", "expert", "followup")
+        for instrument in ("teacher", "provider", "expert")
     }
 
     for instrument, fields in SELECT_FIELDS.items():
@@ -470,7 +470,7 @@ def build_aggregate(input_dir, generated_at=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input-dir", required=True, help="Temporary directory with four Kobo JSON exports.")
+    parser.add_argument("--input-dir", required=True, help="Temporary directory with three Kobo JSON exports.")
     parser.add_argument("--output", required=True, help="Path for the sanitized aggregate JSON.")
     parser.add_argument(
         "--require-responses",
@@ -494,8 +494,7 @@ def main(argv=None):
     print(
         "Processed submissions: "
         f"teacher={summary['totalTeachers']}, provider={summary['totalProviders']}, "
-        f"expert={summary['totalExperts']}, follow-up fetched but excluded from output. "
-        f"Dashboard status={payload['status']}."
+        f"expert={summary['totalExperts']}. Dashboard status={payload['status']}."
     )
     return 0
 

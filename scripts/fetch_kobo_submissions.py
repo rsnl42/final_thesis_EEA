@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fetch all four KoboToolbox survey instruments.
+Fetch the three KoboToolbox instruments used by the public dashboard.
 
 Live submissions require explicit Kobo configuration and an output directory
 outside the repository. Synthetic records are available only with --demo (or
@@ -40,11 +40,11 @@ ASSET_UIDS = {
     "teacher": os.getenv("KOBO_UID_TEACHER", ""),
     "provider": os.getenv("KOBO_UID_PROVIDER", ""),
     "expert": os.getenv("KOBO_UID_EXPERT", ""),
-    "followup": os.getenv("KOBO_UID_FOLLOWUP", ""),
 }
 KOBO_SERVER = os.getenv("KOBO_SERVER", "").rstrip("/")
 KOBO_TOKEN = os.getenv("KOBO_TOKEN", "")
-INSTRUMENTS = ("teacher", "provider", "expert", "followup")
+INSTRUMENTS = ("teacher", "provider", "expert")
+DEMO_INSTRUMENTS = (*INSTRUMENTS, "followup")
 
 
 def fetch_from_api(asset_uid, instrument_name, server, token, max_retries=2):
@@ -226,7 +226,7 @@ def main(argv=None):
             instrument: (
                 [] if instrument == "followup" else generate_synthetic_demo_sample(instrument)
             )
-            for instrument in INSTRUMENTS
+            for instrument in DEMO_INSTRUMENTS
         }
         output_dir.mkdir(parents=True, exist_ok=True)
         for instrument, records in submissions.items():

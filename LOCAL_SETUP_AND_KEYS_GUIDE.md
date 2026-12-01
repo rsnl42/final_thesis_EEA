@@ -73,14 +73,15 @@ KOBO_SERVER="https://kf.kobotoolbox.org"
 # Your Kobo personal API token (Account Settings → API Tokens):
 KOBO_TOKEN="your_kobo_api_token_here"
 
-# ── 4 Kobo Form Asset UIDs ────────────────────────────────────────────────────
+# ── 3 dashboard Kobo Form Asset UIDs ──────────────────────────────────────────
 # Found in the browser address bar when viewing each form:
 # https://kf.kobotoolbox.org/#/forms/<ASSET_UID>/landing
 KOBO_UID_TEACHER="your_teacher_screener_uid"
 KOBO_UID_PROVIDER="your_edtech_provider_uid"
 KOBO_UID_EXPERT="your_systems_expert_uid"
-KOBO_UID_FOLLOWUP="your_followup_contact_uid"
 ```
+
+The dashboard fetch workflow does not download the separate contact follow-up form.
 
 > [!NOTE]
 > The shared `.env` file (gitignored) is distributed privately to collaborators by the project lead.

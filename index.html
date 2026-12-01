@@ -288,6 +288,23 @@
       .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
       .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
     }
+    #ssa-country-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      #ssa-country-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      #ssa-country-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      #ssa-country-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      #ssa-country-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
 
     .dual-comparison-grid {
       display: grid !important;
@@ -536,9 +553,6 @@
           <a href="https://ee.kobotoolbox.org/x/gT97Wqr7" target="_blank" rel="noopener noreferrer" title="Contribute policy, research, or implementation expertise." class="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition">
             Expert consultation ↗
           </a>
-          <a href="https://ee.kobotoolbox.org/x/Lc8IsXOH" target="_blank" rel="noopener noreferrer" title="Optional follow-up; may request additional personal information." class="px-3 py-1.5 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-semibold transition">
-            Optional expert follow-up ↗
-          </a>
         </div>
         <div class="justify-self-end flex flex-wrap items-center justify-end gap-1.5" role="group" aria-label="Survey data mode">
           <button onclick="setSurveyDataMode('real', true)" id="btn-survey-mode-real" aria-pressed="true" title="Production live feed: shows verified Kobo submissions once publication threshold (N≥5) is reached" class="px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold transition">
@@ -552,10 +566,44 @@
           </button>
         </div>
       </div>
-      <div class="mt-2 flex items-center">
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
         <span id="survey-data-status" role="status" aria-live="polite" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-slate-50 text-[11px] font-mono text-slate-600">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Loading live survey telemetry...
         </span>
+      </div>
+
+      <!-- Add Data for Other SSA Countries Bar -->
+      <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2" id="ssa-add-data-bar">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="openSsaAddDataModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs cursor-pointer">
+            <span class="text-sm leading-none">+</span>
+            <span>Add Data for Other SSA Countries</span>
+          </button>
+          <span class="text-[11px] text-slate-500">Fetch public indicators, aid, fiscal &amp; connectivity telemetry for additional SSA nations</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 pt-2">
+          <span class="text-right text-[11px] text-slate-500">Refresh supported data sources for shared SSA or added countries; successful fetches replace the active data.</span>
+          <button type="button" onclick="openDataUpdateModal()" class="inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition cursor-pointer">
+            <span class="text-sm leading-none">↻</span>
+            <span>Update Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add SSA Country Data Modal -->
+      <div id="ssa-add-data-modal" onclick="if (event.target === this) closeSsaAddDataModal()" class="hidden fixed inset-0 z-[100] bg-slate-100 flex items-center justify-center p-2 sm:p-4" style="position:fixed;inset:0;z-index:100;background-color:#f1f5f9" role="dialog" aria-modal="true" aria-labelledby="ssa-modal-title">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 min-h-0 flex flex-col overflow-hidden" style="width:min(100%,72rem);height:max-content;max-height:calc(100dvh - 2rem)">
+          <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50" style="flex-shrink:0">
+            <div>
+              <h3 id="ssa-modal-title" class="text-base font-extrabold text-slate-900 font-serif">Add Data for Other SSA Countries</h3>
+              <p id="ssa-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Choose a country, then confirm to run all listed sources together.</p>
+            </div>
+            <button type="button" onclick="closeSsaAddDataModal()" class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition font-bold cursor-pointer" aria-label="Close">×</button>
+          </div>
+          <div id="ssa-modal-body" class="p-4 sm:p-5" style="min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
       </div>
       <div id="survey-ingestion-drawer" class="hidden mt-3 p-4 sm:p-5 rounded-xl bg-white border border-stone-200 shadow-sm">
         <div class="flex items-start justify-between gap-3 mb-4">
@@ -1181,7 +1229,7 @@
       <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1" id="tab-nav-systemic">
           <button onclick="switchTab('pilot-tab')" id="btn-pilot-tab" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm">
-            7-Country Comparative Deep Dive
+            Country Comparative Deep Dive
           </button>
           <button onclick="switchTab('dashboards-tab')" id="btn-dashboards-tab" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition hover:bg-slate-100">
             Policy Decision Tools &amp; Triangulation Engines
@@ -1212,7 +1260,7 @@
           <span class="badge-pill bg-blue-100 text-blue-800 mb-2">Empirical Triangulation Layer</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif">Sub-Saharan Africa Comparative Ecosystem Deep Dive</h2>
           <p class="text-slate-600 mt-1 max-w-3xl text-sm sm:text-base">
-            Examining key Sub-Saharan African economies across the UNESCO 6-Pillars framework. This cross-case triangulation tests whether supply-side EdTech assumptions match ground-level classroom realities in Rwanda, Tanzania, Kenya, Ghana, Nigeria, Zambia, and Mauritius.
+            Examining key Sub-Saharan African economies across the UNESCO 6-Pillars framework. This cross-case triangulation tests whether supply-side EdTech assumptions match ground-level classroom realities in Rwanda, Tanzania, Kenya, Ghana, Nigeria, Zambia, and Mauritius, along with any countries that users wish to add for comparison.
           </p>
         </div>
 
@@ -1238,84 +1286,108 @@
           </div>
         </div>
 
-        <!-- Country Selector Buttons (7 Focus Economies) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-8" id="country-selector-grid">
+        <!-- Core focus economies plus this workspace's downloaded countries -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8" id="country-selector-grid">
           <!-- KEN: 25 (Moderate) -->
-          <button onclick="selectCountry('KEN')" id="card-KEN" class="country-card p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition hover:shadow-md ring-2 ring-offset-1 ring-slate-900 shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('KEN')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('KEN');}" id="card-KEN" class="country-card p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition hover:shadow-md ring-2 ring-offset-1 ring-slate-900 shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/ke.png" class="flag-img" alt="KEN"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">25 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">25 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('KEN')" title="Remove Kenya from dashboard" aria-label="Remove Kenya" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Kenya</div>
-            <div class="text-[10px] text-slate-500 font-medium">Silicon Savannah</div>
             <div class="text-[10px] text-amber-800 mt-1.5 font-semibold">Moderate Friction</div>
-          </button>
+          </div>
 
           <!-- RWA: 30 (Severe) -->
-          <button onclick="selectCountry('RWA')" id="card-RWA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('RWA')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('RWA');}" id="card-RWA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/rw.png" class="flag-img" alt="RWA"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">30 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">30 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('RWA')" title="Remove Rwanda from dashboard" aria-label="Remove Rwanda" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Rwanda</div>
-            <div class="text-[10px] text-slate-500 font-medium">State Push</div>
             <div class="text-[10px] text-rose-800 mt-1.5 font-semibold">Severe Gap</div>
-          </button>
+          </div>
 
           <!-- TZA: 33 (Severe) -->
-          <button onclick="selectCountry('TZA')" id="card-TZA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('TZA')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('TZA');}" id="card-TZA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/tz.png" class="flag-img" alt="TZA"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">33 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">33 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('TZA')" title="Remove Tanzania from dashboard" aria-label="Remove Tanzania" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Tanzania</div>
-            <div class="text-[10px] text-slate-500 font-medium">Swahili Giant</div>
             <div class="text-[10px] text-rose-800 mt-1.5 font-semibold">Severe Gap</div>
-          </button>
+          </div>
 
           <!-- GHA: 27 (Moderate) -->
-          <button onclick="selectCountry('GHA')" id="card-GHA" class="country-card p-3 rounded-xl border-2 border-amber-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('GHA')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('GHA');}" id="card-GHA" class="country-card p-3 rounded-xl border-2 border-amber-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/gh.png" class="flag-img" alt="GHA"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">27 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">27 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('GHA')" title="Remove Ghana from dashboard" aria-label="Remove Ghana" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Ghana</div>
-            <div class="text-[10px] text-slate-500 font-medium">West Africa Hub</div>
             <div class="text-[10px] text-amber-800 mt-1.5 font-semibold">Moderate Friction</div>
-          </button>
+          </div>
 
           <!-- NGA: 36 (Severe) -->
-          <button onclick="selectCountry('NGA')" id="card-NGA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('NGA')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('NGA');}" id="card-NGA" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/ng.png" class="flag-img" alt="NGA"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">36 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">36 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('NGA')" title="Remove Nigeria from dashboard" aria-label="Remove Nigeria" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Nigeria</div>
-            <div class="text-[10px] text-slate-500 font-medium">Macro Giant</div>
             <div class="text-[10px] text-rose-800 mt-1.5 font-semibold">Severe Gap</div>
-          </button>
+          </div>
 
           <!-- ZMB: 37 (Severe) -->
-          <button onclick="selectCountry('ZMB')" id="card-ZMB" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('ZMB')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('ZMB');}" id="card-ZMB" class="country-card p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/zm.png" class="flag-img" alt="ZMB"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">37 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">37 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('ZMB')" title="Remove Zambia from dashboard" aria-label="Remove Zambia" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Zambia</div>
-            <div class="text-[10px] text-slate-500 font-medium">Vulnerability</div>
             <div class="text-[10px] text-rose-800 mt-1.5 font-semibold">Severe Gap</div>
-          </button>
+          </div>
 
           <!-- MUS: 18 (Low) -->
-          <button onclick="selectCountry('MUS')" id="card-MUS" class="country-card p-3 rounded-xl border-2 border-emerald-500 bg-white text-left transition hover:shadow-md">
-            <div class="flex items-center justify-between mb-1.5">
+          <div role="button" tabindex="0" onclick="selectCountry('MUS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCountry('MUS');}" id="card-MUS" class="country-card p-3 rounded-xl border-2 border-emerald-500 bg-white text-left transition hover:shadow-md cursor-pointer">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
               <span class="inline-flex items-center"><img src="https://flagcdn.com/w40/mu.png" class="flag-img" alt="MUS"></span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">18 / 45</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">18 / 45</span>
+                <button type="button" onclick="event.stopPropagation(); removeCountryFromDashboard('MUS')" title="Remove Mauritius from dashboard" aria-label="Remove Mauritius" class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer">×</button>
+              </div>
             </div>
             <div class="font-extrabold text-slate-900 text-xs sm:text-sm">Mauritius</div>
-            <div class="text-[10px] text-slate-500 font-medium">Control Benchmark</div>
             <div class="text-[10px] text-emerald-800 mt-1.5 font-semibold">Low Friction</div>
-          </button>
+          </div>
+
+          <!-- Blank KPI Card with + to restore missing countries -->
+          <div class="relative" id="add-country-card-wrapper">
+            <button type="button" onclick="toggleAddCountryMenu()" id="card-add-country" class="w-full h-full min-h-[82px] p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:bg-white hover:border-blue-500 text-slate-400 hover:text-blue-600 flex flex-col items-center justify-center gap-1 transition cursor-pointer" title="Add a missing country back to the 7-country deep dive" aria-label="Add missing country">
+              <span class="text-2xl font-bold leading-none">+</span>
+            </button>
+            <div id="add-country-dropdown" class="hidden absolute right-0 top-full mt-1.5 w-56 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-1.5 space-y-0.5">
+              <!-- Populated dynamically by renderAddCountryDropdown() -->
+            </div>
+          </div>
         </div>
 
         <!-- Dynamic Country Profile Card -->
@@ -1329,7 +1401,7 @@
               <p id="country-name-subtitle" class="hidden"></p>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400 font-mono">Discrepancy Scale: 9 (Min) to 45 (Max Fragility)</span>
+              <span id="country-discrepancy-scale" class="text-xs text-slate-400 font-mono">Discrepancy Scale: 9 (Min) to 45 (Max Fragility)</span>
             </div>
           </div>
 
@@ -1482,7 +1554,6 @@
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <div class="flex items-center gap-2">
-                <span id="deepdive-archetype-badge" class="badge-pill bg-slate-100 text-slate-800 font-bold border border-slate-200">Anchor Ecosystem Deep-Dive</span>
                 <span class="badge-pill bg-blue-50 text-blue-800 font-bold border border-blue-200">Multi-Perspective Quad-Lens</span>
               </div>
               <h3 id="deepdive-country-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif mt-2">
@@ -1674,30 +1745,41 @@
             <div class="flex items-center gap-3">
               <div class="w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center text-white font-black text-sm shadow-sm">G</div>
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <h3 class="text-base font-extrabold text-slate-900 font-serif">GIGA School Connectivity Monitor</h3>
-                  <span id="giga-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200">⏳ API Pending</span>
+                  <span id="giga-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">Real Data · API Token Pending</span>
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">UNICEF–ITU · Real-time school internet coverage · SSA focus</p>
+                <p class="text-xs text-slate-500 mt-0.5">UNICEF–ITU · School internet coverage · Click any country card to open its school map</p>
               </div>
             </div>
-            <a href="https://projectconnect.unicef.org/map" target="_blank" class="text-xs font-semibold text-cyan-700 hover:text-cyan-900 underline underline-offset-2 transition">projectconnect.unicef.org ↗</a>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1.5" role="group" aria-label="GIGA data mode">
+                <button onclick="setGigaDataMode('real')" id="btn-giga-mode-real" aria-pressed="true" title="Live GigaMaps API feed: displays -- until API token is configured" class="px-2.5 py-1 rounded-lg bg-cyan-700 text-white text-xs font-bold transition cursor-pointer">
+                  Real data
+                </button>
+                <button onclick="setGigaDataMode('demo')" id="btn-giga-mode-demo" aria-pressed="false" title="Synthetic / reference baseline for Kenya, Ghana, and Nigeria" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer">
+                  Demo preview
+                </button>
+              </div>
+              <a href="https://projectconnect.unicef.org/map" target="_blank" class="text-xs font-semibold text-cyan-700 hover:text-cyan-900 underline underline-offset-2 transition ml-1">projectconnect.unicef.org ↗</a>
+            </div>
           </div>
 
           <!-- GIGA Country Cards -->
           <div class="p-6">
-            <p class="text-xs text-slate-500 mb-4">
-              Showing the seven focus economies. Bars represent school internet coverage; missing reference values are left blank rather than inferred.
+            <p id="giga-mode-caption" class="text-xs text-slate-500 mb-4">
+              Showing the seven focus economies. <strong>Real data</strong> displays <code>--</code> until the GigaMaps API token is configured; switch to <strong>Demo preview</strong> to inspect synthetic/reference figures, or click any card to open that country's school map at the latest timeframe.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" id="giga-country-grid">
-              <!-- Populated from the seven-country reference dataset. -->
+              <!-- Populated from live GigaMaps API or Demo preview reference dataset. -->
             </div>
 
             <details class="text-xs border border-dashed border-cyan-300 rounded-xl px-4 py-3 bg-white/60">
               <summary class="font-semibold text-cyan-800 cursor-pointer select-none">Data coverage and source notes</summary>
               <div class="mt-3 space-y-1.5 text-slate-600 leading-relaxed font-mono text-[11px]">
-                <p>Reference values are currently available for Kenya, Ghana, and Nigeria. Other focus economies remain unreported until comparable school-connectivity data is available.</p>
-                <p>The coverage bar is the share of schools reported connected to the internet; it is not an electricity-access measure.</p>
+                <p><strong>Real data mode:</strong> Displays <code>--</code> across all seven focus economies until a live GigaMaps API token (<code>GIGA_API_KEY</code>) is supplied.</p>
+                <p><strong>Demo preview mode:</strong> Shows synthetic/reference baseline figures for Kenya (54%), Ghana (47%), and Nigeria (21%) for demonstration. Other focus economies remain unreported (<code>--</code>) rather than inferred.</p>
+                <p><strong>Map cross-link:</strong> Clicking any country card opens the Landing Page Subnational Explorer for that country with Giga school points enabled at the most recent available timeframe (<code>2026-09</code>).</p>
               </div>
             </details>
           </div>
@@ -5788,7 +5870,7 @@
       const tbody = document.getElementById('macro-fiscal-table-tbody');
       if (!tbody) return;
 
-      const rows = MACRO_FISCAL_DATA.comparison_table || [];
+      const rows = (MACRO_FISCAL_DATA.comparison_table || []).filter(r => typeof _removedCountries === 'undefined' || !_removedCountries.has(r.iso3));
 
       const diagnosisTooltips = {
         'High Tension (Structural Recurrent Lock)': 'Structural Recurrent Lock: Over 92% of domestic education spending is locked in recurrent teacher salaries, leaving <8% for all capital investments, textbook replenishment, and device maintenance combined. Tech donations create an immediate OpEx cliff once grant funding expires.',
@@ -5877,6 +5959,253 @@
     let _activeSegment = 'national';
     let _activeAfrobarometerRound = 'r10';
     let _tab3ActiveIso = 'RWA';
+    let _downloadedCountryProfiles = {};
+    const DOWNLOADED_COMPARISON_STORAGE_KEY = 'edtech_comparison_downloaded_countries';
+    let _activeDownloadedCountryIsos = new Set();
+    try {
+      const savedDownloadedCountries = JSON.parse(localStorage.getItem(DOWNLOADED_COMPARISON_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedDownloadedCountries)) {
+        _activeDownloadedCountryIsos = new Set(
+          savedDownloadedCountries.filter(iso => typeof iso === 'string' && /^[A-Z]{3}$/.test(iso))
+        );
+      }
+    } catch (error) {
+      console.error('Unable to restore selected downloaded countries:', error);
+    }
+
+    const CORE_7_META = [
+      { iso: 'KEN', name: 'Kenya', flag: 'ke' },
+      { iso: 'RWA', name: 'Rwanda', flag: 'rw' },
+      { iso: 'TZA', name: 'Tanzania', flag: 'tz' },
+      { iso: 'GHA', name: 'Ghana', flag: 'gh' },
+      { iso: 'NGA', name: 'Nigeria', flag: 'ng' },
+      { iso: 'ZMB', name: 'Zambia', flag: 'zm' },
+      { iso: 'MUS', name: 'Mauritius', flag: 'mu' }
+    ];
+    const _removedCountries = new Set();
+    window._removedCountries = _removedCountries;
+
+    function getActiveCoreCountries() {
+      return CORE_7_META.filter(c => !_removedCountries.has(c.iso)).map(c => c.iso);
+    }
+
+    function getActiveDownloadedCountryIsos() {
+      return [..._activeDownloadedCountryIsos].filter(iso => Boolean(_downloadedCountryProfiles[iso]));
+    }
+
+    function persistActiveDownloadedCountryIsos() {
+      try {
+        localStorage.setItem(DOWNLOADED_COMPARISON_STORAGE_KEY, JSON.stringify(getActiveDownloadedCountryIsos()));
+      } catch (error) {
+        console.error('Unable to save selected downloaded countries:', error);
+      }
+    }
+
+    function renderAddCountryDropdown() {
+      const menu = document.getElementById('add-country-dropdown');
+      if (!menu) return;
+      const missing = CORE_7_META.filter(c => _removedCountries.has(c.iso));
+      const downloaded = Object.values(_downloadedCountryProfiles);
+      const selectedDownloaded = new Set(getActiveDownloadedCountryIsos());
+      const availableDownloaded = downloaded.filter(profile => !selectedDownloaded.has(profile.iso3));
+      if (missing.length === 0 && availableDownloaded.length === 0) {
+        menu.innerHTML = `
+          <div class="px-3 py-2 text-[11px] text-slate-500 text-center">
+            All focus countries are active and all downloaded profiles are already added.
+          </div>
+        `;
+        return;
+      }
+      menu.innerHTML = `
+        ${missing.length ? `
+          <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Restore original country</div>
+          ${missing.map(c => `
+            <button type="button" onclick="restoreCountryToDashboard('${c.iso}')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-900 transition cursor-pointer">
+              <img src="https://flagcdn.com/w40/${c.flag}.png" class="flag-img" alt="${c.iso}">
+              <span>${c.name} (${c.iso})</span>
+            </button>
+          `).join('')}
+        ` : ''}
+        ${availableDownloaded.length ? `
+          ${missing.length ? '<div class="border-t border-slate-100 my-1"></div>' : ''}
+          <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Add downloaded country</div>
+          ${availableDownloaded.map(profile => {
+            const iso = escapeLocalProfileHtml(profile.iso3);
+            const name = escapeLocalProfileHtml(profile.name || profile.iso3);
+            const flagCode = getCountryFlagCode(profile.iso3);
+            return `
+              <button type="button" onclick="addDownloadedCountryToDashboard('${iso}')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-900 transition cursor-pointer">
+                ${flagCode ? `<img src="https://flagcdn.com/w40/${flagCode}.png" class="flag-img" alt="${iso}">` : `<span class="w-5 text-center font-mono">${iso}</span>`}
+                <span class="min-w-0">
+                  <span class="block truncate">${name} (${iso})</span>
+                  <span class="block text-[9px] text-emerald-700 font-bold">Downloaded · add to comparison</span>
+                </span>
+              </button>
+            `;
+          }).join('')}
+        ` : ''}
+      `;
+    }
+
+    function toggleAddCountryMenu() {
+      const menu = document.getElementById('add-country-dropdown');
+      if (!menu) return;
+      renderAddCountryDropdown();
+      menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('add-country-card-wrapper');
+      const menu = document.getElementById('add-country-dropdown');
+      if (wrapper && menu && !wrapper.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function syncRemovedCountriesAcrossDashboard() {
+      CORE_7_META.forEach(({ iso }) => {
+        const isRemoved = _removedCountries.has(iso);
+
+        // 1. 7-Country selector cards
+        const card = document.getElementById('card-' + iso);
+        if (card) card.classList.toggle('hidden', isRemoved);
+
+        // 2. Compare dropdown menu & hidden select
+        document.querySelectorAll(`#compare-dropdown-menu button[onclick="selectCompareOption('${iso}')"]`).forEach(btn => {
+          btn.classList.toggle('hidden', isRemoved);
+        });
+        const compOpt = document.querySelector(`#compare-country-select option[value="${iso}"]`);
+        if (compOpt) compOpt.disabled = isRemoved;
+
+        // 3. Tab 3 6-Pillars country pills
+        const tab3Pill = document.getElementById('tab3-pill-' + iso);
+        if (tab3Pill) tab3Pill.classList.toggle('hidden', isRemoved);
+
+        // 4. All data tables across the dashboard (6-Pillars matrix, Heatmap, Landscape)
+        document.querySelectorAll(`tr[data-country-iso="${iso}"]`).forEach(tr => {
+          tr.classList.toggle('hidden', isRemoved);
+        });
+
+        // 5. Giga connectivity country cards
+        const gigaCard = document.getElementById('giga-card-' + iso);
+        if (gigaCard) gigaCard.classList.toggle('hidden', isRemoved);
+      });
+
+      // 6. Re-render Macro-Fiscal table so removed countries are excluded
+      if (typeof renderMacroFiscalTable === 'function') {
+        try { renderMacroFiscalTable(); } catch (e) {}
+      }
+
+      // 7. Handle empty state if all 7 countries are removed
+      const activeList = getActiveCoreCountries();
+      const detailPanel = document.getElementById('country-detail-panel');
+      const deepDivePanel = document.getElementById('kenya-ecosystem-deepdive');
+      const tab3Card = document.getElementById('tab3-country-profile-card');
+      let emptyBanner = document.getElementById('all-countries-removed-banner');
+
+      const hasDownloadedCountries = getActiveDownloadedCountryIsos().length > 0;
+      if (activeList.length === 0 && !hasDownloadedCountries) {
+        if (detailPanel) detailPanel.classList.add('hidden');
+        if (deepDivePanel) deepDivePanel.classList.add('hidden');
+        if (tab3Card) {
+          tab3Card.innerHTML = `
+            <div class="text-center py-8 text-slate-500 text-sm">
+              All focus countries have been removed. Use the <strong>+</strong> card in the Country Comparative Deep Dive tab to restore a country.
+            </div>
+          `;
+        }
+        if (!emptyBanner && detailPanel && detailPanel.parentNode) {
+          emptyBanner = document.createElement('div');
+          emptyBanner.id = 'all-countries-removed-banner';
+          emptyBanner.className = 'bg-white rounded-2xl border border-dashed border-slate-300 p-8 mb-10 text-center text-slate-600 text-sm';
+          emptyBanner.innerHTML = 'All 7 focus countries have been removed from the dashboard. Click the <strong>+</strong> card above to restore one or more countries.';
+          detailPanel.parentNode.insertBefore(emptyBanner, detailPanel);
+        }
+        if (emptyBanner) emptyBanner.classList.remove('hidden');
+      } else {
+        if (detailPanel) detailPanel.classList.remove('hidden');
+        if (deepDivePanel) deepDivePanel.classList.remove('hidden');
+        if (emptyBanner) emptyBanner.classList.add('hidden');
+        if (activeList.length === 0 && tab3Card) {
+          tab3Card.innerHTML = `
+            <div class="text-center py-8 text-slate-500 text-sm">
+              No original focus countries are active. Locally downloaded profiles remain available in the Country Comparative Deep Dive tab.
+            </div>
+          `;
+        }
+      }
+
+      renderAddCountryDropdown();
+    }
+
+    function removeCountryFromDashboard(iso) {
+      if (!iso) return;
+      iso = iso.toUpperCase();
+      _removedCountries.add(iso);
+
+      if (_comparisonIso === iso) {
+        selectCompareOption('');
+      }
+
+      syncRemovedCountriesAcrossDashboard();
+
+      const activeList = getActiveCoreCountries();
+      if (activeList.length > 0) {
+        if (_activeIso === iso) {
+          selectCountry(activeList[0]);
+        } else {
+          renderActiveLens();
+        }
+        if (_tab3ActiveIso === iso) {
+          selectTab3Country(activeList[0], false);
+        }
+      } else {
+        const downloadedIso = getActiveDownloadedCountryIsos()[0];
+        if (_activeIso === iso && downloadedIso) selectCountry(downloadedIso);
+        else renderActiveLens();
+      }
+    }
+
+    function restoreCountryToDashboard(iso) {
+      if (!iso) return;
+      iso = iso.toUpperCase();
+      _removedCountries.delete(iso);
+
+      const menu = document.getElementById('add-country-dropdown');
+      if (menu) menu.classList.add('hidden');
+
+      syncRemovedCountriesAcrossDashboard();
+      selectCountry(iso);
+    }
+
+    function addDownloadedCountryToDashboard(iso) {
+      if (!_downloadedCountryProfiles[iso] || !countryData[iso]) return;
+      _activeDownloadedCountryIsos.add(iso);
+      persistActiveDownloadedCountryIsos();
+      const menu = document.getElementById('add-country-dropdown');
+      if (menu) menu.classList.add('hidden');
+      renderDownloadedCountryCards();
+      renderDownloadedCompareOptions();
+      syncRemovedCountriesAcrossDashboard();
+      selectCountry(iso);
+    }
+
+    function removeDownloadedCountryFromDashboard(iso) {
+      if (!_activeDownloadedCountryIsos.delete(iso)) return;
+      persistActiveDownloadedCountryIsos();
+      if (_comparisonIso === iso) setComparisonCountry('');
+      renderDownloadedCountryCards();
+      renderDownloadedCompareOptions();
+      syncRemovedCountriesAcrossDashboard();
+      if (_activeIso === iso) {
+        const fallbackIso = getActiveCoreCountries()[0] || getActiveDownloadedCountryIsos()[0];
+        if (fallbackIso) selectCountry(fallbackIso);
+        else {
+          _activeIso = 'KEN';
+          renderActiveLens();
+        }
+      }
+    }
 
     const countryData = {
       'KEN': {
@@ -6686,6 +7015,211 @@
       ]
     };
 
+    function formatLocalCountryMetric(metric, unit = '') {
+      if (!metric || !Number.isFinite(Number(metric.value))) return '—';
+      const value = Number(metric.value).toLocaleString(undefined, { maximumSignificantDigits: 5 });
+      return unit === '%' ? `${value}%` : unit ? `${value} ${unit}` : value;
+    }
+
+    function getCountryFlagCode(iso) {
+      const code = countryData[iso]?.iso2 || window.getAfricaCountryData?.(iso)?.iso2;
+      const normalized = String(code || '').toLowerCase();
+      if (/^[a-z]{2}$/.test(normalized)) return normalized;
+      return { KEN: 'ke', RWA: 'rw', TZA: 'tz', GHA: 'gh', NGA: 'ng', ZMB: 'zm', MUS: 'mu' }[iso] || '';
+    }
+
+    function buildDownloadedCountryData(profile) {
+      const metrics = profile.metrics || {};
+      const macro = window.getAfricaCountryData?.(profile.iso3);
+      const internet = metrics['IT.NET.USER.ZS'];
+      const schoolElectricity = metrics['SCHBSP.1.WELEC'];
+      const uisEducationBudget = metrics['XGOVEXP.IMF'];
+      const imfEducationBudget = metrics.imf_education_pct_budget;
+      const useImfBudget = Boolean(imfEducationBudget && (
+        !uisEducationBudget || String(imfEducationBudget.year || '') > String(uisEducationBudget.year || '')
+      ));
+      const educationBudget = useImfBudget ? imfEducationBudget : uisEducationBudget;
+      const educationBudgetSource = useImfBudget
+        ? `IMF GFS COFOG (${imfEducationBudget.year || 'year n/a'})`
+        : uisEducationBudget
+          ? `UNESCO UIS (${uisEducationBudget.year || 'year n/a'})`
+          : '';
+      const pupilTeacherRatio = metrics['PTRHC.1'];
+      const cleanName = profile.name || macro?.name || profile.iso3;
+
+      return {
+        name: `${cleanName} (${profile.iso3})`,
+        iso2: macro?.iso2 || '',
+        badge: 'User-added · Local data',
+        badgeClass: 'bg-blue-100 text-blue-800 border border-blue-300 font-bold',
+        archetype: 'Locally downloaded country profile',
+        isUserDownloaded: true,
+        downloadProfile: profile,
+        gap1Score: 'Not scored',
+        gap2Score: 'Not scored',
+        gap3Score: 'Not scored',
+        net: formatLocalCountryMetric(internet, '%'),
+        elec: formatLocalCountryMetric(schoolElectricity, '%'),
+        bb: '—',
+        gdp: formatLocalCountryMetric(metrics['NY.GDP.PCAP.CD'], 'USD'),
+        edbudget: formatLocalCountryMetric(educationBudget, '%'),
+        edbudgetSource: educationBudgetSource,
+        data: '—',
+        lang: '—',
+        aiscore: '—',
+        ptr: formatLocalCountryMetric(pupilTeacherRatio),
+        desc1: internet
+          ? `World Bank internet-use estimate: ${formatLocalCountryMetric(internet, '%')} (${internet.year || 'year not recorded'}). Other connectivity values appear only when present in the local downloads.`
+          : 'No World Bank internet-use value was found in the local downloads.',
+        desc2: educationBudget
+          ? `Education expenditure: ${formatLocalCountryMetric(educationBudget, '%')} of government budget (${educationBudget.year || 'year not recorded'}; ${educationBudgetSource}).`
+          : 'No education-budget share was found in the local downloads.',
+        desc3: pupilTeacherRatio
+          ? `UNESCO UIS primary pupil-teacher ratio: ${formatLocalCountryMetric(pupilTeacherRatio)} (${pupilTeacherRatio.year || 'year not recorded'}). Composite gap scores are not calculated for downloaded countries.`
+          : 'No primary pupil-teacher ratio was found in the local downloads. Composite gap scores are not calculated for downloaded countries.',
+        deepDive: {
+          countryTitle: `${cleanName} — locally downloaded data`,
+          countryDesc: 'Values below come from this workspace’s country-specific source files. Missing indicators are left unavailable; they are not estimated from other countries.'
+        }
+      };
+    }
+
+    function renderDownloadedCountryCards() {
+      const grid = document.getElementById('country-selector-grid');
+      const addCard = document.getElementById('add-country-card-wrapper');
+      if (!grid || !addCard) return;
+      grid.querySelectorAll('[data-user-downloaded-country-card]').forEach(card => card.remove());
+
+      getActiveDownloadedCountryIsos().forEach(iso => {
+        const profile = _downloadedCountryProfiles[iso];
+        const card = document.createElement('div');
+        card.id = `card-${iso}`;
+        card.dataset.userDownloadedCountryCard = 'true';
+        card.className = 'country-card p-3 rounded-xl border-2 border-blue-300 bg-white text-left transition hover:shadow-md cursor-pointer';
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.addEventListener('click', () => selectCountry(iso));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectCountry(iso);
+          }
+        });
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-1 mb-1.5';
+        const flag = document.createElement('span');
+        flag.className = 'inline-flex items-center';
+        const flagCode = getCountryFlagCode(iso);
+        if (flagCode) {
+          const image = document.createElement('img');
+          image.src = `https://flagcdn.com/w40/${flagCode}.png`;
+          image.alt = iso;
+          image.className = 'flag-img';
+          flag.appendChild(image);
+        } else {
+          flag.textContent = iso;
+        }
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] leading-none font-bold text-slate-400 hover:text-rose-700 hover:bg-rose-100 transition cursor-pointer';
+        removeButton.title = 'Remove from comparison (keeps downloaded files)';
+        removeButton.setAttribute('aria-label', `Remove ${profile.name || iso} from comparison`);
+        removeButton.textContent = '×';
+        removeButton.addEventListener('click', event => {
+          event.stopPropagation();
+          removeDownloadedCountryFromDashboard(iso);
+        });
+        top.append(flag, removeButton);
+
+        const name = document.createElement('div');
+        name.className = 'font-extrabold text-slate-900 text-xs sm:text-sm';
+        name.textContent = profile.name || iso;
+        const downloadedLabel = document.createElement('div');
+        downloadedLabel.className = 'text-[9px] text-emerald-700 mt-1 font-bold';
+        downloadedLabel.textContent = 'Downloaded · added to comparison';
+        const details = document.createElement('div');
+        details.className = 'text-[10px] text-blue-800 mt-1 font-semibold';
+        details.textContent = `${profile.values?.length || 0} available values · ${iso}`;
+        card.append(top, name, downloadedLabel, details);
+        grid.insertBefore(card, addCard);
+      });
+      updateDownloadedCountryCardSelection();
+    }
+
+    function updateDownloadedCountryCardSelection() {
+      document.querySelectorAll('[data-user-downloaded-country-card]').forEach(card => {
+        const selected = card.id === `card-${_activeIso}`;
+        card.classList.toggle('ring-2', selected);
+        card.classList.toggle('ring-offset-1', selected);
+        card.classList.toggle('ring-slate-900', selected);
+        card.classList.toggle('shadow-md', selected);
+        card.classList.toggle('bg-blue-50', selected);
+      });
+    }
+
+    function renderDownloadedCompareOptions() {
+      const menu = document.getElementById('compare-dropdown-menu');
+      const select = document.getElementById('compare-country-select');
+      if (!menu || !select) return;
+      menu.querySelectorAll('[data-downloaded-compare-option]').forEach(option => option.remove());
+      select.querySelectorAll('option[data-downloaded-compare-option]').forEach(option => option.remove());
+
+      getActiveDownloadedCountryIsos().forEach(iso => {
+        const profile = _downloadedCountryProfiles[iso];
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.downloadedCompareOption = 'true';
+        button.className = 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-900 transition';
+        button.addEventListener('click', () => selectCompareOption(iso));
+        const flagCode = getCountryFlagCode(iso);
+        if (flagCode) {
+          const image = document.createElement('img');
+          image.src = `https://flagcdn.com/w40/${flagCode}.png`;
+          image.alt = iso;
+          image.className = 'flag-img';
+          button.appendChild(image);
+        }
+        const label = document.createElement('span');
+        label.textContent = `${profile.name || iso} (${iso}) · local`;
+        button.appendChild(label);
+        menu.appendChild(button);
+
+        const option = document.createElement('option');
+        option.value = iso;
+        option.textContent = `${profile.name || iso} (local)`;
+        option.dataset.downloadedCompareOption = 'true';
+        select.appendChild(option);
+      });
+    }
+
+    function hydrateDownloadedCountryProfiles(profiles) {
+      const next = profiles && typeof profiles === 'object' ? profiles : {};
+      const selectedBefore = [..._activeDownloadedCountryIsos];
+      Object.keys(_downloadedCountryProfiles).forEach(iso => {
+        if (!next[iso] && countryData[iso]?.isUserDownloaded) delete countryData[iso];
+      });
+      _downloadedCountryProfiles = next;
+      _activeDownloadedCountryIsos = new Set(selectedBefore.filter(iso => Boolean(next[iso])));
+      if (_activeDownloadedCountryIsos.size !== selectedBefore.length) persistActiveDownloadedCountryIsos();
+      Object.values(next).forEach(profile => {
+        if (profile?.iso3) countryData[profile.iso3] = buildDownloadedCountryData(profile);
+      });
+      renderDownloadedCountryCards();
+      renderDownloadedCompareOptions();
+      if (typeof syncRemovedCountriesAcrossDashboard === 'function') syncRemovedCountriesAcrossDashboard();
+      if (_comparisonIso && (
+        !countryData[_comparisonIso] ||
+        (countryData[_comparisonIso].isUserDownloaded && !_activeDownloadedCountryIsos.has(_comparisonIso))
+      )) setComparisonCountry('');
+      const activeCountry = countryData[_activeIso];
+      if (_activeIso && (!activeCountry || (activeCountry.isUserDownloaded && !_activeDownloadedCountryIsos.has(_activeIso)))) {
+        const fallbackIso = getActiveCoreCountries()[0] || getActiveDownloadedCountryIsos()[0];
+        if (fallbackIso) selectCountry(fallbackIso);
+        else _activeIso = 'KEN';
+      }
+    }
+
     function getCountryQuotes(iso) {
       if (COUNTRY_TESTIMONIES[iso] && COUNTRY_TESTIMONIES[iso].length > 0) {
         return COUNTRY_TESTIMONIES[iso];
@@ -6715,7 +7249,19 @@
         'GHA': 'Ghana', 'NGA': 'Nigeria', 'ZMB': 'Zambia', 'MUS': 'Mauritius'
       };
       const cNameEl = document.getElementById('profile-voice-country');
-      if (cNameEl) cNameEl.textContent = countryNames[iso] || iso;
+      const country = countryData[iso];
+      if (cNameEl) cNameEl.textContent = country?.name?.replace(/^[^\w\s]+\s*/, '') || countryNames[iso] || iso;
+
+      if (country?.isUserDownloaded) {
+        const quoteEl = document.getElementById('profile-voice-quote');
+        const citeEl = document.getElementById('profile-voice-citation');
+        const badgeEl = document.getElementById('profile-voice-count-badge');
+        if (quoteEl) quoteEl.textContent = 'No field testimony was included in this country’s downloaded data.';
+        if (citeEl) citeEl.textContent = 'Local source files only; no testimony has been inferred.';
+        if (badgeEl) badgeEl.textContent = 'No quotes';
+        _activeVoiceQuoteIndex = 0;
+        return;
+      }
 
       const quotes = getCountryQuotes(iso);
       _activeVoiceQuoteIndex = 0;
@@ -6753,7 +7299,9 @@
 
     function selectCountry(iso) {
       if (!iso) return;
-      _activeIso = iso.toUpperCase();
+      const normalizedIso = iso.toUpperCase();
+      if (countryData[normalizedIso]?.isUserDownloaded && !_activeDownloadedCountryIsos.has(normalizedIso)) return;
+      _activeIso = normalizedIso;
 
       try {
         localStorage.setItem('edtech_selected_country', _activeIso);
@@ -6773,14 +7321,16 @@
         const card = document.getElementById('card-' + cIso);
         if (!card) return;
         const s = severityStyles[cIso];
+        const hiddenClass = (typeof _removedCountries !== 'undefined' && _removedCountries.has(cIso)) ? ' hidden' : '';
         if (cIso === _activeIso) {
           // Selected: retains score-based border + lightly shaded pastel background + active ring
-          card.className = `country-card p-3 rounded-xl ${s.border} ${s.activeBg} text-left transition hover:shadow-md ring-2 ring-offset-1 ring-slate-900 shadow-md`;
+          card.className = `country-card p-3 rounded-xl ${s.border} ${s.activeBg} text-left transition hover:shadow-md ring-2 ring-offset-1 ring-slate-900 shadow-md cursor-pointer${hiddenClass}`;
         } else {
           // Unselected: ALWAYS keeps its score-based border + crisp white background
-          card.className = `country-card p-3 rounded-xl ${s.border} bg-white text-left transition hover:shadow-md`;
+          card.className = `country-card p-3 rounded-xl ${s.border} bg-white text-left transition hover:shadow-md cursor-pointer${hiddenClass}`;
         }
       });
+      updateDownloadedCountryCardSelection();
 
       let d = countryData[_activeIso];
       if (!d && typeof window.getAfricaCountryData === 'function') {
@@ -6827,8 +7377,12 @@
         b.textContent = d.badge;
         b.className = 'badge-pill ' + d.badgeClass;
       }
-      const archEl = document.getElementById('country-archetype');
-      if (archEl) archEl.textContent = d.archetype;
+      const discrepancyScale = document.getElementById('country-discrepancy-scale');
+      if (discrepancyScale) {
+        discrepancyScale.textContent = d.isUserDownloaded
+          ? 'Composite discrepancy scores are not calculated for downloaded countries.'
+          : 'Discrepancy Scale: 9 (Min) to 45 (Max Fragility)';
+      }
 
       if (document.getElementById('gap1-score')) document.getElementById('gap1-score').textContent = d.gap1Score;
       if (document.getElementById('gap2-score')) document.getElementById('gap2-score').textContent = d.gap2Score;
@@ -6887,6 +7441,34 @@
       const bPtr = document.getElementById('bar-ptr');
       if (bPtr) { bPtr.style.width = Math.min(100, (ptrVal / 70) * 100) + '%'; bPtr.className = ptrVal <= 35 ? 'bg-emerald-600 h-full rounded-full' : (ptrVal <= 45 ? 'bg-amber-500 h-full rounded-full' : 'bg-rose-500 h-full rounded-full'); }
 
+      if (d.isUserDownloaded) {
+        const gdpBar = document.getElementById('bar-gdp');
+        const gdpValue = parseFloat(String(d.gdp).replace(/[^0-9.-]/g, ''));
+        if (gdpBar) {
+          gdpBar.style.width = Number.isFinite(gdpValue) ? Math.min(100, (gdpValue / 40000) * 100) + '%' : '0%';
+          gdpBar.className = Number.isFinite(gdpValue)
+            ? 'bg-indigo-600 h-full rounded-full transition-all duration-300'
+            : 'bg-slate-300 h-full rounded-full transition-all duration-300';
+        }
+        [
+          ['bar-net', d.net],
+          ['bar-elec', d.elec],
+          ['bar-bb', d.bb],
+          ['bar-edbudget', d.edbudget],
+          ['bar-data', d.data],
+          ['bar-lang', d.lang],
+          ['bar-aiscore', d.aiscore],
+          ['bar-ptr', d.ptr]
+        ].forEach(([id, value]) => {
+          if (Number.isFinite(parseFloat(value))) return;
+          const bar = document.getElementById(id);
+          if (bar) {
+            bar.style.width = '0%';
+            bar.className = 'bg-slate-300 h-full rounded-full transition-all duration-300';
+          }
+        });
+      }
+
       if (document.getElementById('gap1-desc')) document.getElementById('gap1-desc').textContent = d.desc1;
       if (document.getElementById('gap2-desc')) document.getElementById('gap2-desc').textContent = d.desc2;
       if (document.getElementById('gap3-desc')) document.getElementById('gap3-desc').textContent = d.desc3;
@@ -6925,7 +7507,15 @@
     function getPillarScoreStyling(scoreStr) {
       // scoreStr like "Score: 7 / 15" — parse only the numerator
       const match = (scoreStr || '').match(/(\d+)\s*\/\s*15/);
-      const num = match ? parseInt(match[1]) : 0;
+      if (!match) {
+        return {
+          border: 'border-2 border-slate-300',
+          bg: 'bg-white',
+          flagText: 'Not scored',
+          flagClass: 'bg-slate-100 text-slate-600 border-slate-300'
+        };
+      }
+      const num = parseInt(match[1]);
       if (num <= 5) return { 
         border: 'border-2 border-emerald-500', 
         bg: 'bg-white',
@@ -7174,6 +7764,15 @@
     function updateSpatialDisparityBanner() {
       const container = document.getElementById('spatial-disparity-container');
       if (!container) return;
+
+      if (countryData[_activeIso]?.isUserDownloaded || countryData[_comparisonIso]?.isUserDownloaded) {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
+            Afrobarometer spatial comparisons are not available for every locally downloaded country. No values are inferred; downloaded DHS urban/rural observations, when present, are listed in the source-data view below.
+          </div>
+        `;
+        return;
+      }
 
       const round = _activeAfrobarometerRound || 'r10';
 
@@ -8335,6 +8934,143 @@
       `;
     }
 
+    function escapeLocalProfileHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function renderCountrySummaryMetrics(iso) {
+      const d = countryData[iso] || {};
+      const profile = _downloadedCountryProfiles[iso];
+      const metrics = profile?.metrics || {};
+      const sourceFor = (metric, label) => metric
+        ? `${label} · ${metric.year || metric.period || 'year n/a'}`
+        : profile ? 'Not available in local files' : 'Existing dashboard profile';
+      const rows = [
+        ['Internet users', d.net, sourceFor(metrics['IT.NET.USER.ZS'], 'World Bank WDI')],
+        ['Primary schools with electricity', d.elec, sourceFor(metrics['SCHBSP.1.WELEC'], 'UNESCO UIS')],
+        ['Fixed broadband subscriptions', d.bb, profile ? 'Not fetched by current local sources' : 'Existing dashboard profile'],
+        ['GDP per capita', d.gdp, sourceFor(metrics['NY.GDP.PCAP.CD'], 'World Bank WDI')],
+        ['Education budget share', d.edbudget, d.edbudgetSource || (profile ? 'Not available in local files' : 'Existing dashboard profile')],
+        ['Data affordability indicator', d.data, profile ? 'Not fetched by current local sources' : 'Existing dashboard profile'],
+        ['Instructional language', d.lang, profile ? 'Not included in current local sources' : 'Existing dashboard profile'],
+        ['AI language benchmark', d.aiscore, profile ? 'Not included in current local sources' : 'Existing dashboard profile'],
+        ['Primary pupil-teacher ratio', d.ptr, sourceFor(metrics['PTRHC.1'], 'UNESCO UIS')]
+      ];
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+          ${rows.map(([label, value, source]) => `
+            <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <div class="flex items-start justify-between gap-2 text-xs">
+                <span class="text-slate-600">${escapeLocalProfileHtml(label)}</span>
+                <strong class="text-slate-900 text-right">${escapeLocalProfileHtml(value || '—')}</strong>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">${escapeLocalProfileHtml(source)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCoreCountrySummaryCard(iso, isComparison) {
+      const d = countryData[iso];
+      if (!d) return `<div class="p-6 bg-slate-50 rounded-xl border border-slate-200 text-slate-500">Country data unavailable for ${escapeLocalProfileHtml(iso)}</div>`;
+      const flagCode = getCountryFlagCode(iso);
+      const flag = flagCode
+        ? `<img src="https://flagcdn.com/w40/${flagCode}.png" class="flag-img" alt="${escapeLocalProfileHtml(iso)}">`
+        : '';
+      const name = d.name.replace(/^[^\w\s]+\s*/, '').replace(/\s+\([A-Z]{3}\)$/, '');
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 h-full">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-4">
+            <div>
+              <span class="badge-pill ${isComparison ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-blue-100 text-blue-800 border-blue-200'} text-[10px] font-bold border">${isComparison ? 'Comparison Country' : 'Selected Country'}</span>
+              <h3 class="text-xl font-black text-slate-900 flex items-center gap-2 mt-2">${flag}<span>${escapeLocalProfileHtml(name)} (${escapeLocalProfileHtml(iso)})</span></h3>
+            </div>
+            <span class="badge-pill bg-slate-100 text-slate-700 text-[10px] font-bold border border-slate-200">Dashboard profile</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-4">Existing dashboard indicators are shown as currently published; locally downloaded measurements are listed separately for the added country.</p>
+          ${renderCountrySummaryMetrics(iso)}
+        </div>
+      `;
+    }
+
+    function renderDownloadedCountryCard(iso, isComparison) {
+      const profile = _downloadedCountryProfiles[iso];
+      const d = countryData[iso];
+      if (!profile || !d) return renderLensCard(iso, isComparison);
+
+      const groups = {};
+      (profile.values || []).forEach(item => {
+        const source = item.source || 'Downloaded source';
+        (groups[source] ||= []).push(item);
+      });
+      const groupHtml = Object.entries(groups).map(([source, items]) => `
+        <section class="rounded-xl border border-slate-200 overflow-hidden">
+          <h4 class="px-3 py-2 bg-slate-50 text-xs font-bold text-slate-800 border-b border-slate-200">${escapeLocalProfileHtml(source)}</h4>
+          <div class="max-h-56 overflow-y-auto divide-y divide-slate-100">
+            ${items.map(item => {
+              const number = Number(item.value);
+              const value = Number.isFinite(number)
+                ? number.toLocaleString(undefined, { maximumSignificantDigits: 5 })
+                : escapeLocalProfileHtml(item.value);
+              const unit = item.unit ? ` ${escapeLocalProfileHtml(item.unit)}` : '';
+              const date = item.period || item.year || '';
+              return `<div class="px-3 py-2 flex items-start justify-between gap-3 text-xs">
+                <span class="text-slate-600">${escapeLocalProfileHtml(item.label)}${date ? `<span class="block text-[10px] text-slate-400">${escapeLocalProfileHtml(date)}</span>` : ''}</span>
+                <strong class="text-slate-900 text-right shrink-0">${value}${unit}</strong>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+      const coverage = Object.values(profile.source_coverage || {}).map(source => {
+        const labels = {
+          available: ['Available', 'bg-emerald-50 text-emerald-800 border-emerald-200'],
+          no_data: ['No rows', 'bg-slate-100 text-slate-600 border-slate-200'],
+          failed: ['Fetch failed', 'bg-rose-50 text-rose-800 border-rose-200'],
+          not_downloaded: ['Not downloaded', 'bg-slate-50 text-slate-500 border-slate-200']
+        };
+        const [label, classes] = labels[source.status] || ['Unknown', 'bg-slate-50 text-slate-500 border-slate-200'];
+        return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[10px] ${classes}"><strong>${escapeLocalProfileHtml(source.name)}:</strong> ${label}</span>`;
+      }).join('');
+      const flagCode = getCountryFlagCode(iso);
+      const flag = flagCode
+        ? `<img src="https://flagcdn.com/w40/${flagCode}.png" class="flag-img" alt="${escapeLocalProfileHtml(iso)}">`
+        : '';
+      const downloadedAt = profile.downloaded_at
+        ? `Last fetched ${escapeLocalProfileHtml(profile.downloaded_at.replace('T', ' ').replace('Z', ' UTC'))}`
+        : 'Local files detected in this workspace';
+      const role = isComparison ? 'Comparison Country' : 'Selected Country';
+      const iatiNotice = groups['IATI Aid Datastore']
+        ? '<p class="text-[10px] text-slate-500 mb-3">IATI aid figures are annual USD values as reported; the latest reporting year may be incomplete.</p>'
+        : '';
+
+      return `
+        <div class="bg-white rounded-2xl border border-blue-200 shadow-sm p-5 sm:p-6 h-full">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200 mb-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="badge-pill bg-blue-100 text-blue-800 text-[10px] font-bold border border-blue-200">${role}</span>
+                <span class="badge-pill bg-slate-100 text-slate-700 text-[10px] font-bold border border-slate-200">Local download</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 flex items-center gap-2">${flag}<span>${escapeLocalProfileHtml(profile.name || iso)} (${escapeLocalProfileHtml(iso)})</span></h3>
+              <p class="text-[10px] text-slate-500 mt-1">${downloadedAt}</p>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">${(profile.values || []).length} values</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-4">Only values found in this workspace's fetched files are shown. Blank or unavailable indicators are not estimated.</p>
+          ${renderCountrySummaryMetrics(iso)}
+          ${iatiNotice}
+          <div class="flex flex-wrap gap-1.5 mb-4">${coverage || '<span class="text-xs text-slate-500">No source coverage details available.</span>'}</div>
+          <div class="space-y-3">
+            ${groupHtml || '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">Local source output exists, but no indicator values are available to display.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
     // =================================================================
     // MAIN ORCHESTRATOR: RENDER ACTIVE LENS (SINGLE OR DUAL-COUNTRY)
     // =================================================================
@@ -8342,14 +9078,18 @@
       const container = document.getElementById('lens-display-container');
       if (!container) return;
 
+      const primaryIsDownloaded = Boolean(countryData[_activeIso]?.isUserDownloaded);
+      const hasDownloadedCountry = primaryIsDownloaded || Boolean(countryData[_comparisonIso]?.isUserDownloaded);
+      [1, 2, 3, 4].forEach(number => {
+        const button = document.getElementById(`btn-lens-${number}`);
+        if (!button) return;
+        button.disabled = hasDownloadedCountry;
+        button.classList.toggle('opacity-50', hasDownloadedCountry);
+        button.title = hasDownloadedCountry ? 'Downloaded country comparisons use available profile indicators, not lens narratives.' : '';
+      });
+
       const primaryD = countryData[_activeIso]?.deepDive;
       if (primaryD) {
-        const badge = document.getElementById('deepdive-archetype-badge');
-        if (badge) {
-          badge.textContent = primaryD.badgeText || 'Ecosystem Deep-Dive';
-          badge.className = 'badge-pill ' + (primaryD.badgeClass || 'bg-slate-100 text-slate-800') + ' font-bold border border-slate-200';
-        }
-
         const title = document.getElementById('deepdive-country-title');
         if (title) title.textContent = primaryD.countryTitle || `${_activeIso} Deep-Dive Triangulation`;
 
@@ -8367,21 +9107,30 @@
         4: 'Macro-Fiscal & Recurrent Cliff'
       };
       const lensCleanName = lensTitles[_activeLens] || `Lens ${_activeLens}`;
+      const comparatorCount = getActiveCoreCountries().length + getActiveDownloadedCountryIsos().length;
+      const renderCountryCard = (iso, isComparison) => {
+        if (countryData[iso]?.isUserDownloaded) return renderDownloadedCountryCard(iso, isComparison);
+        return hasDownloadedCountry
+          ? renderCoreCountrySummaryCard(iso, isComparison)
+          : renderLensCard(iso, isComparison);
+      };
 
       // Check if dual-country comparison is active
       if (_comparisonIso && _comparisonIso !== _activeIso && countryData[_comparisonIso]) {
+        const primaryFlag = getCountryFlagCode(_activeIso);
+        const comparisonFlag = getCountryFlagCode(_comparisonIso);
         container.innerHTML = `
           <div class="mb-4 flex flex-wrap items-center justify-between gap-3 bg-blue-50/90 border border-blue-200 rounded-xl px-4 py-2.5 text-xs text-blue-900 shadow-2xs">
             <div class="flex items-center gap-2">
-              <span class="font-bold uppercase tracking-wider text-[10px] bg-blue-200/80 text-blue-900 px-2 py-0.5 rounded">Dual-Country Benchmarking</span>
+              <span class="font-bold uppercase tracking-wider text-[10px] bg-blue-200/80 text-blue-900 px-2 py-0.5 rounded">${hasDownloadedCountry ? 'Country Profile Comparison' : 'Dual-Country Benchmarking'}</span>
               <span class="inline-flex items-center gap-1.5 flex-wrap">
                 Benchmarking 
-                <img src="https://flagcdn.com/w40/${{ 'KEN': 'ke', 'RWA': 'rw', 'TZA': 'tz', 'GHA': 'gh', 'NGA': 'ng', 'ZMB': 'zm', 'MUS': 'mu' }[_activeIso] || 'ke'}.png" class="flag-img" alt="${_activeIso}">
-                <strong>${countryData[_activeIso]?.name?.replace(/^[^\w\s]+\s*/, '') || _activeIso}</strong> 
+                ${primaryFlag ? `<img src="https://flagcdn.com/w40/${primaryFlag}.png" class="flag-img" alt="${_activeIso}">` : ''}
+                <strong>${escapeLocalProfileHtml(countryData[_activeIso]?.name?.replace(/^[^\w\s]+\s*/, '') || _activeIso)}</strong>
                 vs 
-                <img src="https://flagcdn.com/w40/${{ 'KEN': 'ke', 'RWA': 'rw', 'TZA': 'tz', 'GHA': 'gh', 'NGA': 'ng', 'ZMB': 'zm', 'MUS': 'mu' }[_comparisonIso] || 'rw'}.png" class="flag-img" alt="${_comparisonIso}">
-                <strong>${countryData[_comparisonIso]?.name?.replace(/^[^\w\s]+\s*/, '') || _comparisonIso}</strong> 
-                across <strong>${lensCleanName}</strong>
+                ${comparisonFlag ? `<img src="https://flagcdn.com/w40/${comparisonFlag}.png" class="flag-img" alt="${_comparisonIso}">` : ''}
+                <strong>${escapeLocalProfileHtml(countryData[_comparisonIso]?.name?.replace(/^[^\w\s]+\s*/, '') || _comparisonIso)}</strong>
+                ${hasDownloadedCountry ? 'using available profile indicators' : `across <strong>${lensCleanName}</strong>`}
               </span>
             </div>
             <button onclick="selectCompareOption('')" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-white border border-blue-300 hover:border-blue-400 px-2.5 py-1 rounded-lg transition shadow-2xs cursor-pointer">
@@ -8389,20 +9138,20 @@
             </button>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-            ${renderLensCard(_activeIso, false)}
-            ${renderLensCard(_comparisonIso, true)}
+            ${renderCountryCard(_activeIso, false)}
+            ${renderCountryCard(_comparisonIso, true)}
           </div>
         `;
       } else {
         container.innerHTML = `
           <div class="w-full">
-            ${renderLensCard(_activeIso, false)}
+            ${renderCountryCard(_activeIso, false)}
             <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-700">Dual-Country Benchmarking:</span>
                 <span>Select a second country in the <strong>Compare</strong> dropdown above to compare side-by-side across this lens.</span>
               </div>
-              <span class="text-[11px] font-mono text-slate-400">7 SSA comparator countries available</span>
+              <span class="text-[11px] font-mono text-slate-400">${comparatorCount} SSA comparator countr${comparatorCount === 1 ? 'y' : 'ies'} available</span>
             </div>
           </div>
         `;
@@ -8441,20 +9190,25 @@
     }
 
     function setComparisonCountry(iso) {
+      if (iso && countryData[iso]?.isUserDownloaded && !_activeDownloadedCountryIsos.has(iso)) return;
       _comparisonIso = iso;
       const compSelect = document.getElementById('compare-country-select');
       if (compSelect) compSelect.value = iso;
 
-      const flagMapCodes = { 'KEN': 'ke', 'RWA': 'rw', 'TZA': 'tz', 'GHA': 'gh', 'NGA': 'ng', 'ZMB': 'zm', 'MUS': 'mu' };
       const names = { 'KEN': 'Kenya (KEN)', 'RWA': 'Rwanda (RWA)', 'TZA': 'Tanzania (TZA)', 'GHA': 'Ghana (GHA)', 'NGA': 'Nigeria (NGA)', 'ZMB': 'Zambia (ZMB)', 'MUS': 'Mauritius (MUS)' };
 
       const labelEl = document.getElementById('compare-selected-label');
       const flagEl = document.getElementById('compare-selected-flag');
+      const country = countryData[iso];
+      const cleanName = country?.name?.replace(/^[^\w\s]+\s*/, '').replace(/\s+\([A-Z]{3}\)$/, '');
 
-      if (labelEl) labelEl.textContent = iso ? names[iso] || iso : 'None (Single View)';
+      if (labelEl) labelEl.textContent = iso
+        ? country?.isUserDownloaded ? `${cleanName} (${iso}) · local` : names[iso] || iso
+        : 'None (Single View)';
       if (flagEl) {
-        if (iso && flagMapCodes[iso]) {
-          flagEl.innerHTML = `<img src="https://flagcdn.com/w40/${flagMapCodes[iso]}.png" class="flag-img" alt="${iso}">`;
+        const flagCode = iso ? getCountryFlagCode(iso) : '';
+        if (flagCode) {
+          flagEl.innerHTML = `<img src="https://flagcdn.com/w40/${flagCode}.png" class="flag-img" alt="${iso}">`;
         } else {
           flagEl.innerHTML = '';
         }
@@ -8870,6 +9624,7 @@
     // =================================================================
     // Drop your GIGA API key here when approved:
     const GIGA_API_KEY = ""; // e.g. "Bearer eyJ..."
+    let gigaDataMode = 'real'; // 'real' (default, shows -- until API token) | 'demo' (synthetic/reference)
 
     const GIGA_COUNTRIES = [
       { iso: 'KEN', name: 'Kenya', flag: '🇰🇪' },
@@ -8880,11 +9635,66 @@
       { iso: 'ZMB', name: 'Zambia', flag: '🇿🇲' },
       { iso: 'MUS', name: 'Mauritius', flag: '🇲🇺' }
     ];
+    // Synthetic / reference demo figures used only in Demo preview mode
     const GIGA_REFERENCE = {
       KEN: { connected: 12841, pct: 54 },
       GHA: { connected: 5618, pct: 47 },
       NGA: { connected: 7203, pct: 21 }
     };
+
+    function setGigaDataMode(mode) {
+      gigaDataMode = mode === 'demo' ? 'demo' : 'real';
+      const btnReal = document.getElementById('btn-giga-mode-real');
+      const btnDemo = document.getElementById('btn-giga-mode-demo');
+      if (btnReal) {
+        const isReal = gigaDataMode === 'real';
+        btnReal.setAttribute('aria-pressed', String(isReal));
+        btnReal.className = isReal
+          ? 'px-2.5 py-1 rounded-lg bg-cyan-700 text-white text-xs font-bold transition cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer';
+      }
+      if (btnDemo) {
+        const isDemo = gigaDataMode === 'demo';
+        btnDemo.setAttribute('aria-pressed', String(isDemo));
+        btnDemo.className = isDemo
+          ? 'px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold transition cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer';
+      }
+      fetchGigaData();
+    }
+
+    async function openCountrySchoolMap(iso) {
+      if (typeof selectCountry === 'function') {
+        try { selectCountry(iso); } catch (e) { console.warn('selectCountry error:', e); }
+      }
+      if (typeof switchLens === 'function') {
+        switchLens('landing');
+      }
+      const digest = document.getElementById('mlab-admin1-explorer-root');
+      if (digest && digest.classList.contains('hidden') && typeof toggleMlabDigest === 'function') {
+        toggleMlabDigest();
+      }
+      if (window.mlabExplorerApi) {
+        try {
+          if (typeof window.mlabExplorerApi.setCountry === 'function') {
+            await window.mlabExplorerApi.setCountry(iso);
+          }
+          if (typeof window.mlabExplorerApi.setSchoolMode === 'function') {
+            await window.mlabExplorerApi.setSchoolMode('synthetic');
+          }
+          const periods = window.mlabExplorerApi.state?.data?.series?.periods;
+          if (Array.isArray(periods) && periods.length > 0 && typeof window.mlabExplorerApi.setPeriod === 'function') {
+            window.mlabExplorerApi.setPeriod(periods.length - 1);
+          }
+        } catch (e) {
+          console.warn('Unable to sync explorer state:', e);
+        }
+      }
+      const target = document.getElementById('mlab-admin1-explorer-root') || document.getElementById('btn-toggle-mlab-digest');
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+      }
+    }
 
     function updateGigaActiveCountry(iso) {
       if (typeof GIGA_COUNTRIES === 'undefined') return;
@@ -8892,40 +9702,52 @@
         const card = document.getElementById('giga-card-' + country.iso);
         if (!card) return;
         const isSel = country.iso === iso;
-        card.className = `rounded-xl border p-4 transition cursor-pointer ${isSel ? 'border-cyan-500 bg-cyan-50/70 ring-2 ring-cyan-600 shadow-md' : 'bg-white border-slate-200 hover:border-cyan-300 hover:shadow-xs'}`;
+        const hiddenClass = (typeof _removedCountries !== 'undefined' && _removedCountries.has(country.iso)) ? ' hidden' : '';
+        card.className = `rounded-xl border p-4 transition cursor-pointer ${isSel ? 'border-cyan-500 bg-cyan-50/70 ring-2 ring-cyan-600 shadow-md' : 'bg-white border-slate-200 hover:border-cyan-300 hover:shadow-xs'}${hiddenClass}`;
         const pill = card.querySelector('[data-giga-active-pill]');
         if (pill) pill.classList.toggle('hidden', !isSel);
       });
     }
 
-    function renderGigaCountryCards(values) {
+    function renderGigaCountryCards(values, isDemo = false) {
       const grid = document.getElementById('giga-country-grid');
       if (!grid) return;
+      const periods = window.mlabExplorerApi?.state?.data?.series?.periods;
+      const latestPeriod = Array.isArray(periods) && periods.length > 0 ? periods[periods.length - 1] : '2026-09';
       grid.innerHTML = GIGA_COUNTRIES.map(country => {
         const data = values[country.iso] || {};
         const pct = Number.isFinite(Number(data.pct)) && data.pct !== null
           ? Math.max(0, Math.min(100, Number(data.pct)))
           : null;
         const connected = Number.isFinite(Number(data.connected)) && data.connected !== null
-          ? Number(data.connected).toLocaleString()
-          : 'Not reported';
+          ? `${Number(data.connected).toLocaleString()} schools`
+          : (isDemo ? 'Not reported' : 'API token pending');
         const progressValue = pct === null ? '' : `aria-valuenow="${pct}"`;
-        const progressText = pct === null ? 'Coverage not reported' : `${pct}% coverage`;
+        const progressText = pct === null
+          ? (isDemo ? 'Not reported' : 'Awaiting API token')
+          : `${pct}% coverage`;
         const isSelected = country.iso === (typeof _activeIso !== 'undefined' ? _activeIso : 'KEN');
         const activeClass = isSelected
           ? 'border-cyan-500 bg-cyan-50/70 ring-2 ring-cyan-600 shadow-md'
           : 'bg-white border-slate-200 hover:border-cyan-300 hover:shadow-xs';
+        const demoBadge = isDemo && pct !== null
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-bold">Synthetic</span>`
+          : '';
+        const hiddenClass = (typeof _removedCountries !== 'undefined' && _removedCountries.has(country.iso)) ? ' hidden' : '';
         return `
-          <div id="giga-card-${country.iso}" onclick="selectCountry('${country.iso}')"
-               class="rounded-xl border p-4 transition cursor-pointer ${activeClass}" title="Click to view full ${country.name} ecosystem">
+          <div id="giga-card-${country.iso}" onclick="openCountrySchoolMap('${country.iso}')"
+               class="rounded-xl border p-4 transition cursor-pointer ${activeClass}${hiddenClass}" title="Open ${country.name} school points map (${latestPeriod})">
             <div class="flex items-center justify-between text-xs font-mono font-semibold text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="text-xl" aria-hidden="true">${country.flag}</span>
                 <span class="font-bold text-slate-900">${country.iso} · ${country.name}</span>
               </div>
-              <span data-giga-active-pill class="${isSelected ? '' : 'hidden'} badge-pill bg-cyan-600 text-white text-[9px] font-bold">Selected</span>
+              <div class="flex items-center gap-1">
+                ${demoBadge}
+                <span data-giga-active-pill class="${isSelected ? '' : 'hidden'} badge-pill bg-cyan-600 text-white text-[9px] font-bold">Selected</span>
+              </div>
             </div>
-            <div class="text-2xl font-extrabold font-serif text-slate-800 mt-3">${pct === null ? '—' : `${pct}%`}</div>
+            <div class="text-2xl font-extrabold font-serif text-slate-800 mt-3">${pct === null ? '--' : `${pct}%`}</div>
             <div class="text-[10px] text-slate-500">schools connected to internet</div>
             <div class="mt-3 h-3 w-full rounded-full bg-cyan-100 border border-cyan-200 overflow-hidden"
               role="progressbar" aria-label="${country.name} school internet coverage" aria-valuemin="0" aria-valuemax="100" ${progressValue}
@@ -8934,25 +9756,37 @@
             </div>
             <div class="flex items-center justify-between gap-2 mt-1.5 text-[10px]">
               <span class="font-bold text-cyan-800">${progressText}</span>
-              <span class="text-slate-400">${connected} schools</span>
+              <span class="text-slate-400">${connected}</span>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+              <span class="text-slate-400 font-mono">Map: ${latestPeriod}</span>
+              <span class="font-bold text-cyan-700 hover:text-cyan-900">View school map ↗</span>
             </div>
           </div>`;
       }).join('');
     }
 
     async function fetchGigaData() {
-      renderGigaCountryCards(GIGA_REFERENCE);
       const countries = GIGA_COUNTRIES.map(country => country.iso);
+      const pill = document.getElementById('giga-status-pill');
       if (!GIGA_API_KEY) {
-        const pill = document.getElementById('giga-status-pill');
-        if (pill) {
-          pill.textContent = 'Reference values · 3/7 countries';
-          pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
+        if (gigaDataMode === 'demo') {
+          renderGigaCountryCards(GIGA_REFERENCE, true);
+          if (pill) {
+            pill.textContent = 'Synthetic / Reference Demo · 3/7 countries';
+            pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+          }
+        } else {
+          renderGigaCountryCards({}, false);
+          if (pill) {
+            pill.textContent = 'Real Data · API Token Pending';
+            pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200';
+          }
         }
         return;
       }
 
-      const pill = document.getElementById('giga-status-pill');
+      renderGigaCountryCards({}, false);
       if (pill) pill.textContent = 'Fetching live…';
       try {
         const results = await Promise.all(countries.map(iso =>
@@ -29594,8 +30428,8 @@ const SURVEY_CODEBOOK = [
   </div>
 
   <!-- Sub-Saharan Africa Map & Multi-Lens Gateway Data & Controller (Versioned v3) -->
-  <script src="./js/africa_map_data.js?v=20261129"></script>
-  <script src="./js/africa_map_gateway.js?v=20261129_v3"></script>
+  <script src="./js/africa_map_data.js?v=20261130_v2"></script>
+  <script src="./js/africa_map_gateway.js?v=20261130_v4"></script>
 
   <!-- Mount M-Lab Subnational Regional Explorer & Longitudinal Digest -->
   <script type="module">
@@ -29637,6 +30471,662 @@ const SURVEY_CODEBOOK = [
     } else {
       initMlabExplorer();
     }
+  </script>
+
+  <script>
+    // =================================================================
+    // ON-DEMAND SSA COUNTRY DATA PIPELINE & LOCAL TRACKING
+    // =================================================================
+    (function () {
+      const CORE_7_SET = new Set(['KEN', 'RWA', 'TZA', 'GHA', 'NGA', 'ZMB', 'MUS']);
+      const SSA_ISO2 = {
+        AGO: 'ao', BDI: 'bi', BEN: 'bj', BFA: 'bf', BWA: 'bw', CAF: 'cf',
+        CIV: 'ci', CMR: 'cm', COD: 'cd', COG: 'cg', COM: 'km', CPV: 'cv',
+        DJI: 'dj', ERI: 'er', ETH: 'et', GAB: 'ga', GIN: 'gn', GMB: 'gm',
+        GNB: 'gw', GNQ: 'gq', LBR: 'lr', LSO: 'ls', MDG: 'mg', MLI: 'ml',
+        MOZ: 'mz', MRT: 'mr', MWI: 'mw', NAM: 'na', NER: 'ne', SDN: 'sd',
+        SEN: 'sn', SLE: 'sl', SOM: 'so', SSD: 'ss', STP: 'st', SWZ: 'sz',
+        SYC: 'sc', TCD: 'td', TGO: 'tg', UGA: 'ug', ZAF: 'za', ZWE: 'zw'
+      };
+      let _downloadedMap = {};
+      let _pollTimer = null;
+      let _serverAvailable = null;
+      let _preflightRequestId = 0;
+      let _updateOptions = null;
+      let _lockedPageScroll = false;
+      let _preferredCountryAtLoad = new URLSearchParams(window.location.search).get('country') || '';
+      if (!_preferredCountryAtLoad) {
+        try { _preferredCountryAtLoad = localStorage.getItem('edtech_selected_country') || ''; } catch (e) {}
+      }
+
+      const PIPELINE_SOURCES = [
+        { id: 'wb', name: 'World Bank WDI', desc: 'Macro & education indicators (2015–present)' },
+        { id: 'uis', name: 'UNESCO UIS', desc: 'SDG 4 & government education expenditure' },
+        { id: 'dhs', name: 'DHS Program', desc: 'Household electricity & urban/rural access' },
+        { id: 'unicef', name: 'UNICEF MICS', desc: 'Foundational reading & numeracy learning' },
+        { id: 'imf', name: 'IMF GFS COFOG', desc: 'Domestic education & ICT budget shares' },
+        { id: 'iati', name: 'IATI Aid Datastore', desc: 'External education & ICT donor disbursements' },
+        { id: 'mlab', name: 'M-Lab NDT', desc: 'Subnational broadband speed telemetry' },
+        { id: 'boundaries', name: 'geoBoundaries', desc: 'Admin-1 subnational map polygons' },
+        { id: 'rebuild', name: 'Bundle Rebuild', desc: 'Updates trends & SSA map data bundles' }
+      ];
+      const DOWNLOAD_STORAGE_NOTICE = 'Fetched data stays in this workspace until removed. It is gitignored, not backed up or shared through the repository. If you switch to or recreate a workspace, you will need to fetch it again unless you make a private backup.';
+
+      function lockPageScroll() {
+        if (!document.body.classList.contains('overflow-hidden')) {
+          document.body.classList.add('overflow-hidden');
+          _lockedPageScroll = true;
+        }
+      }
+
+      function unlockPageScroll() {
+        if (_lockedPageScroll) {
+          document.body.classList.remove('overflow-hidden');
+          _lockedPageScroll = false;
+        }
+      }
+
+      async function syncDownloadedCountries() {
+        try {
+          const res = await fetch('/api/custom-countries', { cache: 'no-store' });
+          if (!res.ok) throw new Error(`Local country data API returned HTTP ${res.status}`);
+          const data = await res.json();
+          _serverAvailable = true;
+          _downloadedMap = data.countries || {};
+          hydrateDownloadedCountryProfiles(_downloadedMap);
+          let preferredIso = _preferredCountryAtLoad;
+          _preferredCountryAtLoad = '';
+          if (!preferredIso) {
+            try { preferredIso = localStorage.getItem('edtech_selected_country'); } catch (e) {}
+          }
+          if (preferredIso && countryData[preferredIso.toUpperCase()]?.isUserDownloaded) {
+            selectCountry(preferredIso.toUpperCase());
+          }
+          return true;
+        } catch (error) {
+          _serverAvailable = false;
+          _downloadedMap = {};
+          hydrateDownloadedCountryProfiles({});
+          console.error('Unable to load locally downloaded country profiles:', error);
+          return false;
+        }
+      }
+
+      function getRemainingSsaCountries() {
+        const raw = window.AFRICA_MAP_DATA?.macro || {};
+        return Object.entries(raw)
+          .filter(([iso]) => !CORE_7_SET.has(iso))
+          .map(([iso, d]) => ({
+            iso3: iso,
+            iso2: (d.iso2 || SSA_ISO2[iso] || '').toLowerCase(),
+            name: d.name || iso,
+            downloaded: Boolean(_downloadedMap[iso]),
+            downloadedAt: _downloadedMap[iso]?.last_fetched_at || _downloadedMap[iso]?.downloaded_at || ''
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      const UPDATE_SOURCE_DESCRIPTIONS = {
+        wb: 'World Bank indicators for this country',
+        uis: 'UNESCO SDG 4 and expenditure indicators',
+        dhs: 'Household access and urban/rural indicators',
+        unicef: 'Foundational learning indicators',
+        imf: 'Government education and ICT expenditure',
+        iati: 'External education and ICT aid',
+        mlab: 'M-Lab source cache; the separate map bundle is not rebuilt by this refresh'
+      };
+
+      function displayFetchDate(value) {
+        if (!value) return 'No fetch date recorded';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? escapePreflightHtml(value)
+          : `Last successful fetch: ${escapePreflightHtml(date.toLocaleString())}`;
+      }
+
+      function renderUpdatePicker(scope = 'pilot', iso3 = '') {
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        const title = document.getElementById('ssa-modal-title');
+        if (!body) return;
+        if (title) title.textContent = 'Update Data';
+        if (subtitle) subtitle.textContent = 'Choose a source to fetch and safely replace its active data.';
+
+        const countries = Object.entries(_updateOptions?.countries || {})
+          .map(([code, value]) => ({ iso3: code, ...value }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        const selectedIso3 = countries.some(country => country.iso3 === iso3)
+          ? iso3
+          : (countries[0]?.iso3 || '');
+        const sources = _updateOptions?.[scope] || {};
+        const sourceCards = Object.entries(sources).map(([sourceId, source]) => {
+          const fetchedAt = scope === 'country'
+            ? sourceId && _updateOptions?.countries?.[selectedIso3]?.sources?.[sourceId]
+            : source.last_fetched;
+          const dateLabel = fetchedAt
+            ? displayFetchDate(fetchedAt)
+            : (scope === 'country' && _updateOptions?.countries?.[selectedIso3]?.last_fetched
+              ? `Country pipeline’s last successful run: ${displayFetchDate(_updateOptions.countries[selectedIso3].last_fetched).replace('Last successful fetch: ', '')}`
+              : 'No fetch date recorded');
+          const disabled = scope === 'country' && !selectedIso3;
+          const sourceName = escapePreflightHtml(source.name || sourceId);
+          const description = escapePreflightHtml(UPDATE_SOURCE_DESCRIPTIONS[sourceId] || '');
+          return `
+            <article class="rounded-xl border border-slate-200 bg-white p-3 flex flex-col gap-2">
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">${sourceName}</h4>
+                <p class="text-[10px] text-slate-600 mt-0.5">${description}</p>
+                <p class="text-[10px] text-slate-500 mt-1">${dateLabel}</p>
+              </div>
+              <button type="button" ${disabled ? 'disabled' : ''}
+                onclick="window._startDataUpdate('${scope}', '${sourceId}', '${selectedIso3}')"
+                class="self-start px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white text-[10px] font-bold cursor-pointer disabled:cursor-not-allowed">
+                Fetch latest &amp; replace
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="flex gap-2 mb-4">
+            <button type="button" onclick="window._renderUpdatePicker('pilot')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold ${scope === 'pilot' ? 'bg-slate-900 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-50'}">
+            Shared SSA sources
+            </button>
+            <button type="button" onclick="window._renderUpdatePicker('country', '${selectedIso3}')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold ${scope === 'country' ? 'bg-slate-900 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-50'}">
+              Added countries
+            </button>
+          </div>
+          ${scope === 'country' ? `
+            <label for="data-update-country" class="block text-[11px] font-semibold text-slate-700 mb-1">Country</label>
+            <select id="data-update-country" onchange="window._renderUpdatePicker('country', this.value)"
+              class="w-full mb-3 px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white" ${countries.length ? '' : 'disabled'}>
+              ${countries.map(country => `<option value="${escapePreflightHtml(country.iso3)}" ${country.iso3 === selectedIso3 ? 'selected' : ''}>${escapePreflightHtml(country.name)} (${escapePreflightHtml(country.iso3)})</option>`).join('')}
+            </select>
+            ${countries.length ? '' : '<p class="mb-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">No added-country data is available yet. Use Add Data first.</p>'}
+          ` : `
+            <p class="mb-3 p-2.5 rounded-lg border border-blue-200 bg-blue-50 text-[10px] text-blue-900">
+              Shared-source refreshes use each source’s configured Sub-Saharan coverage, not only the seven pilot countries. Only a successful fetch replaces the active files; a failed fetch leaves the existing data untouched.
+            </p>
+            <p class="mb-3 text-[10px] text-slate-500">World Bank indicators are part of the combined six-pillar build, so they are not offered as a standalone refresh source here.</p>
+          `}
+          ${sourceCards
+            ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${sourceCards}</div>`
+            : '<p class="text-xs text-slate-500">No refreshable source is available for this scope.</p>'}
+          <p class="mt-3 text-[10px] text-slate-500">Fetch dates are tracked after refreshes; older country data may show its initial pipeline date rather than a source-specific fetch date.</p>
+        `;
+      }
+
+      function renderPickerView(filterText = '') {
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        const title = document.getElementById('ssa-modal-title');
+        if (!body) return;
+        if (title) title.textContent = 'Add Data for Other SSA Countries';
+        if (subtitle) subtitle.textContent = 'Choose a country, then confirm to run all listed sources together.';
+
+        const all = getRemainingSsaCountries();
+        const q = filterText.trim().toLowerCase();
+        const filtered = q
+          ? all.filter(c => c.name.toLowerCase().includes(q) || c.iso3.toLowerCase().includes(q))
+          : all;
+
+        body.innerHTML = `
+          <div class="mb-3">
+            <input type="text" id="ssa-country-search" value="${filterText.replace(/"/g, '&quot;')}"
+              placeholder="Search country name or ISO3 code (e.g. Uganda, UGA)..."
+              class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="mb-3 p-2.5 rounded-lg border border-blue-200 bg-blue-50 text-[10px] text-blue-900">
+            <strong>Where fetched data is stored:</strong> ${DOWNLOAD_STORAGE_NOTICE}
+          </div>
+          ${filtered.length === 0
+            ? `<div class="text-center py-8 text-xs text-slate-500">No matching SSA countries found.</div>`
+            : `<div id="ssa-country-grid">
+                ${filtered.map(c => {
+                  const downloaded = c.downloaded;
+                  const fetchedAt = c.downloadedAt ? new Date(c.downloadedAt) : null;
+                  const fetchedLabel = fetchedAt && !Number.isNaN(fetchedAt.getTime())
+                    ? `Fetched ${escapePreflightHtml(fetchedAt.toLocaleDateString())}`
+                    : 'Fetched';
+                  return `
+                    <button type="button" ${downloaded ? 'disabled title="Already downloaded to this workspace"' : `onclick="window._ssaSelectForConfirm('${c.iso3}')"` }
+                      class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${downloaded ? 'border-emerald-200 bg-emerald-50/60 cursor-not-allowed' : 'border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 cursor-pointer'} text-left transition">
+                      <div class="flex items-center gap-2 min-w-0">
+                        ${c.iso2 ? `<img src="https://flagcdn.com/w40/${c.iso2}.png" class="flag-img shrink-0" alt="${c.iso3}">` : ''}
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-slate-900 truncate">${c.name}</div>
+                          <div class="text-[10px] font-mono text-slate-500">${c.iso3}</div>
+                        </div>
+                      </div>
+                      ${downloaded ? `<span class="shrink-0 rounded-full border border-emerald-200 bg-white px-1.5 py-0.5 text-[9px] font-bold text-emerald-800">${fetchedLabel}</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        `;
+
+        const input = document.getElementById('ssa-country-search');
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+          input.addEventListener('input', (e) => renderPickerView(e.target.value));
+        }
+      }
+
+      function escapePreflightHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+      }
+
+      function renderConfirmView(c, preflight) {
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        if (!body) return;
+        if (subtitle) subtitle.textContent = `Confirm data sources to fetch for ${c.name} (${c.iso3}).`;
+
+        const styles = {
+          available: ['bg-emerald-50 border-emerald-200', 'text-emerald-800', 'Sample/data found'],
+          no_data: ['bg-slate-100 border-slate-300 opacity-75', 'text-slate-600', 'No matching data'],
+          needs_config: ['bg-amber-50 border-amber-200', 'text-amber-800', 'Needs configuration'],
+          unknown: ['bg-white border-slate-200', 'text-slate-600', '']
+        };
+        const sources = preflight?.sources || {};
+        const checkedAt = preflight?.checked_at
+          ? `Live checks run ${escapePreflightHtml(preflight.checked_at.replace('T', ' ').replace('Z', ' UTC'))}.`
+          : '';
+        const sourceCards = PIPELINE_SOURCES
+          .filter(s => sources[s.id] && !['unknown', 'not_source'].includes(sources[s.id].status))
+          .map(s => {
+            const result = sources[s.id];
+            const style = styles[result.status] || styles.unknown;
+            const lastRun = result.last_run;
+            const lastRunText = lastRun
+              ? `Previous fetch ${lastRun.status === 'failed' ? 'failed' : 'completed'}${lastRun.checked_at ? ` (${lastRun.checked_at})` : ''}: ${lastRun.detail}`
+              : '';
+            return `
+              <div class="p-2 rounded-lg border ${style[0]}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-bold text-slate-800">${s.name}</div>
+                  <span class="shrink-0 text-[9px] px-1.5 py-0.5 rounded-full bg-white/80 ${style[1]} font-bold">${style[2]}</span>
+                </div>
+                <div class="text-[10px] text-slate-600">${s.desc}</div>
+                <div class="text-[10px] text-slate-700 mt-1">${escapePreflightHtml(result.detail)}</div>
+                ${lastRunText ? `<div class="text-[9px] text-slate-500 mt-1">${escapePreflightHtml(lastRunText)} <span class="italic">(historical)</span></div>` : ''}
+              </div>
+            `;
+          }).join('');
+        const warningItems = (preflight?.download_warnings || []).map(w =>
+          `<li>${escapePreflightHtml(w)}</li>`
+        ).join('');
+
+        body.innerHTML = `
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 mb-3">
+            ${c.iso2 ? `<img src="https://flagcdn.com/w40/${c.iso2}.png" class="w-8 h-5 object-cover rounded shadow-xs" alt="${c.iso3}">` : ''}
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">${escapePreflightHtml(c.name)} <span class="font-mono text-xs text-slate-500">(${c.iso3})</span></div>
+              <div class="text-[11px] text-slate-600">The pipeline fetches all listed sources, then rebuilds the dashboard bundles.</div>
+            </div>
+          </div>
+          <div class="mb-3 p-2.5 rounded-lg border border-blue-200 bg-blue-50 text-[10px] text-blue-900">
+            <strong>Storage note:</strong> ${DOWNLOAD_STORAGE_NOTICE}
+          </div>
+
+          <div class="mb-3 p-2.5 rounded-lg border border-slate-200 bg-white">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Pre-fetch checks</div>
+            ${sourceCards
+              ? `<p class="text-[10px] text-slate-500 mt-1">${checkedAt} Only conclusive country-specific checks are shown; other sources are checked during fetch.</p>
+                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs mt-2">${sourceCards}</div>`
+              : `<p class="text-[10px] text-slate-500 mt-1">No conclusive country-specific checks are available. Source coverage will be reported during fetch.</p>`}
+            ${preflight?.error ? `<p class="text-[10px] text-amber-800 mt-2">${escapePreflightHtml(preflight.error)}</p>` : ''}
+            ${warningItems ? `
+              <div class="text-[10px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2.5">
+                <strong>Large-download warning (estimated above 100 MiB)</strong>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">${warningItems}</ul>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="window._ssaBackToPicker()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              ← Back
+            </button>
+            <button type="button" onclick="window._ssaStartFetch('${c.iso3}')" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              Confirm &amp; Fetch Data
+            </button>
+          </div>
+        `;
+      }
+
+      window._ssaSelectForConfirm = async function (iso3) {
+        const c = getRemainingSsaCountries().find(x => x.iso3 === iso3);
+        if (!c || c.downloaded) return;
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        if (!body) return;
+        const requestId = ++_preflightRequestId;
+        if (subtitle) subtitle.textContent = `Checking source availability for ${c.name} (${c.iso3})...`;
+        body.innerHTML = `
+          <div role="status" aria-live="polite" aria-busy="true" class="py-10 flex flex-col items-center text-center">
+            <div class="w-11 h-11 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+            <div class="mt-4 text-sm font-bold text-slate-800">Checking live source metadata</div>
+            <p class="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">Contacting data providers in parallel. This may take a few seconds; the dashboard is still working.</p>
+            <div class="mt-4 flex gap-1" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:150ms]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse [animation-delay:300ms]"></span>
+            </div>
+          </div>`;
+        try {
+          const res = await fetch(`/api/preflight?iso3=${encodeURIComponent(c.iso3)}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`Preflight endpoint returned HTTP ${res.status}`);
+          const data = await res.json();
+          if (requestId === _preflightRequestId) renderConfirmView(c, data);
+        } catch (err) {
+          if (requestId !== _preflightRequestId) return;
+          renderConfirmView(c, {
+            sources: {},
+            error: `Pre-fetch checks unavailable (${err.message}). The data fetch can still be started.`,
+            checked_at: '',
+          });
+        }
+      };
+
+      window._ssaBackToPicker = function () {
+        _preflightRequestId++;
+        renderPickerView('');
+      };
+
+      window._ssaStartFetch = async function (iso3) {
+        const c = getRemainingSsaCountries().find(x => x.iso3 === iso3) || { iso3, name: iso3, iso2: iso3.slice(0, 2).toLowerCase() };
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        if (!body) return;
+        if (subtitle) subtitle.textContent = `Fetching pipeline data for ${c.name} (${c.iso3})...`;
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+              <span id="ssa-job-step-label">Starting local pipeline...</span>
+              <span id="ssa-job-pct" class="font-mono">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="ssa-job-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="ssa-job-steps" class="space-y-1.5 text-xs"></div>
+            <div id="ssa-job-summary" class="hidden"></div>
+          </div>
+        `;
+
+        try {
+          const res = await fetch('/api/fetch-country', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ iso3: c.iso3, name: c.name })
+          });
+          if (!res.ok) {
+            throw new Error(`Local server returned HTTP ${res.status}`);
+          }
+          const { job_id } = await res.json();
+          pollJob(job_id, c);
+        } catch (err) {
+          body.innerHTML = `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
+              <div class="font-bold text-sm">Local Pipeline Server Not Detected</div>
+              <p>Running Python fetching scripts requires the local observatory server. Start it from your terminal with:</p>
+              <pre class="bg-slate-900 text-slate-100 p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto">python3 scripts/serve_dashboard.py</pre>
+              <p class="text-[11px] text-amber-800">Details: ${err.message}</p>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button type="button" onclick="window._ssaBackToPicker()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">← Back</button>
+            </div>
+          `;
+        }
+      };
+
+      function pollJob(jobId, country) {
+        if (_pollTimer) clearInterval(_pollTimer);
+        const tick = async () => {
+          try {
+            const res = await fetch(`/api/fetch-status?job_id=${encodeURIComponent(jobId)}`, { cache: 'no-store' });
+            if (!res.ok) return;
+            const job = await res.json();
+
+            const bar = document.getElementById('ssa-job-bar');
+            const pct = document.getElementById('ssa-job-pct');
+            const lbl = document.getElementById('ssa-job-step-label');
+            const stepsEl = document.getElementById('ssa-job-steps');
+            const summaryEl = document.getElementById('ssa-job-summary');
+
+            if (bar) bar.style.width = `${job.progress || 0}%`;
+            if (pct) pct.textContent = `${job.progress || 0}%`;
+            if (lbl) lbl.textContent = job.current_step || 'Running...';
+
+            if (stepsEl && Array.isArray(job.steps)) {
+              stepsEl.innerHTML = job.steps.map(s => {
+                const icon = s.status === 'ok' ? '✓' : s.status === 'failed' ? '✕' : s.status === 'running' ? '⏳' : '•';
+                const cls = s.status === 'ok'
+                  ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                  : s.status === 'failed'
+                  ? 'text-rose-700 bg-rose-50 border-rose-200'
+                  : s.status === 'running'
+                  ? 'text-blue-700 bg-blue-50 border-blue-200 font-semibold'
+                  : 'text-slate-500 bg-slate-50 border-slate-200';
+                return `
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${cls}">
+                    <span>${icon} ${s.name}</span>
+                    <span class="text-[10px] font-mono truncate max-w-[220px]">${s.detail || s.status}</span>
+                  </div>
+                `;
+              }).join('');
+            }
+
+            if (job.status !== 'running') {
+              clearInterval(_pollTimer);
+              _pollTimer = null;
+              if (bar) {
+                bar.className = `h-full transition-all duration-300 ${job.failures?.length ? 'bg-amber-500' : 'bg-emerald-600'}`;
+              }
+
+              const refreshed = await syncDownloadedCountries();
+
+              if (summaryEl) {
+                summaryEl.classList.remove('hidden');
+                const failCount = (job.failures || []).length;
+                summaryEl.innerHTML = `
+                  <div class="p-3.5 rounded-xl border ${failCount ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'} text-xs space-y-1.5">
+                    <div class="font-bold">
+                      ${failCount === 0
+                        ? `All pipeline sources succeeded for ${country.name} (${country.iso3}).`
+                        : `Completed for ${country.name} (${country.iso3}) with ${failCount} failure(s):`}
+                    </div>
+                    ${failCount ? `<ul class="list-disc pl-4 space-y-0.5 text-[11px]">${job.failures.map(f => `<li><strong>${f.name}:</strong> ${f.error}</li>`).join('')}</ul>` : ''}
+                  </div>
+                  <div class="text-[11px] ${refreshed ? 'text-emerald-800' : 'text-amber-800'}">
+                    ${refreshed
+                      ? 'This country is saved locally. Use the + card in the Country Comparative Deep Dive tab to add it to comparison; its files will stay downloaded if you remove it later.'
+                      : 'The fetch finished, but the dashboard could not refresh its local country list. Reload when the local server is available.'}
+                  </div>
+                  <div class="mt-3 flex justify-end gap-2">
+                    <button type="button" onclick="window._ssaBackToPicker()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Add Another Country</button>
+                    <button type="button" onclick="closeSsaAddDataModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">Done</button>
+                  </div>
+                `;
+              }
+            }
+          } catch (e) {}
+        };
+        tick();
+        _pollTimer = setInterval(tick, 700);
+      }
+
+      window.openSsaAddDataModal = async function () {
+        const modal = document.getElementById('ssa-add-data-modal');
+        if (!modal) return;
+        lockPageScroll();
+        modal.classList.remove('hidden');
+        await syncDownloadedCountries();
+        renderPickerView('');
+      };
+
+      window.openDataUpdateModal = async function () {
+        const modal = document.getElementById('ssa-add-data-modal');
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        if (!modal || !body) return;
+        lockPageScroll();
+        modal.classList.remove('hidden');
+        body.innerHTML = '<div role="status" class="py-10 text-center text-xs text-slate-500">Loading refresh options…</div>';
+        if (subtitle) subtitle.textContent = 'Loading available sources and their last successful fetch dates…';
+        try {
+          await syncDownloadedCountries();
+          const response = await fetch('/api/update-options', { cache: 'no-store' });
+          if (!response.ok) throw new Error(`Update options returned HTTP ${response.status}`);
+          _updateOptions = await response.json();
+          renderUpdatePicker('pilot');
+        } catch (error) {
+          body.innerHTML = `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+              <div class="font-bold text-sm">Local Pipeline Server Not Detected</div>
+              <p class="mt-1">Start the local server with <code>python3 scripts/serve_dashboard.py</code> to fetch and replace data.</p>
+              <p class="mt-2 text-[10px]">${escapePreflightHtml(error.message)}</p>
+            </div>`;
+        }
+      };
+
+      window._renderUpdatePicker = function (scope, iso3 = '') {
+        renderUpdatePicker(scope, iso3);
+      };
+
+      window._startDataUpdate = async function (scope, sourceId, iso3) {
+        const body = document.getElementById('ssa-modal-body');
+        const subtitle = document.getElementById('ssa-modal-subtitle');
+        if (!body) return;
+        const source = _updateOptions?.[scope]?.[sourceId];
+        const country = _updateOptions?.countries?.[iso3];
+        const label = scope === 'pilot' ? 'Shared SSA sources' : (country?.name || iso3);
+        if (subtitle) subtitle.textContent = `Fetching ${source?.name || sourceId} for ${label}...`;
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+              <span id="ssa-job-step-label">Preparing staged refresh...</span>
+              <span id="ssa-job-pct" class="font-mono">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="ssa-job-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="ssa-job-steps" class="space-y-1.5 text-xs"></div>
+            <div id="ssa-job-summary" class="hidden"></div>
+          </div>`;
+        try {
+          const response = await fetch('/api/update-data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scope, source: sourceId, iso3 })
+          });
+          if (!response.ok) {
+            const error = await response.json().catch(() => ({}));
+            throw new Error(error.error || `Local server returned HTTP ${response.status}`);
+          }
+          const { job_id: jobId } = await response.json();
+          pollUpdateJob(jobId, { scope, sourceId, sourceName: source?.name || sourceId, label, iso3 });
+        } catch (error) {
+          body.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">${escapePreflightHtml(error.message)}</div>`;
+        }
+      };
+
+      function pollUpdateJob(jobId, update) {
+        if (_pollTimer) clearInterval(_pollTimer);
+        const tick = async () => {
+          try {
+            const response = await fetch(`/api/fetch-status?job_id=${encodeURIComponent(jobId)}`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`Refresh status returned HTTP ${response.status}`);
+            const job = await response.json();
+            const bar = document.getElementById('ssa-job-bar');
+            const pct = document.getElementById('ssa-job-pct');
+            const label = document.getElementById('ssa-job-step-label');
+            const steps = document.getElementById('ssa-job-steps');
+            const summary = document.getElementById('ssa-job-summary');
+            if (bar) bar.style.width = `${job.progress || 0}%`;
+            if (pct) pct.textContent = `${job.progress || 0}%`;
+            if (label) label.textContent = job.current_step || 'Running...';
+            if (steps && Array.isArray(job.steps)) {
+              steps.innerHTML = job.steps.map(step => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${step.status === 'ok' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : step.status === 'failed' ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-blue-700 bg-blue-50 border-blue-200'}">
+                  <span>${step.status === 'ok' ? '✓' : step.status === 'failed' ? '✕' : '⏳'} ${escapePreflightHtml(step.name)}</span>
+                  <span class="text-[10px] truncate max-w-[220px]">${escapePreflightHtml(step.detail || step.status)}</span>
+                </div>`).join('');
+            }
+            if (job.status === 'running') return;
+
+            clearInterval(_pollTimer);
+            _pollTimer = null;
+            if (bar) bar.className = `h-full transition-all duration-300 ${job.failures?.length ? 'bg-amber-500' : 'bg-emerald-600'}`;
+            if (update.scope === 'country') await syncDownloadedCountries();
+            try {
+              const optionsResponse = await fetch('/api/update-options', { cache: 'no-store' });
+              if (optionsResponse.ok) _updateOptions = await optionsResponse.json();
+            } catch (error) {
+              console.error('Unable to refresh source fetch dates:', error);
+            }
+            if (summary) {
+              const fetchFailed = (job.failures || []).some(failure => failure.id === update.sourceId);
+              const rebuildFailures = (job.failures || []).filter(failure => failure.id === 'rebuild');
+              const successDetail = update.scope === 'country'
+                ? 'The fetched files have replaced the active country source data.'
+                : job.steps?.length > 1
+                  ? 'The fetched files replaced the active dataset and dependent dashboard bundles were rebuilt.'
+                  : 'The fetched files have replaced the active source dataset.';
+              summary.classList.remove('hidden');
+              summary.innerHTML = `
+                <div class="p-3.5 rounded-xl border ${fetchFailed || rebuildFailures.length ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'} text-xs">
+                  <div class="font-bold">${fetchFailed
+                    ? `Could not update ${escapePreflightHtml(update.sourceName)} for ${escapePreflightHtml(update.label)}.`
+                    : `Updated ${escapePreflightHtml(update.sourceName)} for ${escapePreflightHtml(update.label)}.`}</div>
+                  <p class="mt-1">${fetchFailed
+                    ? 'The staged fetch failed; the previous dataset remains active.'
+                    : rebuildFailures.length
+                      ? 'The fetched source files replaced the active data, but a derived dashboard bundle did not rebuild and may still show older values.'
+                      : successDetail}</p>
+                  ${(job.failures || []).length ? `<ul class="mt-1 list-disc pl-4 text-[11px]">${job.failures.map(failure => `<li>${escapePreflightHtml(failure.name)}: ${escapePreflightHtml(failure.error)}</li>`).join('')}</ul>` : ''}
+                </div>
+                <div class="mt-3 flex justify-end">
+                  <button type="button" onclick="window._renderUpdatePicker('${update.scope}', '${update.iso3 || ''}')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">Back to sources</button>
+                </div>`;
+            }
+          } catch (error) {
+            clearInterval(_pollTimer);
+            _pollTimer = null;
+            const summary = document.getElementById('ssa-job-summary');
+            if (summary) {
+              summary.classList.remove('hidden');
+              summary.innerHTML = `<p class="text-xs text-rose-800">${escapePreflightHtml(error.message)}</p>`;
+            }
+          }
+        };
+        _pollTimer = setInterval(tick, 900);
+        tick();
+      }
+
+      window.closeSsaAddDataModal = function () {
+        const modal = document.getElementById('ssa-add-data-modal');
+        if (modal) modal.classList.add('hidden');
+        unlockPageScroll();
+        if (_pollTimer) {
+          clearInterval(_pollTimer);
+          _pollTimer = null;
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncDownloadedCountries);
+      } else {
+        syncDownloadedCountries();
+      }
+    })();
   </script>
 </body>
 </html>

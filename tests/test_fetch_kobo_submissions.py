@@ -11,7 +11,6 @@ for key in (
     "KOBO_UID_TEACHER",
     "KOBO_UID_PROVIDER",
     "KOBO_UID_EXPERT",
-    "KOBO_UID_FOLLOWUP",
 ):
     os.environ.setdefault(key, "")
 
@@ -70,7 +69,7 @@ class FetchKoboSubmissionsTests(unittest.TestCase):
             self.assertNotEqual(raised.exception.code, 0)
             self.assertFalse(output_dir.exists())
 
-    def test_live_fetch_writes_all_four_successful_empty_responses_without_demo_data(self):
+    def test_live_fetch_writes_only_three_dashboard_instruments(self):
         expected = set(fetcher.INSTRUMENTS)
         asset_uids = {instrument: f"asset-{instrument}" for instrument in expected}
 
@@ -84,6 +83,8 @@ class FetchKoboSubmissionsTests(unittest.TestCase):
                 fetcher.main(["--output-dir", temp_dir])
 
             self.assertEqual({call.args[1] for call in fetch.call_args_list}, expected)
+            self.assertNotIn("followup", expected)
+            self.assertFalse((Path(temp_dir) / "kobo_followup_submissions.json").exists())
             for instrument in expected:
                 path = Path(temp_dir) / f"kobo_{instrument}_submissions.json"
                 self.assertEqual(json.loads(path.read_text(encoding="utf-8")), [])

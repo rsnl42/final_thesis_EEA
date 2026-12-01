@@ -190,7 +190,7 @@
       };
     }
     // Macro-Monitored SSA (42): Crisp Clean Pearl / Silver Slate
-    if (tier === 'macro') {
+    if (tier === 'macro' && cData && cData.tier === 'macro') {
       return {
         fill: '#e2e8f0',
         hoverFill: '#cbd5e1',
@@ -554,6 +554,7 @@
     const medianSpeed = cData && cData.kpis ? cData.kpis.median_speed : '—';
     const learningPov = cData && cData.kpis ? cData.kpis.learning_poverty : '—';
     const isDeep = DEEP_ISOS.includes(iso);
+    const isMacro = cData?.tier === 'macro';
 
     // Build the dynamic grouping section (Altitudes vs 6-Pillars)
     let lensesNavigationHtml = '';
@@ -808,7 +809,7 @@
         <div class="flex items-center justify-between gap-2 mb-1">
           <span class="text-[9px] uppercase font-mono font-bold tracking-widest text-indigo-300">Selected Focal Economy</span>
           <span class="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold ${isDeep ? 'bg-amber-400 text-slate-950' : 'bg-slate-700 text-slate-200'}">
-            ${isDeep ? '★ Core 7 Cohort' : 'SSA Macro Benchmark'}
+            ${isDeep ? '★ Core 7 Cohort' : isMacro ? 'SSA Macro Benchmark' : 'Context Country · No SSA Profile'}
           </span>
         </div>
 
@@ -821,10 +822,6 @@
             </span>
           </div>
         </div>
-
-        <p class="text-[10px] text-slate-300 mt-1.5 leading-snug line-clamp-2">
-          ${meta.archetype}
-        </p>
       </div>
 
       <!-- INTERACTIVE 4-KPI BENCHMARK CARDS WITH DESCRIPTIVE HOVER TOOLTIPS -->

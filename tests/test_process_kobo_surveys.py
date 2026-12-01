@@ -42,18 +42,10 @@ def fixture_records():
             "email_address": "expert@example.org",
         })
 
-    followup = [{
-        "_id": "private-followup-id",
-        "full_name": "Private follow-up name",
-        "email_address": "followup@example.org",
-        "phone_whatsapp": "+254 712 345 678",
-        "delphi_anon_code": "private-linkage-code",
-    }]
     return {
         "teacher": teachers,
         "provider": providers,
         "expert": experts,
-        "followup": followup,
     }
 
 
@@ -64,10 +56,13 @@ class ProcessKoboSurveysTests(unittest.TestCase):
             path = root / f"kobo_{instrument}_submissions.json"
             path.write_text(json.dumps(rows), encoding="utf-8")
 
-    def test_builds_public_aggregate_without_raw_or_followup_pii(self):
+    def test_builds_aggregate_without_reading_followup_export(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             input_dir = Path(temp_dir) / "raw"
             self.write_inputs(input_dir, fixture_records())
+            (input_dir / "kobo_followup_submissions.json").write_text(
+                "follow-up must not be read", encoding="utf-8"
+            )
 
             payload = build_aggregate(input_dir, generated_at="2026-11-13T06:00:00+00:00")
             serialized = json.dumps(payload)
@@ -95,9 +90,7 @@ class ProcessKoboSurveysTests(unittest.TestCase):
                 "None yet": 50.0,
             },
         )
-        self.assertNotIn("followup@example.org", serialized)
         self.assertNotIn("private quote", serialized)
-        self.assertNotIn("private-linkage-code", serialized)
         self.assertNotIn("_id", serialized)
         self.assertFalse(payload["followup"]["includedInPublicOutput"])
 
@@ -125,7 +118,7 @@ class ProcessKoboSurveysTests(unittest.TestCase):
                 build_aggregate(input_dir)
 
     def test_rejects_unmapped_schema_instead_of_emitting_empty_charts(self):
-        records = {name: [] for name in ("teacher", "provider", "expert", "followup")}
+        records = {name: [] for name in ("teacher", "provider", "expert")}
         records["teacher"] = [{"old_field_name": "some value"}]
         with tempfile.TemporaryDirectory() as temp_dir:
             input_dir = Path(temp_dir) / "raw"
@@ -145,7 +138,7 @@ class ProcessKoboSurveysTests(unittest.TestCase):
                 build_aggregate(input_dir)
 
     def test_empty_instruments_produce_explicit_no_data_state(self):
-        records = {name: [] for name in ("teacher", "provider", "expert", "followup")}
+        records = {name: [] for name in ("teacher", "provider", "expert")}
         with tempfile.TemporaryDirectory() as temp_dir:
             input_dir = Path(temp_dir) / "raw"
             self.write_inputs(input_dir, records)
@@ -158,7 +151,7 @@ class ProcessKoboSurveysTests(unittest.TestCase):
     def test_require_responses_fails_without_writing_an_empty_aggregate(self):
         from scripts.process_kobo_surveys import main
 
-        records = {name: [] for name in ("teacher", "provider", "expert", "followup")}
+        records = {name: [] for name in ("teacher", "provider", "expert")}
         with tempfile.TemporaryDirectory() as temp_dir:
             input_dir = Path(temp_dir) / "raw"
             output = Path(temp_dir) / "aggregate.json"
