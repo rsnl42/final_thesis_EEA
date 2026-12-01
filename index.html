@@ -5926,8 +5926,7 @@
 
         const tooltip = diagnosisTooltips[r.cliff_risk] || 'Macro-fiscal classification based on COFOG domestic recurrent lock and IATI aid surge ratio.';
 
-        const flagCodes = { 'KEN': 'ke', 'RWA': 'rw', 'TZA': 'tz', 'MUS': 'mu', 'GHA': 'gh', 'NGA': 'ng', 'ZMB': 'zm' };
-        const code = flagCodes[r.iso3];
+        const code = getCountryFlagCode(r.iso3);
         const flagImg = code ? `<img src="https://flagcdn.com/w40/${code}.png" class="flag-img" alt="${r.iso3}">` : '';
 
         return `
@@ -6089,7 +6088,28 @@
         // 5. Giga connectivity country cards
         const gigaCard = document.getElementById('giga-card-' + iso);
         if (gigaCard) gigaCard.classList.toggle('hidden', isRemoved);
+
+        // 6. Africa map modal country pills
+        document.querySelectorAll(`.modal-country-pill[data-iso="${iso}"]`).forEach(btn => {
+          btn.classList.toggle('hidden', isRemoved);
+        });
+
+        // 7. M-Lab Admin-1 explorer country selector on landing page
+        document.querySelectorAll(`#mlab-admin1-explorer-root select option[value="${iso}"]`).forEach(opt => {
+          opt.hidden = isRemoved;
+          opt.disabled = isRemoved;
+        });
       });
+
+      const activeCore = getActiveCoreCountries();
+      const fallbackExplorerIso = activeCore[0] || getActiveDownloadedCountryIsos()[0];
+      if (window.mlabExplorerApi?.state?.country && _removedCountries.has(window.mlabExplorerApi.state.country) && fallbackExplorerIso) {
+        window.mlabExplorerApi.setCountry(fallbackExplorerIso).catch(() => {});
+      }
+
+      if (typeof window.refreshAfricaMapGateway === 'function') {
+        try { window.refreshAfricaMapGateway(); } catch (e) {}
+      }
 
       // 6. Re-render Macro-Fiscal table so removed countries are excluded
       if (typeof renderMacroFiscalTable === 'function') {
@@ -7021,11 +7041,22 @@
       return unit === '%' ? `${value}%` : unit ? `${value} ${unit}` : value;
     }
 
+    const AFRICA_ISO3_TO_ISO2 = {
+      DZA: 'dz', AGO: 'ao', BEN: 'bj', BWA: 'bw', BFA: 'bf', BDI: 'bi', CMR: 'cm', CPV: 'cv',
+      CAF: 'cf', TCD: 'td', COM: 'km', COG: 'cg', COD: 'cd', DJI: 'dj', EGY: 'eg', GNQ: 'gq',
+      ERI: 'er', ETH: 'et', GAB: 'ga', GMB: 'gm', GHA: 'gh', GIN: 'gn', GNB: 'gw', CIV: 'ci',
+      KEN: 'ke', LSO: 'ls', LBR: 'lr', LBY: 'ly', MDG: 'mg', MWI: 'mw', MLI: 'ml', MRT: 'mr',
+      MUS: 'mu', MAR: 'ma', MOZ: 'mz', NAM: 'na', NER: 'ne', NGA: 'ng', RWA: 'rw', STP: 'st',
+      SEN: 'sn', SYC: 'sc', SLE: 'sl', SOM: 'so', ZAF: 'za', SSD: 'ss', SDN: 'sd', SWZ: 'sz',
+      TZA: 'tz', TGO: 'tg', TUN: 'tn', UGA: 'ug', ESH: 'eh', ZMB: 'zm', ZWE: 'zw'
+    };
+
     function getCountryFlagCode(iso) {
-      const code = countryData[iso]?.iso2 || window.getAfricaCountryData?.(iso)?.iso2;
+      const upper = String(iso || '').trim().toUpperCase();
+      const code = countryData[upper]?.iso2 || window.getAfricaCountryData?.(upper)?.iso2;
       const normalized = String(code || '').toLowerCase();
       if (/^[a-z]{2}$/.test(normalized)) return normalized;
-      return { KEN: 'ke', RWA: 'rw', TZA: 'tz', GHA: 'gh', NGA: 'ng', ZMB: 'zm', MUS: 'mu' }[iso] || '';
+      return AFRICA_ISO3_TO_ISO2[upper] || '';
     }
 
     function buildDownloadedCountryData(profile) {
@@ -7300,6 +7331,7 @@
     function selectCountry(iso) {
       if (!iso) return;
       const normalizedIso = iso.toUpperCase();
+      if (typeof _removedCountries !== 'undefined' && _removedCountries.has(normalizedIso)) return;
       if (countryData[normalizedIso]?.isUserDownloaded && !_activeDownloadedCountryIsos.has(normalizedIso)) return;
       _activeIso = normalizedIso;
 

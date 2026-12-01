@@ -26,12 +26,22 @@
 
   const DEEP_ISOS = ['KEN', 'RWA', 'TZA', 'GHA', 'NGA', 'ZMB', 'MUS'];
 
+  function isCountryRemoved(iso) {
+    return Boolean(iso && window._removedCountries && window._removedCountries.has(iso.toUpperCase()));
+  }
+
+  function getFirstAvailableDeepIso() {
+    return DEEP_ISOS.find(iso => !isCountryRemoved(iso)) || 'KEN';
+  }
+
   function init() {
     // 1. Restore saved state
     try {
       const saved = localStorage.getItem('edtech_selected_country');
-      if (saved && (DEEP_ISOS.includes(saved) || (window.getAfricaCountryData && window.getAfricaCountryData(saved)))) {
+      if (saved && !isCountryRemoved(saved) && (DEEP_ISOS.includes(saved) || (window.getAfricaCountryData && window.getAfricaCountryData(saved)))) {
         activeCountryIso = saved.toUpperCase();
+      } else if (isCountryRemoved(activeCountryIso)) {
+        activeCountryIso = getFirstAvailableDeepIso();
       }
       const savedGrouping = localStorage.getItem('edtech_sidebar_grouping');
       if (savedGrouping === 'altitudes' || savedGrouping === 'pillars') {
@@ -68,7 +78,8 @@
 
     const cData = window.getAfricaCountryData ? window.getAfricaCountryData(upper) : null;
     const name = (cData && cData.name) ? cData.name : upper;
-    const iso2 = (cData && cData.iso2) ? cData.iso2.toLowerCase() : upper.toLowerCase().slice(0, 2);
+    const mappedFlag = typeof window.getCountryFlagCode === 'function' ? window.getCountryFlagCode(upper) : '';
+    const iso2 = mappedFlag || ((cData && cData.iso2) ? cData.iso2.toLowerCase() : upper.toLowerCase().slice(0, 2));
     const isMacro = cData && cData.tier === 'macro';
 
     return {
@@ -147,6 +158,15 @@
 
   // High-contrast, luminous, clean cartographic colors
   function getCountryColors(iso, tier, mode) {
+    if (isCountryRemoved(iso)) {
+      return {
+        fill: '#f1f5f9',
+        hoverFill: '#f1f5f9',
+        stroke: '#e2e8f0',
+        strokeWidth: 0.5
+      };
+    }
+
     // 1. Selected country: Radiant Warm Amber Gold
     if (iso === activeCountryIso) {
       return {
@@ -338,22 +358,36 @@
       .style('stroke', d => getCountryColors(d.properties.iso3, d.properties.tier, activeMetricMode).stroke, 'important')
       .attr('stroke-width', d => getCountryColors(d.properties.iso3, d.properties.tier, activeMetricMode).strokeWidth)
       .style('stroke-width', d => `${getCountryColors(d.properties.iso3, d.properties.tier, activeMetricMode).strokeWidth}px`, 'important')
+      .style('cursor', d => isCountryRemoved(d.properties.iso3) ? 'not-allowed' : 'pointer')
       .on('mouseenter', function(event, d) {
         const iso = d.properties.iso3;
         const name = d.properties.name;
         const tier = d.properties.tier;
+        const removed = isCountryRemoved(iso);
         const cData = window.getAfricaCountryData ? window.getAfricaCountryData(iso) : null;
         const colors = getCountryColors(iso, tier, activeMetricMode);
 
         d3.select(this)
           .attr('fill', colors.hoverFill)
           .style('fill', colors.hoverFill, 'important')
-          .attr('stroke', '#1e293b')
-          .style('stroke', '#1e293b', 'important')
-          .attr('stroke-width', 2.0)
-          .style('stroke-width', '2px', 'important');
+          .attr('stroke', removed ? colors.stroke : '#1e293b')
+          .style('stroke', removed ? colors.stroke : '#1e293b', 'important')
+          .attr('stroke-width', removed ? colors.strokeWidth : 2.0)
+          .style('stroke-width', removed ? `${colors.strokeWidth}px` : '2px', 'important');
 
         if (tooltip) {
+          if (removed) {
+            tooltip.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span style="font-weight:800;font-size:11px;color:#64748b;">${name} (${iso || '—'})</span>
+                <span style="padding:1px 5px;border-radius:4px;background:#f1f5f9;color:#64748b;font-size:9px;font-weight:700;">Removed</span>
+              </div>
+              <div style="font-size:10px;color:#64748b;margin-top:3px;">Removed from comparison — restore via <strong>+</strong> in Policymakers.</div>
+            `;
+            tooltip.classList.remove('hidden');
+            return;
+          }
+
           let badge = '<span style="padding:1px 5px;border-radius:4px;background:#f1f5f9;color:#475569;font-size:9px;font-weight:700;">Context</span>';
           let body = '<div style="font-size:10px;color:#64748b;margin-top:2px;">Outside SSA focus</div>';
 
@@ -411,7 +445,7 @@
       .on('click', function(event, d) {
         event.stopPropagation();
         const iso = d.properties.iso3;
-        if (iso) {
+        if (iso && !isCountryRemoved(iso)) {
           applyCountrySelection(iso, false); // DO NOT CLOSE: Updates right sidebar!
         }
       });
@@ -436,6 +470,7 @@
       if (!val) return;
 
       const feature = window.AFRICA_GEOJSON?.features.find(f => {
+        if (isCountryRemoved(f.properties.iso3)) return false;
         const name = (f.properties.name || '').toLowerCase();
         const iso = (f.properties.iso3 || '').toLowerCase();
         return name.includes(val) || iso === val;
@@ -450,10 +485,11 @@
   function highlightActivePills() {
     document.querySelectorAll('.modal-country-pill').forEach(btn => {
       const iso = btn.getAttribute('data-iso');
+      const hiddenClass = isCountryRemoved(iso) ? ' hidden' : '';
       if (iso === activeCountryIso) {
-        btn.className = 'modal-country-pill px-2 py-0.5 rounded border border-amber-600 bg-amber-500 text-white font-extrabold transition shadow-xs text-[11px]';
+        btn.className = `modal-country-pill px-2 py-0.5 rounded border border-amber-600 bg-amber-500 text-white font-extrabold transition shadow-xs text-[11px]${hiddenClass}`;
       } else {
-        btn.className = 'modal-country-pill px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition font-medium text-[11px]';
+        btn.className = `modal-country-pill px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition font-medium text-[11px]${hiddenClass}`;
       }
     });
   }
@@ -461,7 +497,7 @@
   // Core selection handler: Persists across entire app!
   // closeOnSelect is FALSE by default so the sidebar updates right next to the map!
   function applyCountrySelection(iso, closeOnSelect = false) {
-    if (!iso) return;
+    if (!iso || isCountryRemoved(iso)) return;
     activeCountryIso = iso.toUpperCase();
 
     // 1. Save persistence
@@ -512,9 +548,36 @@
     }
   }
 
+  window.refreshAfricaMapGateway = function() {
+    if (isCountryRemoved(activeCountryIso)) {
+      activeCountryIso = getFirstAvailableDeepIso();
+    }
+    updateTopBarCountry();
+    highlightActivePills();
+    if (isMapModalOpen) {
+      renderModalSidebar(activeCountryIso);
+      d3.selectAll('.africa-geo-path')
+        .each(function(d) {
+          const pathIso = d.properties.iso3;
+          const tier = d.properties.tier;
+          const isSel = (pathIso === activeCountryIso);
+          const colors = getCountryColors(pathIso, tier, activeMetricMode);
+          d3.select(this)
+            .classed('is-selected', isSel)
+            .attr('fill', colors.fill)
+            .style('fill', colors.fill, 'important')
+            .attr('stroke', colors.stroke)
+            .style('stroke', colors.stroke, 'important')
+            .attr('stroke-width', colors.strokeWidth)
+            .style('stroke-width', `${colors.strokeWidth}px`, 'important')
+            .style('cursor', isCountryRemoved(pathIso) ? 'not-allowed' : 'pointer');
+        });
+    }
+  };
+
   // Sync gateway UI when country is changed from outside the map
   window.syncGatewayCountry = function(iso) {
-    if (!iso) return;
+    if (!iso || isCountryRemoved(iso)) return;
     const upper = iso.toUpperCase();
     if (upper === activeCountryIso) return;
     activeCountryIso = upper;
@@ -913,6 +976,7 @@
   // 4. SMART SECTION REDIRECTION HANDLERS (ALWAYS IN OPEN CONDITION)
   // =========================================================================
   window.navigateToSection = function(sectionKey) {
+    if (isCountryRemoved(activeCountryIso)) return;
     // 1. Close modal
     window.closeAfricaMapModal();
 
