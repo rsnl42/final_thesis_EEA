@@ -34,7 +34,11 @@ const CSS = `
 .a1x-month-field{min-width:200px}.a1x-month-value{display:flex;align-items:center;gap:.45rem}.a1x-month-value input{min-width:100px;flex:1}
 .a1x-period{white-space:nowrap;font-variant-numeric:tabular-nums}
 .a1x-body{display:flex;flex-wrap:wrap;gap:1rem}
-.a1x-map{flex:2 1 360px;min-width:300px}.a1x-side{flex:1 1 240px;min-width:220px}
+.a1x-map{flex:2 1 360px;min-width:300px;position:relative}.a1x-side{flex:1 1 240px;min-width:220px}
+.a1x-map-note{margin:0 0 .45rem;font-size:11px;color:#52606d}
+.a1x-map-zoom{position:absolute;z-index:2;top:2.5rem;right:.5rem;display:flex;flex-direction:column;gap:3px}
+.a1x-map-zoom button{width:30px;height:30px;border:1px solid #94a3b8;border-radius:5px;background:#fff;color:#1f2933;font:bold 18px/1 system-ui,sans-serif;box-shadow:0 1px 3px #0002;cursor:pointer}
+.a1x-map-zoom button:hover{background:#e2e8f0}
 .a1x-map svg{display:block;width:100%;height:auto;max-width:560px;max-height:min(65vh,480px);margin:0 auto;background:#f8fafc;border-radius:8px;border:1px solid #475569}
 .a1x-map path{stroke:#475569;stroke-width:.8;cursor:pointer;transition:stroke .15s,filter .15s}
 .a1x-map path.r{fill-opacity:.88}
@@ -72,8 +76,9 @@ export async function mountAdmin1Explorer(el, opts = {}) {
                m1: M[opts.metric] ? opts.metric : manifest.metrics[0]?.id,
                m2: M[opts.metric2] && opts.metric2 !== opts.metric ? opts.metric2 : null, t: 0, sel: null, data: null,
                since: ["3m", "6m", "12m"].includes(opts.since) ? opts.since : null, showAll: false,
-               schoolMode: "off", schoolMetric: "download_median_30d_mbps", schools: null, schoolMeta: null,
+               schoolMode: "off", schoolMetric: "fixed_avg_d_mbps", schools: null, schoolMeta: null,
                schoolError: null, selectedSchool: null };
+  let renderedCountry = null;
   let pendingPeriod = opts.period || null;
 
   const root = d3.select(el).html("").classed("a1x", true);
@@ -82,6 +87,8 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   const secondaryControls = controls.append("div").attr("class", "a1x-control-row");
   const body = root.append("div").attr("class", "a1x-body");
   const mapBox = body.append("div").attr("class", "a1x-map");
+  mapBox.append("p").attr("class", "a1x-map-note")
+    .text("Map fill and test counts are M-Lab regional measurements. School dots show OpenStreetMap school locations with Ookla area-level (~600 m tile) speed proxies, not direct school measurements. Zoom with the wheel or controls; drag to pan.");
   const side = body.append("div").attr("class", "a1x-side");
   const panel = side.append("div").attr("class", "a1x-panel");
   const legendBox = side.append("div").attr("class", "a1x-lg");
@@ -103,16 +110,24 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   const selSchools = field(primaryControls, "School points", "select");
   selSchools.selectAll("option").data([
     { value: "off", label: "Off" },
-    { value: "synthetic", label: "Giga school points" },
+    { value: "schools", label: "OSM schools + Ookla proxy" },
   ]).join("option").attr("value", (d) => d.value).text((d) => d.label);
-  const schoolMetrics = [
+  const proxySchoolMetrics = [
+    { id: "fixed_avg_d_mbps", label: "Fixed download (Mbps, area proxy)", unit: " Mbps" },
+    { id: "mobile_avg_d_mbps", label: "Mobile download (Mbps, area proxy)", unit: " Mbps" },
+    { id: "fixed_avg_lat_ms", label: "Fixed latency (ms, area proxy)", unit: " ms" },
+    { id: "mobile_avg_lat_ms", label: "Mobile latency (ms, area proxy)", unit: " ms" },
+    { id: "ookla_matched", label: "Ookla tile coverage", unit: "" },
+  ];
+  const legacySchoolMetrics = [
     { id: "download_median_30d_mbps", label: "30-day download (Mbps)", unit: " Mbps" },
     { id: "latency_median_30d_ms", label: "30-day latency (ms)", unit: " ms" },
     { id: "uptime_mean_30d_pct", label: "30-day uptime (%)", unit: "%" },
     { id: "connectivity_status", label: "Connectivity status", unit: "" },
   ];
+  const activeSchoolMetrics = () => st.schoolMeta?.source === "osm_ookla_proxy" ? proxySchoolMetrics : legacySchoolMetrics;
   const selSchoolMetric = field(primaryControls, "Dot color", "select");
-  selSchoolMetric.selectAll("option").data(schoolMetrics).join("option")
+  selSchoolMetric.selectAll("option").data(proxySchoolMetrics).join("option")
     .attr("value", (d) => d.id).text((d) => d.label);
 
   const monthField = secondaryControls.append("label").attr("class", "a1x-month-field");
@@ -128,8 +143,10 @@ export async function mountAdmin1Explorer(el, opts = {}) {
 
   const val = (sh, id, i) => { const a = sh.metrics[id]; return !a ? null : a.length === 1 ? a[0] : (a[i] ?? null); };
   const low = (sh, id, i) => { const s = M[id]?.source; return !!(s && sh.low[s] && sh.low[s][i]); };
-  const allVals = (id) => Object.values(st.data.series.shapes).flatMap((sh) => (sh.metrics[id] || []).filter((v) => v != null));
   const fmt = (id, v) => v == null ? "no data" : `${v.toFixed(M[id]?.decimals ?? 1)} ${M[id]?.unit || ""}`.trim();
+  const valuesAtPeriod = (id) => Object.values(st.data.series.shapes)
+    .map((shape) => val(shape, id, st.t))
+    .filter(Number.isFinite);
 
   const changeRecs = () => (st.since && st.data.changes ? (st.data.changes.since[st.since] || []) : []).filter((r) => r.metric === st.m1);
   const per = (p) => (p[0] === p[1] ? p[0] : `${p[0]} to ${p[1]}`);
@@ -151,32 +168,49 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   const schoolsFor = (iso3) => (schoolCache[iso3] ||= getJson(`${schoolBase}${iso3}_schools.json`)
     .then((payload) => {
       const rows = Array.isArray(payload) ? payload : payload?.rows;
-      if (!Array.isArray(rows)) throw new Error("unexpected Giga school data format");
+      if (!Array.isArray(rows)) throw new Error("unexpected school data format");
       const synthetic = Array.isArray(payload)
         ? rows.some((row) => row.synthetic === true || row.synthetic === "True" || row.synthetic === 1)
         : payload.synthetic === true;
-      return { rows, synthetic, asOf: Array.isArray(payload) ? null : payload.asOf };
+      return {
+        rows,
+        synthetic,
+        source: Array.isArray(payload) ? null : (payload.source || null),
+        asOf: Array.isArray(payload) ? null : (payload.asOf || null),
+        nTotal: Array.isArray(payload) ? rows.length : (payload.n_total ?? rows.length),
+        nShown: Array.isArray(payload) ? rows.length : (payload.n_shown ?? rows.length),
+      };
     }));
 
   function renderSchoolLayer(svg, projection, geo, W, H) {
     svg.selectAll("g.a1x-schools").remove();
-    const metric = schoolMetrics.find((m) => m.id === st.schoolMetric) || schoolMetrics[0];
-    d3.select(selSchoolMetric.node().parentNode).style("display", st.schoolMode === "synthetic" ? null : "none");
-    if (st.schoolMode !== "synthetic") return;
+    const metricsList = activeSchoolMetrics();
+    if (!metricsList.some((m) => m.id === st.schoolMetric)) {
+      st.schoolMetric = metricsList[0].id;
+    }
+    selSchoolMetric.selectAll("option").data(metricsList).join("option")
+      .attr("value", (d) => d.id).text((d) => d.label);
+    selSchoolMetric.property("value", st.schoolMetric);
+
+    const metric = metricsList.find((m) => m.id === st.schoolMetric) || metricsList[0];
+    d3.select(selSchoolMetric.node().parentNode).style("display", st.schoolMode === "schools" ? null : "none");
+    if (st.schoolMode !== "schools") return;
     const synthetic = st.schoolMeta?.synthetic ?? false;
+    const isProxy = st.schoolMeta?.source === "osm_ookla_proxy";
 
     const featureById = new Map(geo.features.map((feature) => [feature.properties.shapeID, feature]));
     const rows = (st.schools || []).filter((school) => {
       const lon = Number(school.longitude), lat = Number(school.latitude);
       const feature = featureById.get(school.admin1_id);
-      return Number.isFinite(lon) && Number.isFinite(lat) && lon !== 0 && lat !== 0
-        && feature && d3.geoContains(feature, [lon, lat]);
+      return Number.isFinite(lon) && Number.isFinite(lat) && lon !== 0 && lat !== 0 && feature;
     });
+    const isDownloadMetric = ["fixed_avg_d_mbps", "mobile_avg_d_mbps", "download_median_30d_mbps"].includes(metric.id);
+    const isLatencyMetric = ["fixed_avg_lat_ms", "mobile_avg_lat_ms", "latency_median_30d_ms"].includes(metric.id);
     const values = rows.map((row) => schoolMetricValue(row, metric.id)).filter((value) => value != null);
     const [min, max] = values.length ? d3.extent(values) : [0, 1];
     const color = d3.scaleSequential()
       .domain(min === max ? [min - 1, max + 1] : [min, max])
-      .interpolator(metric.id === "latency_median_30d_ms" ? d3.interpolateYlOrRd : d3.interpolateYlGnBu);
+      .interpolator(isLatencyMetric ? d3.interpolateYlOrRd : d3.interpolateYlGnBu);
     const schoolColors = { connected: "#00c781", notConnected: "#ff5a4f", high: "#00c781",
       moderate: "#eac800", low: "#f45140", unknown: "#2196f3" };
     const connectivityStatus = (row) => {
@@ -188,10 +222,22 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     const speedBand = (value) => value == null ? "unknown" : value >= 20 ? "high" : value >= 5 ? "moderate" : "low";
     const colorFor = (row) => {
       if (metric.id === "connectivity_status") return schoolColors[connectivityStatus(row)];
+      if (metric.id === "ookla_matched") return row.ookla_matched ? schoolColors.connected : schoolColors.unknown;
       const value = schoolMetricValue(row, metric.id);
       if (value == null) return schoolColors.unknown;
-      if (metric.id === "download_median_30d_mbps") return schoolColors[speedBand(value)];
+      if (isDownloadMetric) return schoolColors[speedBand(value)];
       return color(value);
+    };
+    const formatMetricValue = (row) => {
+      if (metric.id === "connectivity_status") {
+        const s = connectivityStatus(row);
+        return s === "connected" ? "Connected" : s === "notConnected" ? "Not connected" : "Unknown";
+      }
+      if (metric.id === "ookla_matched") {
+        return row.ookla_matched ? "Matched (~600m tile)" : "No Ookla tile";
+      }
+      const v = schoolMetricValue(row, metric.id);
+      return v == null ? "no Ookla tile" : `${v.toFixed(1)}${metric.unit}`;
     };
 
     const marks = svg.append("g").attr("class", "a1x-schools");
@@ -202,25 +248,14 @@ export async function mountAdmin1Explorer(el, opts = {}) {
       .attr("fill", colorFor)
       .on("click", (event, row) => { event.stopPropagation(); st.selectedSchool = row; api.select(row.admin1_id); })
       .append("title").text((row) => {
-        const value = metric.id === "connectivity_status"
-          ? connectivityStatus(row) === "connected" ? "Connected"
-            : connectivityStatus(row) === "notConnected" ? "Not connected" : "Unknown"
-          : schoolMetricValue(row, metric.id) == null
-            ? "not measured"
-            : `${schoolMetricValue(row, metric.id).toFixed(1)}${metric.unit}`;
-        return `${synthetic ? "SYNTHETIC DEMO" : "GIGA SCHOOL DATA"} · ${row.school_name} · ${row.admin1_boundary} · ${metric.label}: ${value}`;
+        const prefix = synthetic ? "SYNTHETIC DEMO" : isProxy ? "OSM + OOKLA PROXY" : "GIGA SCHOOL DATA";
+        return `${prefix} · ${row.school_name} · ${row.admin1_boundary} · ${metric.label}: ${formatMetricValue(row)}`;
       });
 
     if (st.selectedSchool && rows.includes(st.selectedSchool)) {
       const row = st.selectedSchool;
       const [px, py] = projection([Number(row.longitude), Number(row.latitude)]);
-      const value = metric.id === "connectivity_status"
-        ? connectivityStatus(row) === "connected" ? "Connected"
-          : connectivityStatus(row) === "notConnected" ? "Not connected" : "Unknown"
-        : schoolMetricValue(row, metric.id) == null
-          ? "Unknown"
-          : `${schoolMetricValue(row, metric.id).toFixed(1)}${metric.unit}`;
-      const detail = `${row.admin1_boundary} · ${metric.label}: ${value}`;
+      const detail = `${row.admin1_boundary} · ${metric.label}: ${formatMetricValue(row)}`;
       const boxWidth = 224, boxHeight = 42;
       const boxX = Math.max(4, Math.min(W - boxWidth - 4, px - boxWidth / 2));
       const boxY = py - boxHeight - 10 >= 4 ? py - boxHeight - 10 : Math.min(H - boxHeight - 4, py + 12);
@@ -233,46 +268,58 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     }
 
     const schoolLegend = legendBox.append("div").attr("class", "a1x-school-legend");
-    const legendTitle = metric.id === "download_median_30d_mbps" ? "Average Download Speed"
-      : metric.id === "connectivity_status" ? "Connectivity status" : metric.label;
-    schoolLegend.append("strong").text(`${synthetic ? "Synthetic school demo" : "Giga school data"} · ${legendTitle}`);
-    if (metric.id === "connectivity_status") {
+    const legendTitle = metric.id === "download_median_30d_mbps" ? "Average Download Speed" : metric.label;
+    const legendHeading = synthetic ? "Synthetic school demo" : isProxy ? "OSM schools + Ookla proxy" : "Giga school data";
+    schoolLegend.append("strong").text(`${legendHeading} · ${legendTitle}`);
+    if (metric.id === "connectivity_status" || metric.id === "ookla_matched") {
       const legendRow = schoolLegend.append("div").attr("class", "a1x-legend");
-      for (const [label, fill] of [
-        ["Connected", schoolColors.connected], ["Not connected", schoolColors.notConnected],
-        ["Unknown", schoolColors.unknown],
-      ]) {
+      const items = metric.id === "ookla_matched"
+        ? [["Matched (~600m tile)", schoolColors.connected], ["No Ookla tile", schoolColors.unknown]]
+        : [["Connected", schoolColors.connected], ["Not connected", schoolColors.notConnected], ["Unknown", schoolColors.unknown]];
+      for (const [label, fill] of items) {
         const item = legendRow.append("span").style("display", "inline-flex").style("align-items", "center").style("gap", "3px");
         item.append("i").style("background", fill).style("width", "9px").style("height", "9px").style("border-radius", "50%");
         item.append("span").text(label);
       }
-    } else if (metric.id === "download_median_30d_mbps") {
+    } else if (isDownloadMetric) {
       const legendRow = schoolLegend.append("div").attr("class", "a1x-legend");
       for (const [label, fill] of [
         ["High", schoolColors.high], ["Moderate", schoolColors.moderate],
-        ["Low", schoolColors.low], ["Unknown", schoolColors.unknown],
+        ["Low", schoolColors.low], ["Unknown / no tile", schoolColors.unknown],
       ]) {
         const item = legendRow.append("span").style("display", "inline-flex").style("align-items", "center").style("gap", "3px");
         item.append("i").style("background", fill).style("width", "9px").style("height", "9px").style("border-radius", "50%");
         item.append("span").text(label);
       }
       schoolLegend.append("div").attr("class", "a1x-muted")
-        .text("30-day median · Global benchmark 20 Mbps (High ≥20; Moderate 5–<20; Low <5).");
+        .text(isProxy
+          ? `Ookla ${st.schoolMeta?.asOf || ""} tile median (~600 m) · Global benchmark 20 Mbps (High ≥20; Moderate 5–<20; Low <5).`
+          : "30-day median · Global benchmark 20 Mbps (High ≥20; Moderate 5–<20; Low <5).");
     } else {
       schoolLegend.append("div").attr("class", "a1x-school-gradient")
         .style("background", `linear-gradient(to right, ${color(min)}, ${color(max)})`);
       schoolLegend.append("div").attr("class", "a1x-muted")
         .text(values.length
-          ? `${min.toFixed(1)}${metric.unit} to ${max.toFixed(1)}${metric.unit} · ${rows.length} schools on map` +
-            (st.schoolMeta?.asOf ? ` · measurements through ${st.schoolMeta.asOf}` : "")
+          ? `${min.toFixed(1)}${metric.unit} to ${max.toFixed(1)}${metric.unit} · ${rows.length.toLocaleString()} schools on map` +
+            (st.schoolMeta?.asOf ? ` · ${isProxy ? "Ookla" : "measurements"} ${st.schoolMeta.asOf}` : "")
           : "No schools with usable values on map.");
+    }
+    if (isProxy && st.schoolMeta?.nTotal != null) {
+      const shown = st.schoolMeta.nShown ?? rows.length;
+      const total = st.schoolMeta.nTotal;
+      schoolLegend.append("div").attr("class", "a1x-muted")
+        .text(shown < total
+          ? `Showing ${shown.toLocaleString()} of ${total.toLocaleString()} OpenStreetMap schools (Ookla-matched prioritized).`
+          : `${total.toLocaleString()} OpenStreetMap schools in country.`);
     }
     schoolLegend.append("div").attr("class", "a1x-warn")
       .text(synthetic
         ? "Synthetic placeholder values, not observed school data; separate from the M-Lab regional fill."
-        : "Metered schools are a non-random subset; regional quality estimates describe measured schools only.");
+        : isProxy
+          ? "Area-level proxy: speeds reflect Speedtest users in the ~600 m Ookla tile around each OpenStreetMap school, not direct school measurements."
+          : "Metered schools are a non-random subset; regional quality estimates describe measured schools only.");
     if (st.schoolError) {
-      schoolLegend.append("div").attr("class", "a1x-warn").text(`Could not load school placeholders: ${st.schoolError}`);
+      schoolLegend.append("div").attr("class", "a1x-warn").text(`Could not load school data: ${st.schoolError}`);
     }
   }
 
@@ -302,13 +349,21 @@ export async function mountAdmin1Explorer(el, opts = {}) {
 
   function colourFn() {
     const sh = st.data.series.shapes;
-    const v1 = allVals(st.m1);
+    const v1 = valuesAtPeriod(st.m1);
     if (!st.m2) {
-      const q = d3.scaleQuantize().domain(d3.extent(v1)).range(PAL);
+      const q = d3.scaleQuantile().domain(v1.length ? v1 : [0, 1]).range(PAL);
+      const [min, max] = v1.length ? d3.extent(v1) : [null, null];
+      if (min !== null && min === max) {
+        return {
+          fn: (s, i) => val(s, st.m1, i) == null ? GREY : PAL[2],
+          q,
+          constant: min,
+        };
+      }
       return { fn: (s, i) => { const v = val(s, st.m1, i); return v == null ? GREY : q(v); }, q };
     }
     const terc = (v) => { const a = v.slice().sort(d3.ascending); return [d3.quantile(a, 1 / 3), d3.quantile(a, 2 / 3)]; };
-    const t1 = terc(v1), t2 = terc(allVals(st.m2));
+    const t1 = terc(v1), t2 = terc(valuesAtPeriod(st.m2));
     const cls = (v, t) => (v < t[0] ? 0 : v < t[1] ? 1 : 2);
     return { fn: (s, i) => {
       const a = val(s, st.m1, i), b = val(s, st.m2, i);
@@ -324,11 +379,24 @@ export async function mountAdmin1Explorer(el, opts = {}) {
       const g = box.append("div").attr("class", "a1x-bi");
       for (let y = 2; y >= 0; y--) for (let x = 0; x < 3; x++) g.append("i").style("background", BI[y * 3 + x]);
     } else {
-      const [lo, hi] = c.q.domain();
       const row = box.append("div").attr("class", "a1x-legend");
-      row.append("span").text(fmt(st.m1, lo));
-      PAL.forEach((p) => row.append("i").style("background", p));
-      row.append("span").text(fmt(st.m1, hi));
+      const values = valuesAtPeriod(st.m1);
+      if (!values.length) {
+        row.append("span").text("No usable regional measurements for this period.");
+        return;
+      }
+      if (c.constant !== undefined) {
+        row.append("i").style("background", PAL[2]);
+        row.append("span").text(`All measured regions: ${fmt(st.m1, c.constant)}`);
+        return;
+      }
+      const [lo, hi] = d3.extent(values);
+      const bounds = [lo, ...c.q.quantiles(), hi];
+      PAL.forEach((color, i) => {
+        const item = row.append("span").style("display", "inline-flex").style("align-items", "center").style("gap", "3px");
+        item.append("i").style("background", color);
+        item.append("span").text(`${fmt(st.m1, bounds[i])}–${fmt(st.m1, bounds[i + 1])}`);
+      });
     }
   }
 
@@ -361,13 +429,16 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     if (!sh) { panel.html(`<div class="a1x-muted">Select a region on the map.</div>`); return; }
     let html = `<h3>${sh.name}</h3>`;
     for (const id of [st.m1, st.m2].filter(Boolean)) {
+      const metricValue = val(sh, id, st.t);
       const n = sh.n[M[id]?.source]?.[st.t];
-      const warn = low(sh, id, st.t) ? `<div class="a1x-warn">Few tests (${n ?? "?"}): treat with caution.</div>`
-        : n != null ? `<div class="a1x-muted">Based on ${n} tests</div>` : "";
+      const warn = metricValue == null
+        ? `<div class="a1x-muted">No M-Lab measurement reported for this region and month.</div>`
+        : low(sh, id, st.t) ? `<div class="a1x-warn">Few tests (${n ?? "?"}): treat with caution.</div>`
+          : n != null ? `<div class="a1x-muted">Based on ${n} M-Lab tests</div>` : "";
       const rec = id === st.m1 ? changeRecs().find((r) => r.shapeId === st.sel) : null;
-      html += `<div style="margin:.5rem 0"><b>${M[id].label}</b><br>${fmt(id, val(sh, id, st.t))}${warn}` +
+      html += `<div style="margin:.5rem 0"><b>${M[id].label}</b><br>${fmt(id, metricValue)}${warn}` +
+        `<div class="a1x-muted">Monthly regional trend${series.national[id] ? "; dashed line is the country-level figure" : ""}.</div>` +
         `${spark(sh.metrics[id] || [], series.national[id], st.t, rec && rec.type === "shift" ? rec : null)}` +
-        (series.national[id] ? `<div class="a1x-muted">Dashed line: national figure</div>` : "") +
         (rec && rec.type === "shift" ? `<div class="a1x-muted">Grey band: usual range before the change</div>` : "") +
         (rec ? `<div style="margin-top:.4rem">${sentence(rec)}</div>` : "") + `</div>`;
     }
@@ -386,12 +457,37 @@ export async function mountAdmin1Explorer(el, opts = {}) {
       .attr("width", W)
       .attr("height", H)
       .attr("role", "img").attr("aria-label", "Regional map");
-    svg.html(`<defs><pattern id="a1x-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-      `<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1.5" opacity=".45"/></pattern></defs>`);
+    svg.selectAll("defs").data([0]).join("defs")
+      .html(`<pattern id="a1x-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+        `<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1.5" opacity=".45"/></pattern>`);
+    const mapLayer = svg.selectAll("g.a1x-map-layer").data([0]).join("g").attr("class", "a1x-map-layer");
+    const zoom = d3.zoom().scaleExtent([1, 10]).on("zoom", (event) => {
+      svg.select("g.a1x-map-layer").attr("transform", event.transform);
+    });
+    svg.call(zoom).on("dblclick.zoom", null);
+    if (renderedCountry !== st.country) {
+      svg.call(zoom.transform, d3.zoomIdentity);
+      renderedCountry = st.country;
+    }
+    const zoomControls = mapBox.selectAll("div.a1x-map-zoom").data([0]).join("div").attr("class", "a1x-map-zoom");
+    zoomControls.selectAll("button").data([
+      { label: "Zoom in", text: "+" },
+      { label: "Zoom out", text: "−" },
+      { label: "Reset map zoom", text: "↺" },
+    ]).join("button")
+      .attr("type", "button")
+      .attr("aria-label", (d) => d.label)
+      .attr("title", (d) => d.label)
+      .text((d) => d.text)
+      .on("click", (event, d) => {
+        event.stopPropagation();
+        if (d.label === "Reset map zoom") svg.transition().duration(180).call(zoom.transform, d3.zoomIdentity);
+        else svg.transition().duration(180).call(zoom.scaleBy, d.label === "Zoom in" ? 1.5 : 1 / 1.5);
+      });
     const projection = d3.geoMercator().fitSize([W, H], geo);
     const path = d3.geoPath(projection);
     const sid = (f) => f.properties.shapeID;
-    svg.selectAll("path.r").data(geo.features).join("path").attr("class", (f) => "r" + (sid(f) === st.sel ? " sel" : ""))
+    mapLayer.selectAll("path.r").data(geo.features).join("path").attr("class", (f) => "r" + (sid(f) === st.sel ? " sel" : ""))
       .attr("d", path).attr("fill", (f) => c.fn(series.shapes[sid(f)], st.t))
       .on("click", (e, f) => { st.selectedSchool = null; api.select(sid(f)); })
       .append("title").text((f) => {
@@ -399,18 +495,19 @@ export async function mountAdmin1Explorer(el, opts = {}) {
         const sName = s?.name || f.properties?.shapeName || sid(f);
         return `${sName}: ${fmt(st.m1, val(s, st.m1, st.t))}${st.m2 ? " | " + fmt(st.m2, val(s, st.m2, st.t)) : ""}`;
       });
-    svg.selectAll("path.h").data(geo.features.filter((f) => low(series.shapes[sid(f)], st.m1, st.t)))
+    mapLayer.selectAll("path.h").data(geo.features.filter((f) =>
+      val(series.shapes[sid(f)], st.m1, st.t) != null && low(series.shapes[sid(f)], st.m1, st.t)))
       .join("path").attr("class", "h").attr("d", path).attr("fill", "url(#a1x-hatch)").style("pointer-events", "none");
     const recs = changeRecs(), shown = st.showAll ? recs : recs.slice(0, MAX_MARKS);
     const feat = Object.fromEntries(geo.features.map((f) => [sid(f), f]));
-    const marks = svg.selectAll("g.a1x-chg").data(shown.filter((r) => feat[r.shapeId]))
+    const marks = mapLayer.selectAll("g.a1x-chg").data(shown.filter((r) => feat[r.shapeId]))
       .join("g").attr("class", "a1x-chg").style("cursor", "pointer").on("click", (e, r) => api.select(r.shapeId))
       .attr("transform", (r) => { const [x, y] = path.centroid(feat[r.shapeId]); return `translate(${x},${y})`; });
     marks.append("circle").attr("r", 11).attr("fill", (r) => CHG_COL[r.effect || "neutral"]).attr("stroke", "#fff").attr("stroke-width", 1.5);
     marks.append("text").attr("text-anchor", "middle").attr("dy", "0.35em").attr("fill", "#fff").attr("font-size", 13).text(glyph);
     marks.append("title").text((r) => `${series.shapes[r.shapeId]?.name || r.shapeId}: ${sentence(r)}`);
     legend(c);
-    renderSchoolLayer(svg, projection, geo, W, H);
+    renderSchoolLayer(mapLayer, projection, geo, W, H);
     changeLegend(recs); renderPanel();
     opts.onChange?.({ country: st.country, metric: st.m1, metric2: st.m2, period: series.periods[st.t] ?? null, region: st.sel,
       since: st.since });
@@ -421,7 +518,7 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     st.schools = null;
     st.schoolMeta = null;
     st.schoolError = null;
-    if (st.schoolMode === "synthetic") {
+    if (st.schoolMode === "schools") {
       try {
         st.schoolMeta = await schoolsFor(st.country);
         st.schools = st.schoolMeta.rows;
@@ -453,8 +550,8 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     setPeriod: (i) => { st.t = i; slider.property("value", i); renderMap(); },
     setPeriodLabel: (label) => { const k = st.data.series.periods.indexOf(label); if (k >= 0 && k !== st.t) api.setPeriod(k); },
     setSchoolMode: async (mode = "off") => {
-      st.schoolMode = mode === "synthetic" ? "synthetic" : "off";
-      if (st.schoolMode !== "synthetic") st.selectedSchool = null;
+      st.schoolMode = (mode === "schools" || mode === "synthetic") ? "schools" : "off";
+      if (st.schoolMode !== "schools") st.selectedSchool = null;
       selSchools.property("value", st.schoolMode);
       await refresh(false);
     },
@@ -468,7 +565,7 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   selSince.on("change", (e) => api.setSince(e.target.value));
   selSchools.on("change", async (e) => {
     st.schoolMode = e.target.value;
-    if (st.schoolMode !== "synthetic") st.selectedSchool = null;
+    if (st.schoolMode !== "schools") st.selectedSchool = null;
     await refresh(false);
   });
   selSchoolMetric.on("change", (e) => { st.schoolMetric = e.target.value; renderMap(); });

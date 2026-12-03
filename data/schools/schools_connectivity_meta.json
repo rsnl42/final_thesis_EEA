@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-12-02T14:57:01.280638+00:00",
+  "countries": [
+    "KE",
+    "RW",
+    "TZ",
+    "GH",
+    "NG",
+    "ZM",
+    "MU"
+  ],
+  "ookla_periods": {
+    "fixed": "2026-Q3",
+    "mobile": "2026-Q3"
+  },
+  "schools_source": "OpenStreetMap via Overpass API (amenity=school)",
+  "speed_source": "Speedtest by Ookla Open Data (CC BY-NC-SA 4.0)",
+  "status": "locations: crowdsourced, incomplete; speeds: area-level proxy"
+}

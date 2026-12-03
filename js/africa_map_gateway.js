@@ -18,10 +18,10 @@
     'KEN': { name: 'Kenya', flag: 'ke', archetype: 'East African Innovation Hub with High Pedagogical Qualifications', friction: '25/45 Moderate Friction', frictionClass: 'bg-amber-100 text-amber-900 border-amber-300' },
     'RWA': { name: 'Rwanda', flag: 'rw', archetype: 'State-Led Smart Classroom Push with Rural Grid Gap', friction: '30/45 Severe Gap', frictionClass: 'bg-rose-100 text-rose-900 border-rose-300' },
     'TZA': { name: 'Tanzania', flag: 'tz', archetype: 'Swahili Foundational Anchor with Severe Power Deficit', friction: '33/45 Severe Gap', frictionClass: 'bg-rose-100 text-rose-900 border-rose-300' },
-    'GHA': { name: 'Ghana', flag: 'gh', archetype: 'West African Digital Frontrunner with Grid-Connected Schools', friction: '27/45 Moderate Friction', frictionClass: 'bg-amber-100 text-amber-900 border-amber-300' },
+    'GHA': { name: 'Ghana', flag: 'gh', archetype: 'West African Digital Frontrunner with Household-School Grid Gap', friction: '27/45 Moderate Friction', frictionClass: 'bg-amber-100 text-amber-900 border-amber-300' },
     'NGA': { name: 'Nigeria', flag: 'ng', archetype: 'Macro Startup Giant with Severe Grid Reliability Gap', friction: '36/45 Severe Gap', frictionClass: 'bg-rose-100 text-rose-900 border-rose-300' },
-    'ZMB': { name: 'Zambia', flag: 'zm', archetype: 'Severe Rural Infrastructure Deficit with Heavy Tech Tax', friction: '29/45 Severe Gap', frictionClass: 'bg-rose-100 text-rose-900 border-rose-300' },
-    'MUS': { name: 'Mauritius', flag: 'mu', archetype: 'High-Income SIDS Benchmark with Universal Electrification', friction: '14/45 Low Friction', frictionClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
+    'ZMB': { name: 'Zambia', flag: 'zm', archetype: 'Severe Rural Infrastructure Deficit with Heavy Tech Tax', friction: '37/45 Severe Gap', frictionClass: 'bg-rose-100 text-rose-900 border-rose-300' },
+    'MUS': { name: 'Mauritius', flag: 'mu', archetype: 'High-Income SIDS Benchmark with Universal Electrification', friction: '18/45 Low Friction', frictionClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
   };
 
   const DEEP_ISOS = ['KEN', 'RWA', 'TZA', 'GHA', 'NGA', 'ZMB', 'MUS'];
@@ -623,61 +623,37 @@
     let lensesNavigationHtml = '';
 
     if (activeSidebarGrouping === 'pillars') {
-      // 🏛️ VIEW B: UNESCO 6-PILLARS SYSTEMIC FRAMEWORK
+      // 🏛️ VIEW B: OFFICIAL UNESCO 6-PILLARS SYSTEMIC FRAMEWORK
       lensesNavigationHtml = `
-        <!-- PILLAR 1: HARDWARE & ACCESS -->
+        <!-- PILLAR 1: COORDINATION & LEADERSHIP -->
         <div>
           <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
-            <span class="text-xs">💻</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-indigo-700">Pillar 1: Hardware &amp; Devices</span>
+            <span class="text-xs">🏛️</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-blue-700">Pillar 1: Coordination &amp; Leadership</span>
           </div>
           <div class="space-y-1">
-            <button onclick="window.navigateToSection('supply-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group flex items-start justify-between cursor-pointer bg-white">
+            <button onclick="window.navigateToSection('policy-deepdive')" class="w-full text-left p-2 rounded-lg hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-indigo-900">🧩 Device Compatibility &amp; Utilization Gap</strong>
-                <span class="text-[9px] text-slate-500 block">48 SSA demand profiles vs device specs in Supply Matrix</span>
-              </div>
-              <span class="text-slate-400 group-hover:text-indigo-600 font-bold ml-1.5 text-xs">→</span>
-            </button>
-            <button onclick="window.navigateToSection('stream-teachers')" class="w-full text-left p-2 rounded-lg hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 transition group flex items-start justify-between cursor-pointer bg-white">
-              <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-emerald-900">👩‍🏫 Classroom Device Constraints</strong>
-                <span class="text-[9px] text-slate-500 block">Stream A: Self-reported hardware shortages &amp; broken tablets</span>
-              </div>
-              <span class="text-slate-400 group-hover:text-emerald-600 font-bold ml-1.5 text-xs">→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- PILLAR 2: ELECTRIFICATION & ENERGY -->
-        <div>
-          <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
-            <span class="text-xs">⚡</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-amber-700">Pillar 2: Energy &amp; Electrical Grid</span>
-          </div>
-          <div class="space-y-1">
-            <button onclick="window.navigateToSection('community-evidence-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-amber-50 border border-slate-200 hover:border-amber-200 transition group flex items-start justify-between cursor-pointer bg-white">
-              <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-amber-900">🚨 Grid Commitment vs. Ground Reality</strong>
-                <span class="text-[9px] text-slate-500 block">Paper targets vs rural blackouts &amp; battery degradation</span>
-              </div>
-              <span class="text-slate-400 group-hover:text-amber-600 font-bold ml-1.5 text-xs">→</span>
-            </button>
-            <button onclick="window.navigateToSection('policy-heatmap')" class="w-full text-left p-2 rounded-lg hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition group flex items-start justify-between cursor-pointer bg-white">
-              <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-blue-900">📊 Power Reliability Discrepancy Heatmap</strong>
-                <span class="text-[9px] text-slate-500 block">Afrobarometer R10 citizen electricity vs official grid stats</span>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-blue-900">🌍 7-Country Comparative Deep Dive</strong>
+                <span class="text-[9px] text-slate-500 block">National misalignment scores, policy cards &amp; quotes</span>
               </div>
               <span class="text-slate-400 group-hover:text-blue-600 font-bold ml-1.5 text-xs">→</span>
             </button>
+            <button onclick="window.navigateToSection('stream-experts')" class="w-full text-left p-2 rounded-lg hover:bg-purple-50 border border-slate-200 hover:border-purple-200 transition group flex items-start justify-between cursor-pointer bg-white">
+              <div>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-purple-900">🏛️ System Experts &amp; Governance (Stream C)</strong>
+                <span class="text-[9px] text-slate-500 block">Procurement bottlenecks, political capture &amp; policy alignment</span>
+              </div>
+              <span class="text-slate-400 group-hover:text-purple-600 font-bold ml-1.5 text-xs">→</span>
+            </button>
           </div>
         </div>
 
-        <!-- PILLAR 3: CONNECTIVITY & LATENCY -->
+        <!-- PILLAR 2: CONNECTIVITY & INFRASTRUCTURE -->
         <div>
           <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
-            <span class="text-xs">📶</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-sky-700">Pillar 3: Connectivity &amp; Latency</span>
+            <span class="text-xs">⚡</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-emerald-700">Pillar 2: Connectivity &amp; Infrastructure</span>
           </div>
           <div class="space-y-1">
             <button onclick="window.navigateToSection('mlab-regional')" class="w-full text-left p-2 rounded-lg hover:bg-sky-50 border border-slate-200 hover:border-sky-200 transition group flex items-start justify-between cursor-pointer bg-white">
@@ -687,75 +663,92 @@
               </div>
               <span class="text-slate-400 group-hover:text-sky-600 font-bold ml-1.5 text-xs">→</span>
             </button>
-            <button onclick="window.navigateToSection('community-evidence-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group flex items-start justify-between cursor-pointer bg-white">
+            <button onclick="window.navigateToSection('community-evidence-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-amber-50 border border-slate-200 hover:border-amber-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-indigo-900">🚨 Mobile Data Tax Discrepancy</strong>
-                <span class="text-[9px] text-slate-500 block">1GB data basket cost vs monthly household income share</span>
-              </div>
-              <span class="text-slate-400 group-hover:text-indigo-600 font-bold ml-1.5 text-xs">→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- PILLAR 4: DIGITAL CONTENT & LOCALIZATION -->
-        <div>
-          <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
-            <span class="text-xs">📦</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-emerald-700">Pillar 4: Digital Content &amp; Localization</span>
-          </div>
-          <div class="space-y-1">
-            <button onclick="window.navigateToSection('stream-providers')" class="w-full text-left p-2 rounded-lg hover:bg-amber-50 border border-slate-200 hover:border-amber-200 transition group flex items-start justify-between cursor-pointer bg-white">
-              <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-amber-900">🚀 EdTech Provider Architecture (Stream B)</strong>
-                <span class="text-[9px] text-slate-500 block">Offline capability, local language sync &amp; business model</span>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-amber-900">🚨 Power &amp; Connectivity Reality Gap</strong>
+                <span class="text-[9px] text-slate-500 block">Macro grid stats vs frontline school blackouts &amp; device access</span>
               </div>
               <span class="text-slate-400 group-hover:text-amber-600 font-bold ml-1.5 text-xs">→</span>
             </button>
           </div>
         </div>
 
-        <!-- PILLAR 5: TEACHER CAPACITY & WORKLOAD -->
+        <!-- PILLAR 3: COST & SUSTAINABILITY -->
+        <div>
+          <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
+            <span class="text-xs">💰</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-amber-700">Pillar 3: Cost &amp; Sustainability</span>
+          </div>
+          <div class="space-y-1">
+            <button onclick="window.navigateToSection('community-evidence-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group flex items-start justify-between cursor-pointer bg-white">
+              <div>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-indigo-900">🚨 Mobile Data Tax &amp; OpEx Burden</strong>
+                <span class="text-[9px] text-slate-500 block">1GB data basket cost vs household income &amp; teacher airtime</span>
+              </div>
+              <span class="text-slate-400 group-hover:text-indigo-600 font-bold ml-1.5 text-xs">→</span>
+            </button>
+            <button onclick="window.navigateToSection('policy-heatmap')" class="w-full text-left p-2 rounded-lg hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition group flex items-start justify-between cursor-pointer bg-white">
+              <div>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-blue-900">📊 Cross-Country Discrepancy Heatmap</strong>
+                <span class="text-[9px] text-slate-500 block">Fiscal cliff, donor exit vulnerability &amp; pillar tensions</span>
+              </div>
+              <span class="text-slate-400 group-hover:text-blue-600 font-bold ml-1.5 text-xs">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PILLAR 4: CAPACITY & CULTURE -->
         <div>
           <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
             <span class="text-xs">👩‍🏫</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-purple-700">Pillar 5: Teacher Capacity &amp; Workload</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-teal-700">Pillar 4: Capacity &amp; Culture</span>
           </div>
           <div class="space-y-1">
             <button onclick="window.navigateToSection('stream-teachers')" class="w-full text-left p-2 rounded-lg hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
                 <strong class="text-slate-900 text-[11px] block group-hover:text-emerald-900">👩‍🏫 Teacher Pedagogical Feasibility (Stream A)</strong>
-                <span class="text-[9px] text-slate-500 block">Added workload burden, lack of training &amp; app rejection</span>
+                <span class="text-[9px] text-slate-500 block">Class crowding, workload burden, training &amp; device constraints</span>
               </div>
               <span class="text-slate-400 group-hover:text-emerald-600 font-bold ml-1.5 text-xs">→</span>
             </button>
           </div>
         </div>
 
-        <!-- PILLAR 6: GOVERNANCE, PROCUREMENT & FISCAL -->
+        <!-- PILLAR 5: CONTENT & SOLUTIONS -->
         <div>
           <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
-            <span class="text-xs">🏛️</span>
-            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-blue-700">Pillar 6: Governance &amp; Procurement</span>
+            <span class="text-xs">📦</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-rose-700">Pillar 5: Content &amp; Solutions</span>
           </div>
           <div class="space-y-1">
-            <button onclick="window.navigateToSection('stream-experts')" class="w-full text-left p-2 rounded-lg hover:bg-purple-50 border border-slate-200 hover:border-purple-200 transition group flex items-start justify-between cursor-pointer bg-white">
+            <button onclick="window.navigateToSection('supply-matrix')" class="w-full text-left p-2 rounded-lg hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-purple-900">🏛️ System Experts &amp; Donor Exit Fate (Stream C)</strong>
-                <span class="text-[9px] text-slate-500 block">Pilot collapse drivers, political capture &amp; fiscal cliff</span>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-indigo-900">🧩 Supply–Demand Mismatch Matrix</strong>
+                <span class="text-[9px] text-slate-500 block">48 SSA demand profiles vs catalogued EdTech solutions</span>
               </div>
-              <span class="text-slate-400 group-hover:text-purple-600 font-bold ml-1.5 text-xs">→</span>
+              <span class="text-slate-400 group-hover:text-indigo-600 font-bold ml-1.5 text-xs">→</span>
             </button>
-            <button onclick="window.navigateToSection('policy-deepdive')" class="w-full text-left p-2 rounded-lg hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition group flex items-start justify-between cursor-pointer bg-white">
+            <button onclick="window.navigateToSection('stream-providers')" class="w-full text-left p-2 rounded-lg hover:bg-amber-50 border border-slate-200 hover:border-amber-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
-                <strong class="text-slate-900 text-[11px] block group-hover:text-blue-900">🌍 7-Country Comparative Deep Dive</strong>
-                <span class="text-[9px] text-slate-500 block">National misalignment scores, policy cards &amp; quotes</span>
+                <strong class="text-slate-900 text-[11px] block group-hover:text-amber-900">🚀 EdTech Provider Architecture (Stream B)</strong>
+                <span class="text-[9px] text-slate-500 block">Offline capability, local language fit &amp; business model</span>
               </div>
-              <span class="text-slate-400 group-hover:text-blue-600 font-bold ml-1.5 text-xs">→</span>
+              <span class="text-slate-400 group-hover:text-amber-600 font-bold ml-1.5 text-xs">→</span>
             </button>
+          </div>
+        </div>
+
+        <!-- PILLAR 6: DATA & EVIDENCE -->
+        <div>
+          <div class="flex items-center gap-1 pb-1 mb-1 border-b border-slate-200 text-slate-500">
+            <span class="text-xs">🛡️</span>
+            <span class="font-bold text-[10px] uppercase tracking-wider font-mono text-indigo-700">Pillar 6: Data &amp; Evidence</span>
+          </div>
+          <div class="space-y-1">
             <button onclick="window.navigateToSection('policy-codebook')" class="w-full text-left p-2 rounded-lg hover:bg-blue-50 border border-slate-200 hover:border-blue-200 transition group flex items-start justify-between cursor-pointer bg-white">
               <div>
                 <strong class="text-slate-900 text-[11px] block group-hover:text-blue-900">📖 UNESCO 6-Pillars Variable Explorer</strong>
-                <span class="text-[9px] text-slate-500 block">Econometric indicator lineage &amp; variable definitions</span>
+                <span class="text-[9px] text-slate-500 block">Construct mapping, indicator lineage &amp; 7-country matrix</span>
               </div>
               <span class="text-slate-400 group-hover:text-blue-600 font-bold ml-1.5 text-xs">→</span>
             </button>
@@ -1122,10 +1115,13 @@
 
       // 8. Policymakers (Heatmap)
       case 'policy-heatmap': {
-        if (typeof window.switchLens === 'function') window.switchLens('systemic');
-        if (typeof window.switchTab === 'function') window.switchTab('dashboards-tab');
-        const heatmap = document.getElementById('triangulation-heatmap-section');
-        if (heatmap) heatmap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof window.switchLens === 'function') window.switchLens('landing');
+        if (typeof window.openCommunityHeatmap === 'function') {
+          window.openCommunityHeatmap();
+        } else {
+          const heatmap = document.getElementById('triangulation-heatmap-section');
+          if (heatmap) heatmap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         showRedirectToast(`Navigated to Discrepancy Heatmap • Active: ${meta.name} (${activeCountryIso})`);
         break;
       }
@@ -1134,7 +1130,8 @@
       case 'policy-codebook': {
         if (typeof window.switchLens === 'function') window.switchLens('systemic');
         if (typeof window.switchTab === 'function') window.switchTab('codebook-tab');
-        window.scrollTo({ top: 300, behavior: 'smooth' });
+        const cbSection = document.getElementById('codebook-tab');
+        if (cbSection) cbSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         showRedirectToast(`Navigated to UNESCO 6-Pillars Codebook • Active: ${meta.name} (${activeCountryIso})`);
         break;
       }
