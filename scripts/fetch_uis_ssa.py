@@ -39,6 +39,14 @@ INDICATORS = {
     "XSPENDP.FDPUB.FNS": "staff_comp_pct_public_edu",
     "READ.PRIMARY": "reading_proficiency_primary_pct",
     "ROFST.1.CP": "out_of_school_rate_primary_pct",
+    "CR.1": "completion_rate_primary_pct",
+    "CR.1.RUR": "completion_rate_primary_rural_pct",
+    "CR.1.URB": "completion_rate_primary_urban_pct",
+    "CR.2": "completion_rate_lower_sec_pct",
+    "CR.3": "completion_rate_upper_sec_pct",
+    "CR.MOD.1": "completion_rate_primary_modelled_pct",
+    "CR.MOD.2": "completion_rate_lower_sec_modelled_pct",
+    "CR.MOD.3": "completion_rate_upper_sec_modelled_pct",
 }
 
 FOCUS_COUNTRIES = ["KEN", "RWA", "TZA", "GHA", "NGA", "ZMB", "MUS"]

@@ -16,6 +16,7 @@ Outputs:
   - data/processed/academic_learning_benchmarks.json
   - data/processed/academic_learning_benchmarks.csv
 """
+import argparse
 import json
 import csv
 import urllib.request
@@ -26,7 +27,23 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-COUNTRIES = ["KEN", "TZA", "RWA", "GHA", "NGA", "ZMB", "MUS"]
+DEFAULT_COUNTRIES = ["KEN", "TZA", "RWA", "GHA", "NGA", "ZMB", "MUS"]
+COUNTRIES = list(DEFAULT_COUNTRIES)
+
+
+def load_ssa_iso3() -> list[str]:
+    """Load SSA ISO3 codes from data/maps/africa_ssa.geojson (fallback: DEFAULT_COUNTRIES)."""
+    geojson_path = ROOT_DIR / "data" / "maps" / "africa_ssa.geojson"
+    if geojson_path.exists():
+        gj = json.loads(geojson_path.read_text(encoding="utf-8"))
+        codes = sorted({
+            feat["properties"]["iso3"]
+            for feat in gj.get("features", [])
+            if feat.get("properties", {}).get("iso3")
+        })
+        if codes:
+            return codes
+    return list(DEFAULT_COUNTRIES)
 
 # Verified SACMEQ III & IV historical scores (Reading & Math Grade 6, Scaled Mean=500, SD=100)
 # Source: SACMEQ Consortium / UNESCO IIEP / DataFirst archives
@@ -93,16 +110,17 @@ WB_SDI_BENCHMARKS = {
     }
 }
 
-def fetch_wb_hci():
+def fetch_wb_hci(countries: list[str] | None = None):
     """Fetches World Bank Harmonized Test Scores (HLOS) and Learning-Adjusted Years of Schooling (LAYS)."""
-    codes = ";".join(COUNTRIES)
+    target_countries = countries or COUNTRIES
+    codes = ";".join(target_countries)
     indicators = {
         "HD.HCI.HLOS": "harmonized_test_score",
         "HD.HCI.LAYS": "learning_adjusted_years_of_school",
         "HD.HCI.EYRS": "expected_years_of_school",
         "SE.LPV.PRIM": "learning_poverty_pct"
     }
-    results = {c: {} for c in COUNTRIES}
+    results = {c: {} for c in target_countries}
     
     for ind, key in indicators.items():
         url = f"https://api.worldbank.org/v2/country/{codes}/indicator/{ind}?format=json&per_page=200&date=2015:2024"
@@ -164,13 +182,19 @@ def load_uwezo_data():
     return uwezo
 
 def main():
+    ap = argparse.ArgumentParser(description="Synthesize SSA academic learning benchmarks.")
+    ap.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES), help="Comma-separated ISO3 codes")
+    ap.add_argument("--ssa", action="store_true", help="Load all SSA ISO3 codes from data/maps/africa_ssa.geojson")
+    args = ap.parse_args()
+    target_countries = load_ssa_iso3() if args.ssa else [c.strip().upper() for c in args.countries.split(",") if c.strip()]
+
     print("=" * 70)
-    print("SYNTHESIZING ACADEMIC LEARNING BENCHMARKS (SSA FOCUS)")
+    print(f"SYNTHESIZING ACADEMIC LEARNING BENCHMARKS ({len(target_countries)} COUNTRIES)")
     print("=" * 70)
     
     print("\n1. Fetching World Bank Harmonized Learning Outcomes (HLO & LAYS)...")
-    wb_data = fetch_wb_hci()
-    print("   -> Retrieved HLO and LAYS for focus countries.")
+    wb_data = fetch_wb_hci(target_countries)
+    print("   -> Retrieved HLO and LAYS for target countries.")
     
     print("\n2. Loading Citizen-Led Assessments (Uwezo)...")
     uwezo_data = load_uwezo_data()
@@ -180,7 +204,7 @@ def main():
     combined = {}
     csv_rows = []
     
-    for iso in COUNTRIES:
+    for iso in target_countries:
         wb = wb_data.get(iso, {})
         sacmeq = SACMEQ_BENCHMARKS.get(iso, {})
         sdi = WB_SDI_BENCHMARKS.get(iso, {})

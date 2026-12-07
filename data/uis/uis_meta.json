@@ -2,12 +2,12 @@
   "source": "UNESCO UIS Public API",
   "endpoint": "https://api.uis.unesco.org/api/public/data/indicators",
   "uis_version": "20261125-0771d5ca",
-  "retrieved_utc": "2026-11-29T22:11:16.555597+00:00",
+  "retrieved_utc": "2026-12-05T23:39:52.319604+00:00",
   "countries_requested": 55,
   "countries_with_data": 53,
   "year_min": 2015,
   "year_max": 2026,
-  "total_rows": 2688,
+  "total_rows": 5010,
   "indicators": {
     "PTRHC.1": "pupil_teacher_ratio_primary",
     "TRTP.1": "trained_teachers_primary_pct",
@@ -19,6 +19,14 @@
     "XSPENDP.FDPUB.FNCUR": "current_exp_pct_public_edu",
     "XSPENDP.FDPUB.FNS": "staff_comp_pct_public_edu",
     "READ.PRIMARY": "reading_proficiency_primary_pct",
-    "ROFST.1.CP": "out_of_school_rate_primary_pct"
+    "ROFST.1.CP": "out_of_school_rate_primary_pct",
+    "CR.1": "completion_rate_primary_pct",
+    "CR.1.RUR": "completion_rate_primary_rural_pct",
+    "CR.1.URB": "completion_rate_primary_urban_pct",
+    "CR.2": "completion_rate_lower_sec_pct",
+    "CR.3": "completion_rate_upper_sec_pct",
+    "CR.MOD.1": "completion_rate_primary_modelled_pct",
+    "CR.MOD.2": "completion_rate_lower_sec_modelled_pct",
+    "CR.MOD.3": "completion_rate_upper_sec_modelled_pct"
   }
 }

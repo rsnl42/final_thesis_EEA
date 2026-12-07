@@ -86,6 +86,9 @@ All indicators originate from the **World Bank World Development Indicators (WDI
 | `IQ.SPI.OVRL` | Statistical Performance Indicators (SPI) overall score | World Bank | Score (0–100) | 73.36 (2024) |
 | `IQ.SPI.PIL1` | SPI Pillar 1: Data use score | World Bank | Score (0–100) | 90.00 (2024) |
 | `IQ.SPI.PIL5` | SPI Pillar 5: Data infrastructure and standards score | World Bank | Score (0–100) | 80.00 (2024) |
+| `CR.1` / `CR.2` / `CR.3` | Completion rate (Primary, Lower Secondary, Upper Secondary; plus `CR.1.RUR`/`URB` & `CR.MOD.*`) | UNESCO UIS | % | 90.78% / 86.60% / 65.00% (2024) |
+| `READ.PRIMARY` / `ED_FLS_READ` | Foundational reading proficiency (UIS / UNICEF MICS FLS) | UNESCO UIS / UNICEF | % | 25.50% (2023) |
+| `pillar6_access_completion_learning_gaps.json` | SSA Data-Architecture Gap Matrix (`scripts/compile_pillar6_data_gaps.py`) | Synthesized (UIS + MICS + Uwezo) | 53 SSA countries | 24/53 Completion Without Recent Learning |
 
 ---
 

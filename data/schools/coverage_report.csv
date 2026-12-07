@@ -1,0 +1,8 @@
+country,iso3,osm_schools,ookla_matched_pct,ookla_fixed_matched_pct,ookla_mobile_matched_pct,isced_level_pct,internet_access_pct,reference_year,reference_level,official_schools,osm_coverage_pct,source_url,uis_infra_count,uis_infra_latest_year,notes
+GH,GHA,4588,35.8,26.5,26.6,17.1,0.6,,,,,,3,2021.0,no reference count
+KE,KEN,10067,40.8,37.8,31.6,29.4,0.2,,,,,,3,2023.0,no reference count
+MU,MUS,226,95.6,92.9,84.1,6.2,1.3,,,,,,3,2025.0,no reference count
+NG,NGA,3834,52.4,32.4,49.8,1.2,0.3,,,,,,0,,no reference count
+RW,RWA,507,29.2,23.3,24.3,0.4,0.2,,,,,,3,2025.0,no reference count
+TZ,TZA,24554,15.4,9.4,13.0,76.2,0.3,,,,,,2,2024.0,no reference count
+ZM,ZMB,5127,11.1,3.7,9.7,20.5,0.1,,,,,,3,2024.0,no reference count

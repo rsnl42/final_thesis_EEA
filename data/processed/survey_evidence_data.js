@@ -992,7 +992,7 @@ const SURVEY_BASELINE = {
   }
 };
 
-// 2. Complete 104-Item Survey Instruments Codebook mapped to UNESCO 6 Pillars
+// 2. Complete 137-Item Survey Instruments Codebook mapped to UNESCO 6 Pillars
 const SURVEY_CODEBOOK = [
   {
     "id": "T-A1",
@@ -1010,7 +1010,7 @@ const SURVEY_CODEBOOK = [
     "question": "A2.  Which best describes your school?",
     "condensed": "School type",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1030,7 +1030,7 @@ const SURVEY_CODEBOOK = [
     "question": "A4.  In which language(s) do you normally give your lessons? (select all that apply)",
     "condensed": "Language(s) of instruction",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Categorical",
     "gap_flag": "GAP_FLAG: cross-ref with P-D1"
   },
@@ -1040,7 +1040,7 @@ const SURVEY_CODEBOOK = [
     "question": "A5.  How well do most of your students understand the language you give lessons in?",
     "condensed": "Student understanding of instruction language",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: no AI-readiness cross-ref"
   },
@@ -1060,7 +1060,7 @@ const SURVEY_CODEBOOK = [
     "question": "A7.  How long have you been teaching?",
     "condensed": "Years teaching experience",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1070,7 +1070,7 @@ const SURVEY_CODEBOOK = [
     "question": "A8. What training have you had for teaching? (select all that apply)",
     "condensed": "Teacher training received",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1080,7 +1080,7 @@ const SURVEY_CODEBOOK = [
     "question": "A9. Where is your school located?",
     "condensed": "School location (urban/rural)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1090,8 +1090,18 @@ const SURVEY_CODEBOOK = [
     "question": "A10.  How many students are usually in your class?",
     "condensed": "Class size",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-A11",
+    "instrument": "Teacher",
+    "question": "A11. School GPS location (optional)",
+    "condensed": "School approximate GPS location (consent-gated)",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Geopoint",
     "gap_flag": ""
   },
   {
@@ -1100,7 +1110,7 @@ const SURVEY_CODEBOOK = [
     "question": "B1.  Do you use any digital tools (phone, tablet, TV, computer, laptop) in your teaching, even occasionally?",
     "condensed": "Uses digital tools at all? + barriers",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Binary+Multi",
     "gap_flag": "GAP_FLAG: key non-use barrier decomposition"
   },
@@ -1110,7 +1120,7 @@ const SURVEY_CODEBOOK = [
     "question": "B2.  Which kinds of digital tools do you typically use in your teaching, whether in class, for homework, or for feedback and communication? (select all that apply)",
     "condensed": "Types of tools used",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1120,7 +1130,7 @@ const SURVEY_CODEBOOK = [
     "question": "B3.  In a typical school week, how often do you use digital tools for each of the following?",
     "condensed": "Frequency of tool use (5 domains)",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -1130,7 +1140,7 @@ const SURVEY_CODEBOOK = [
     "question": "B4.  Who mainly decides which digital tools you use in class? (select up to two)",
     "condensed": "Who decides which tools to use",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1140,9 +1150,29 @@ const SURVEY_CODEBOOK = [
     "question": "B5.  What devices do your students mainly use for digital learning? (select all that apply)",
     "condensed": "Student device access",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: key infrastructure item"
+  },
+  {
+    "id": "T-B5b",
+    "instrument": "Teacher",
+    "question": "B5b. When your students use digital devices in class, what is the usual student-to-device ratio?",
+    "condensed": "Usual student-to-device ratio in class",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: classroom device sharing bottleneck"
+  },
+  {
+    "id": "T-B5c",
+    "instrument": "Teacher",
+    "question": "B5c. Do female and male students have equal access to devices in your classroom?",
+    "condensed": "Gender equity in classroom device access",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
   },
   {
     "id": "T-B6",
@@ -1150,7 +1180,7 @@ const SURVEY_CODEBOOK = [
     "question": "B6.  Does your school have reliable electricity?",
     "condensed": "School electricity reliability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate with E-F1"
   },
@@ -1160,9 +1190,19 @@ const SURVEY_CODEBOOK = [
     "question": "B7.  How reliable is internet access where you teach?",
     "condensed": "Internet reliability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate with P-C2 E-F1"
+  },
+  {
+    "id": "T-B7b",
+    "instrument": "Teacher",
+    "question": "B7b. Whose internet connection is mainly used during lessons?",
+    "condensed": "Whose internet connection is used during lessons",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: hidden personal data taxation"
   },
   {
     "id": "T-B8",
@@ -1170,9 +1210,19 @@ const SURVEY_CODEBOOK = [
     "question": "B8.  Does your school or ministry recommend or approve specific digital tools for teaching?",
     "condensed": "Ministry/school tool recommendations",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
+  },
+  {
+    "id": "T-B9",
+    "instrument": "Teacher",
+    "question": "B9. Has a digital tool you relied on stopped working or disappeared from your school in the past two years?",
+    "condensed": "Relied-on digital tool disappeared/stopped in past 2 yrs + reason",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Binary+Categorical",
+    "gap_flag": "GAP_FLAG: empirical pilot collapse rate"
   },
   {
     "id": "T-C1",
@@ -1180,9 +1230,19 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Thinking about the digital tools you use, how much do you agree with each statement?",
     "condensed": "Tool fit matrix (language/curriculum/assessment/devices)",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-D1 P-D2"
+  },
+  {
+    "id": "T-C1b",
+    "instrument": "Teacher",
+    "question": "C1b. Does the digital content your students use match what they need for their national exam or leaving certificate?",
+    "condensed": "Digital content alignment with national exam / leaving certificate",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
   },
   {
     "id": "T-C2",
@@ -1190,7 +1250,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  When a tool does not fit your classroom well, what is usually the biggest reason? (select up to two)",
     "condensed": "Biggest reason tool doesn't fit",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1200,7 +1260,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3. When you decide whether a digital tool is worth using with your students, what makes you trust it most? (select up to two)",
     "condensed": "Trust signals for new tools",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1210,7 +1270,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  Which pressures in your teaching are most difficult right now? (choose up to two)",
     "condensed": "Most difficult classroom pressures",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1220,7 +1280,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  In your experience, roughly how many of your students also receive paid private tutoring or extra lessons outside school hours?",
     "condensed": "Private tutoring prevalence",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1230,7 +1290,7 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  Overall, do digital tools reduce or add to your workload?",
     "condensed": "Tools reduce or add to workload",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1240,9 +1300,19 @@ const SURVEY_CODEBOOK = [
     "question": "D4.  Which parts of your workload are most affected by the use of digital tools? (select all that apply)",
     "condensed": "Parts of workload affected by digital tools",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
+  },
+  {
+    "id": "T-D5",
+    "instrument": "Teacher",
+    "question": "D5. In an average month, roughly how much of your own money do you spend on mobile data, phone charging or printing for your teaching?",
+    "condensed": "Monthly personal out-of-pocket spend on data, charging, or printing",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: recurrent OpEx shifted to teachers"
   },
   {
     "id": "T-E1",
@@ -1250,7 +1320,7 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  Do you use AI tools such as ChatGPT, Gemini or Meta AI (for example in WhatsApp), or other AI tools made for teachers, in your teaching or preparation?",
     "condensed": "AI tool use (ChatGPT/Gemini/Meta AI)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1260,7 +1330,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  Some teachers feel AI tools made for education are safer or more appropriate for school than general ones like ChatGPT. How much do you agree?",
     "condensed": "Education-specific AI seen as safer",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1270,7 +1340,7 @@ const SURVEY_CODEBOOK = [
     "question": "E3.  As far as you know, do your students use AI tools for their schoolwork?",
     "condensed": "Student AI tool use for schoolwork",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1280,7 +1350,7 @@ const SURVEY_CODEBOOK = [
     "question": "E4.  When students use AI tools in a national or local language, how well do the tools handle it?",
     "condensed": "AI performance in local/national languages",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-C3 P-D1"
   },
@@ -1290,7 +1360,7 @@ const SURVEY_CODEBOOK = [
     "question": "E5.  How confident do you personally feel using digital and AI tools in teaching?",
     "condensed": "Teacher digital/AI confidence",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1300,8 +1370,18 @@ const SURVEY_CODEBOOK = [
     "question": "E6.  Have you received any training or guidance on using digital or AI tools?",
     "condensed": "Training on digital/AI tools + source",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-E6b",
+    "instrument": "Teacher",
+    "question": "E6b. How recently did you receive any training specifically on using digital or AI tools in your teaching?",
+    "condensed": "Recency of digital/AI teaching training",
+    "pillar_id": "4",
+    "pillar_name": "Capacity & Culture",
+    "indicator_type": "Ordinal",
     "gap_flag": ""
   },
   {
@@ -1310,7 +1390,7 @@ const SURVEY_CODEBOOK = [
     "question": "E7.  Does your school or ministry have rules or guidance on using AI in the classroom?",
     "condensed": "School/ministry AI governance rules",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1330,7 +1410,17 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  As far as you know, how many of your students use a mobile phone or other device outside school on most days?\nAlmost none \u00b7 Some \u00b7 About half \u00b7 Most \u00b7 Almost all \u00b7 Don't know",
     "condensed": "Student out-of-school device use",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-F2b",
+    "instrument": "Teacher",
+    "question": "F2b. How often do problems that started online come up at school, for example bullying, or harmful or inappropriate content being shared?",
+    "condensed": "Frequency of online-originating harm/bullying at school",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1350,7 +1440,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  Does your school have rules about phones or personal devices during the school day?",
     "condensed": "School phone rules",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1370,7 +1460,7 @@ const SURVEY_CODEBOOK = [
     "question": "F6.  When digital tools are chosen at your school, is students' wellbeing considered?",
     "condensed": "Wellbeing considered when choosing tools",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1380,7 +1470,7 @@ const SURVEY_CODEBOOK = [
     "question": "F7.  If a student had a harmful experience linked to a digital tool (for example inappropriate content, bullying, or contact from a stranger), would you know how to report it?",
     "condensed": "Know how to report harm from digital tool",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1395,6 +1485,26 @@ const SURVEY_CODEBOOK = [
     "gap_flag": ""
   },
   {
+    "id": "T-G2",
+    "instrument": "Teacher",
+    "question": "G2. Would you be open to participating in future teacher focus groups or receiving a summary of this study's findings?",
+    "condensed": "Opt-in for future teacher focus groups / study summary",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-A1",
+    "instrument": "Provider",
+    "question": "A1. Organisation name",
+    "condensed": "Organisation name (stripped in de-identification)",
+    "pillar_id": "",
+    "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Text (PII)",
+    "gap_flag": ""
+  },
+  {
     "id": "P-A2",
     "instrument": "Provider",
     "question": "A2.  In which country is your organisation headquartered?",
@@ -1402,6 +1512,16 @@ const SURVEY_CODEBOOK = [
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
     "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-A2b",
+    "instrument": "Provider",
+    "question": "A2b. Organisation HQ or regional office GPS location (optional)",
+    "condensed": "Organisation HQ or regional office GPS location (consent-gated)",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Geopoint",
     "gap_flag": ""
   },
   {
@@ -1420,7 +1540,7 @@ const SURVEY_CODEBOOK = [
     "question": "A4.  What type of organisation are you?",
     "condensed": "Organisation type",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1430,7 +1550,7 @@ const SURVEY_CODEBOOK = [
     "question": "A5.  Which best describes where your organisation was founded and who owns it?",
     "condensed": "Ownership (local vs. foreign)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1460,8 +1580,38 @@ const SURVEY_CODEBOOK = [
     "question": "B1.  What does your main product or service mainly do? (select up to two)",
     "condensed": "Main product type",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B2",
+    "instrument": "Provider",
+    "question": "B2. Who are the main users?",
+    "condensed": "Main target users (teachers, learners, parents, admins)",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B3",
+    "instrument": "Provider",
+    "question": "B3. Which levels of education?",
+    "condensed": "Target education levels",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B3b",
+    "instrument": "Provider",
+    "question": "B3b. Is your product primarily designed to build foundational reading or numeracy skills?",
+    "condensed": "Primarily designed for foundational reading or numeracy",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Binary",
     "gap_flag": ""
   },
   {
@@ -1480,7 +1630,7 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Through which channels is your product delivered? (select all that apply)",
     "condensed": "Delivery channels",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-B7"
   },
@@ -1490,7 +1640,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  Can the core product be used without an internet connection?",
     "condensed": "Offline capability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 core Connectivity Assumption Gap"
   },
@@ -1500,7 +1650,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3.  What is the minimum device a user needs?",
     "condensed": "Minimum device required",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1510,7 +1660,7 @@ const SURVEY_CODEBOOK = [
     "question": "C4.  Who usually pays for the mobile data needed to use your product?",
     "condensed": "Who pays for mobile data",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Categorical",
     "gap_flag": "GAP_FLAG: HIGH \u2014 Cost Absorption Gap"
   },
@@ -1520,7 +1670,7 @@ const SURVEY_CODEBOOK = [
     "question": "C5.  Do you work with mobile network operators? (select all that apply)",
     "condensed": "MNO partnerships",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1530,7 +1680,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  In which languages is your product available? (select all that apply)",
     "condensed": "Languages product available in",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-A4 T-E4"
   },
@@ -1540,7 +1690,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  Is your content aligned with national curricula?",
     "condensed": "National curriculum alignment",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1550,7 +1700,7 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  When you enter a new country or language, who adapts the content?",
     "condensed": "Who adapts content for new country/language",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1560,9 +1710,19 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  What are your main sources of revenue or funding? (select up to two)",
     "condensed": "Revenue/funding sources",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 Cost Absorption Gap"
+  },
+  {
+    "id": "P-E1b",
+    "instrument": "Provider",
+    "question": "E1b. What is your approximate cost to serve one active learner per year in Sub-Saharan Africa (all costs: delivery, support, content)?",
+    "condensed": "Approximate annual cost per active learner in SSA",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: unit cost vs public per-pupil budget"
   },
   {
     "id": "P-E2",
@@ -1570,7 +1730,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  What is your main route to learners?",
     "condensed": "Route to learners",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1580,9 +1740,19 @@ const SURVEY_CODEBOOK = [
     "question": "E3.  If your main source of funding ended within the next year, what would most likely happen to your product?",
     "condensed": "Product continuity if main funding ends",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-B3"
+  },
+  {
+    "id": "P-E3b",
+    "instrument": "Provider",
+    "question": "E3b. If all external grant or donor funding ended tomorrow, for how many months could your Sub-Saharan Africa operations continue on domestic revenue or contracts alone?",
+    "condensed": "Operational runway (months) if external grant funding ended",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: post-grant survival horizon"
   },
   {
     "id": "P-E4",
@@ -1590,7 +1760,17 @@ const SURVEY_CODEBOOK = [
     "question": "E4.  If a school or ministry stopped using your product, could they take their data with them?",
     "condensed": "Data portability if school/ministry exits",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-E4b",
+    "instrument": "Provider",
+    "question": "E4b. Can your platform export or sync student learning data into national EMIS or open-standard systems (e.g. OpenEMIS, Ed-Fi, LTI, CSV)?",
+    "condensed": "Export/sync learning data to national EMIS or open standards",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1600,7 +1780,7 @@ const SURVEY_CODEBOOK = [
     "question": "E5.  Do you provide training or ongoing support for teachers or schools using your product?",
     "condensed": "Teacher training / support provided",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1610,7 +1790,7 @@ const SURVEY_CODEBOOK = [
     "question": "F1.  Does your product collect personal data (for example, names, phone numbers, photos or voice recordings, location, device identifiers, or learning and assessment records linked to a named or numbered learner) about children (under 18)?",
     "condensed": "Collects children's personal data",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Binary",
     "gap_flag": ""
   },
@@ -1620,7 +1800,7 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  Where is user data mainly stored?",
     "condensed": "Data storage location",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1630,7 +1810,7 @@ const SURVEY_CODEBOOK = [
     "question": "F3.  How do you obtain permission to collect children's data?",
     "condensed": "Children's data consent mechanism",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1640,7 +1820,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  Can users report harmful content, contact or behaviour in your product?",
     "condensed": "Harmful content/contact reporting mechanism",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1650,9 +1830,29 @@ const SURVEY_CODEBOOK = [
     "question": "F5.  Does your product use artificial intelligence (AI)?",
     "condensed": "AI use in product",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-D5"
+  },
+  {
+    "id": "P-F5b",
+    "instrument": "Provider",
+    "question": "F5b. If yes, which of the following does your product use?",
+    "condensed": "AI techniques used, pedagogical role & direct learner interaction",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Multi+Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-F6",
+    "instrument": "Provider",
+    "question": "F6. Has your product been tested for algorithmic bias or fairness across languages, genders or ability groups?",
+    "condensed": "Algorithmic bias/fairness testing across languages, gender, ability",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: unverified AI fairness in local contexts"
   },
   {
     "id": "P-G1",
@@ -1660,7 +1860,7 @@ const SURVEY_CODEBOOK = [
     "question": "G1.  What evidence do you have that your product achieves what it aims to? (select all that apply)",
     "condensed": "Evidence of product effectiveness",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: triangulate E-D4"
   },
@@ -1670,7 +1870,7 @@ const SURVEY_CODEBOOK = [
     "question": "G2.  Have you worked with a government education authority in Sub-Saharan Africa (e.g. a pilot, contract or endorsement)?",
     "condensed": "Government engagement (pilot/contract/endorsement)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1690,7 +1890,7 @@ const SURVEY_CODEBOOK = [
     "question": "G4.  Do you hold any external certification or recognition related to education quality, data protection, accessibility or public-good status (e.g. Digital Public Good)?",
     "condensed": "External certification / DPG recognition",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1700,7 +1900,7 @@ const SURVEY_CODEBOOK = [
     "question": "Familiarity with UNICEF EdTech for Good / Learning Cabinet",
     "condensed": "Familiarity with UNICEF EdTech for Good / Learning Cabinet",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -1710,7 +1910,7 @@ const SURVEY_CODEBOOK = [
     "question": "Hardest compliance areas if required",
     "condensed": "Hardest compliance areas if required",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1720,7 +1920,7 @@ const SURVEY_CODEBOOK = [
     "question": "Main reasons for compliance difficulty",
     "condensed": "Main reasons for compliance difficulty",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -1730,7 +1930,7 @@ const SURVEY_CODEBOOK = [
     "question": "International standards favour large providers",
     "condensed": "International standards favour large providers",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1740,7 +1940,7 @@ const SURVEY_CODEBOOK = [
     "question": "Biggest barriers to reaching more learners (rank 3)",
     "condensed": "Biggest barriers to reaching more learners (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -1755,10 +1955,50 @@ const SURVEY_CODEBOOK = [
     "gap_flag": ""
   },
   {
+    "id": "P-J2",
+    "instrument": "Provider",
+    "question": "J2. We may later develop a public directory of EdTech providers in the region. May we contact you about listing your organisation? Your answers to this survey will not be published in any directory.",
+    "condensed": "Consent to contact for regional EdTech provider directory",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-J3",
+    "instrument": "Provider",
+    "question": "J3. Would you be willing to take part in a short interview or focus group?",
+    "condensed": "Willingness to take part in short interview / focus group",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
     "id": "E-A1",
     "instrument": "Expert",
     "question": "A1.  Which education system will you answer for? Please choose the one you know best.",
     "condensed": "Country/system answered for",
+    "pillar_id": "",
+    "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A1b",
+    "instrument": "Expert",
+    "question": "A1b. Current location / office GPS (optional)",
+    "condensed": "Expert office/institutional GPS location (consent-gated)",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Geopoint",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A2",
+    "instrument": "Expert",
+    "question": "A2. Is there a second system you know well and would like to comment on? (optional)",
+    "condensed": "Optional second education system known well",
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
     "indicator_type": "Categorical",
@@ -1771,6 +2011,16 @@ const SURVEY_CODEBOOK = [
     "condensed": "Expert location (in-country vs. diaspora)",
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A3b",
+    "instrument": "Expert",
+    "question": "A3b. If you are not based in that country, how would you describe your work in that system?",
+    "condensed": "Nature of work in system if not based in-country",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -1810,9 +2060,19 @@ const SURVEY_CODEBOOK = [
     "question": "B2.  In the system you answer for, who in practice drives decisions about which EdTech reaches public schools? Rank your top three.",
     "condensed": "Who drives EdTech decisions (rank 3) + who pays",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Rank+Multi",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-E2 T-B4"
+  },
+  {
+    "id": "E-B2b",
+    "instrument": "Expert",
+    "question": "B2b. In the system you answer for, is the recurrent cost of EdTech (software licences, connectivity, hardware maintenance) funded through a dedicated annual government budget line, or primarily via development partners?",
+    "condensed": "Dedicated public budget line for recurrent EdTech costs",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: recurrent budget line vs donor CapEx"
   },
   {
     "id": "E-B3",
@@ -1820,7 +2080,7 @@ const SURVEY_CODEBOOK = [
     "question": "B3.  When donor- or pilot-funded EdTech initiatives come to an end in the system you answer for, what typically happens?",
     "condensed": "What happens when donor pilots end",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal+Free text",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-E3"
   },
@@ -1830,9 +2090,19 @@ const SURVEY_CODEBOOK = [
     "question": "B4.  Where public bodies buy or adopt EdTech in the system you answer for, where does the process most often break down? (select up to three)",
     "condensed": "Where public procurement breaks down (select 3)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
     "gap_flag": ""
+  },
+  {
+    "id": "E-B4b",
+    "instrument": "Expert",
+    "question": "B4b. Where is the single greatest point of friction between national EdTech policy announcements and actual classroom delivery in your system?",
+    "condensed": "Single greatest friction point between policy announcements and classrooms",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: primary design-reality bottleneck"
   },
   {
     "id": "E-C1",
@@ -1840,7 +2110,7 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Where is the sharpest misfit between the tools in use and local classrooms? (select all that apply)",
     "condensed": "Sharpest misfit between tools and classrooms",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: triangulate T-C1 P-D2"
   },
@@ -1850,7 +2120,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  How much genuine local adaptation of tools is happening?",
     "condensed": "How much genuine local adaptation is happening",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal+Free text",
     "gap_flag": ""
   },
@@ -1860,7 +2130,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3.  For use in education, how close are AI tools to being genuinely usable in each of the following?",
     "condensed": "AI readiness for: official lang / early-grade L1 / home langs / classrooms (matrix)",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-E4 P-D1"
   },
@@ -1870,8 +2140,28 @@ const SURVEY_CODEBOOK = [
     "question": "C4. Many education systems face serious shortages of qualified teachers. In the system you answer for, what role is EdTech actually playing in relation to this? (select all that apply)",
     "condensed": "EdTech role re: teacher shortage",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-C5a",
+    "instrument": "Expert",
+    "question": "C5a. How well does available EdTech address foundational reading and maths skills in the early grades in your system?",
+    "condensed": "How well available EdTech addresses early-grade foundational reading & maths",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-C5b",
+    "instrument": "Expert",
+    "question": "C5b. How well does pre-service teacher education in your system prepare new teachers to use digital tools in the classroom?",
+    "condensed": "How well pre-service teacher education prepares teachers for digital tools",
+    "pillar_id": "4",
+    "pillar_name": "Capacity & Culture",
+    "indicator_type": "Ordinal",
     "gap_flag": ""
   },
   {
@@ -1880,7 +2170,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  In the system you answer for, could each of the following be checked for an EdTech product today?",
     "condensed": "Can responsible EdTech criteria be checked today? (a\u2013i matrix)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH"
   },
@@ -1890,7 +2180,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  For the same list (a\u2013i), who would realistically do the checking? (select all that apply for each row)",
     "condensed": "Who would realistically do the checking (a\u2013i \u00d7 actor matrix)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi matrix",
     "gap_flag": ""
   },
@@ -1900,8 +2190,18 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  Where you answered \"only with outside support\" or \"not at present\" in D1, what are the main constraints? (select up to three)",
     "condensed": "Main constraints where checking is absent",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-D3b",
+    "instrument": "Expert",
+    "question": "D3b. Which one of the areas a\u2013i is the most urgent gap in your system?",
+    "condensed": "Most urgent responsible-EdTech checking gap (areas a-i)",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   },
   {
@@ -1910,7 +2210,7 @@ const SURVEY_CODEBOOK = [
     "question": "D4.  If the ministry required evidence before adopting an EdTech product, which level would be realistic without shutting out local providers?",
     "condensed": "Realistic evidence threshold before government adoption",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1920,7 +2220,7 @@ const SURVEY_CODEBOOK = [
     "question": "D5.  Think about how AI is currently used in schools in the system you answer for: by teachers, by learners, or built into products. Which best describes oversight at present? (choose one)",
     "condensed": "AI oversight in schools now",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1930,8 +2230,18 @@ const SURVEY_CODEBOOK = [
     "question": "D6.  How familiar are you with the following?",
     "condensed": "Familiarity with UNICEF EdTech for Good + own approval list",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-D7",
+    "instrument": "Expert",
+    "question": "D7. Is there a dedicated government body or ministry unit responsible for overseeing EdTech data and AI in your system?",
+    "condensed": "Dedicated government body/unit overseeing EdTech data & AI",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   },
   {
@@ -1940,7 +2250,7 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  How much do you agree that EdTech providers active in your system meaningfully design for learner wellbeing (e.g. avoiding addictive features, protecting learners from harmful content or contact), rather than only claiming to?",
     "condensed": "Providers meaningfully design for learner wellbeing",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1950,7 +2260,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  How prominent are concerns about screen time, online harm or phone use in education debates in your system?",
     "condensed": "Prominence of screen-time / online-harm debates",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -1960,7 +2270,7 @@ const SURVEY_CODEBOOK = [
     "question": "F1.  What are the biggest constraints on EdTech reaching learners in public schools in your system? Rank your top three.",
     "condensed": "Biggest constraints on EdTech reaching public schools (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-B6 T-B7 P-C2"
   },
@@ -1970,7 +2280,7 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  Tools that give teachers structured lesson guides (e.g. on tablets or phones), sometimes combined with coaching and monitoring, are now used at scale in some countries and regions. How much do you agree with each statement?",
     "condensed": "Structured lesson-guide tools: 4-item agreement matrix",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -1980,7 +2290,7 @@ const SURVEY_CODEBOOK = [
     "question": "F3.  How significant is EdTech that families buy or use directly (e.g. learning apps or exam-preparation services, often paid for with mobile money or airtime)?",
     "condensed": "Family-direct EdTech significance + equity effect",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal+Binary",
     "gap_flag": ""
   },
@@ -1990,7 +2300,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  When decisions about EdTech are made in your system, which kinds of evidence carry most weight? Rank your top three.",
     "condensed": "What evidence carries most weight in decisions (rank 3)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -2000,7 +2310,7 @@ const SURVEY_CODEBOOK = [
     "question": "F5.  What role do mobile network operators play in EdTech in your system? (select all that apply)",
     "condensed": "MNO role in EdTech + influence",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi+Ordinal",
     "gap_flag": ""
   },
@@ -2010,7 +2320,7 @@ const SURVEY_CODEBOOK = [
     "question": "F6.  For refugee, displaced or crisis-affected learners, rank the biggest constraints on EdTech actually helping. Rank your top three.",
     "condensed": "Biggest constraints for refugee/displaced learners (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -2032,6 +2342,26 @@ const SURVEY_CODEBOOK = [
     "pillar_id": "ALL",
     "pillar_name": "Cross-Pillar Systemic",
     "indicator_type": "Qualitative",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-G3",
+    "instrument": "Expert",
+    "question": "G3. Would you like to suggest other experts for this panel, especially people working in the system you answered for? If so, please give their name, organisation, institutional role, or public profile link.",
+    "condensed": "Snowball nomination of other experts (especially in-country/frontline)",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Qualitative (PII)",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-G4",
+    "instrument": "Expert",
+    "question": "G4. Round 2",
+    "condensed": "Opt-in for Delphi Round 2 and/or interview",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   }
 ];

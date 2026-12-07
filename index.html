@@ -875,7 +875,7 @@
             </button>
           </div>
           <button type="button" onclick="openSurveyCodebookInTab3()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-emerald-900 bg-stone-50 hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 transition cursor-pointer">
-            <span>📖 104-Item Instrument Codebook</span>
+            <span>📖 137-Item Instrument Codebook</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -1741,6 +1741,50 @@
             </div>
 
 
+        <!-- ================================================================ -->
+        <!-- PILLAR 6: ACCESS VS COMPLETION VS LEARNING & DATA-GAP MATRIX     -->
+        <!-- ================================================================ -->
+        <div id="pillar6-data-gaps-card" class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/70">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="badge-pill bg-indigo-100 text-indigo-800">Pillar 6: Data &amp; Evidence</span>
+                <span class="badge-pill bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">UNECA 2026 Access-vs.-Learning Audit</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Access vs. Completion vs. Learning &amp; Data-Architecture Gaps</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+                Contrasts UIS school infrastructure and primary completion (<code class="font-mono text-[11px]">CR.1</code>) against the latest open foundational reading outcome (<code class="font-mono text-[11px]">READ.PRIMARY</code>, UNICEF MICS FLS, or Uwezo CLA) to surface where systems track completion without measuring learning.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="p6-filter-focus" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm">Focus Countries (7)</button>
+              <button type="button" id="p6-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">All SSA (53)</button>
+            </div>
+          </div>
+
+          <div id="pillar6-summary-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 p-5 border-b border-slate-200 bg-white"></div>
+
+          <div class="overflow-x-auto max-h-[420px]">
+            <table class="min-w-full divide-y divide-slate-200 text-xs">
+              <thead class="bg-slate-100 sticky top-0 z-10 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5 text-left font-bold">Country</th>
+                  <th class="px-4 py-2.5 text-right font-bold">School Elec.</th>
+                  <th class="px-4 py-2.5 text-right font-bold">Primary Compl. (CR.1)</th>
+                  <th class="px-4 py-2.5 text-right font-bold">Best Reading Outcome</th>
+                  <th class="px-4 py-2.5 text-right font-bold">Compl.–Learning Gap</th>
+                  <th class="px-4 py-2.5 text-left font-bold">Data Architecture Tier</th>
+                </tr>
+              </thead>
+              <tbody id="pillar6-gaps-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+          <div class="p-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex flex-wrap justify-between gap-2">
+            <span>Sources: UNESCO UIS API (2015–2026), UNICEF MICS FLS/LG SDMX, Uwezo CLA (KEN/TZA).</span>
+            <span>Note: Labour-market &amp; post-school skills tracking remains absent across open SSA education datasets.</span>
+          </div>
+        </div>
+
           </div>
 
         <!-- ================================================================ -->
@@ -1818,45 +1862,95 @@
 
       <!-- TAB 3: VARIABLE EXPLORER & OPEN DATA -->
       <div id="codebook-tab" class="tab-content hidden">
-        <div class="mb-8">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="badge-pill bg-teal-100 text-teal-800">Construct Validity &amp; Open Science</span>
-            <span class="badge-pill bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">★ Novel AoA Survey</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif">6-Pillars Variable Explorer &amp; Open Data Hub</h2>
-          <p class="text-slate-600 mt-1 max-w-3xl text-sm sm:text-base">
-            Operationalizing UNESCO’s Six Pillars of Digital Transformation across the 3 Alliance of Alliances survey instruments (104 items total) and 69-country macro datasets.
-          </p>
-        </div>
-
-        <!-- Interactive Pillar Filter Buttons -->
-        <div class="flex flex-wrap gap-2 mb-6" id="pillar-filter-bar">
-          <button onclick="filterCodebook('ALL')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Pillars (104 Items)</button>
-          <button onclick="filterCodebook('P1')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P1: Coordination &amp; Leadership</button>
-          <button onclick="filterCodebook('P2')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P2: Connectivity &amp; Infrastructure</button>
-          <button onclick="filterCodebook('P3')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P3: Cost &amp; Sustainability</button>
-          <button onclick="filterCodebook('P4')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P4: Capacity &amp; Culture</button>
-          <button onclick="filterCodebook('P5')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P5: Content &amp; Solutions</button>
-          <button onclick="filterCodebook('P6')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P6: Data &amp; Evidence</button>
-        </div>
-
-        <!-- Construct Validity Mapping Table (Comprehensive 6-Pillar Triangulation) -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+        <details id="variable-explorer-details" class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+          <summary class="p-5 sm:p-6 cursor-pointer flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition list-none select-none">
             <div>
-              <span class="font-bold text-sm">Construct Mapping: UNESCO 6 Pillars vs. Macro &amp; Survey Ground-Truth</span>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="badge-pill bg-teal-100 text-teal-800">Construct Validity &amp; Open Science</span>
+                <span class="badge-pill bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">★ Novel AoA Survey</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif">6-Pillars Variable Explorer &amp; Open Data Hub</h2>
+              <p class="text-slate-600 mt-1 max-w-3xl text-xs sm:text-sm font-normal">
+                Operationalizing UNESCO’s Six Pillars of Digital Transformation across the 3 Alliance of Alliances survey instruments (137 items total) and 69-country macro datasets.
+              </p>
             </div>
-            <span id="codebook-count-badge" class="text-xs font-mono text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">86 Mapped Items · 6 Pillars</span>
+            <span class="text-xs font-mono font-semibold text-slate-700 px-3 py-1.5 bg-slate-100 rounded-lg border border-slate-200 shrink-0">
+              <span class="details-show">▸ Show Variable Explorer (137 Items)</span>
+              <span class="details-hide">▾ Hide Variable Explorer</span>
+            </span>
+          </summary>
+
+          <div class="p-5 sm:p-6 pt-4 border-t border-slate-200 bg-slate-50/40">
+            <!-- Combined Explorer Sub-View Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200">
+              <div class="inline-flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl">
+                <button type="button" onclick="switchExplorerView('pillars')" id="explorer-tab-pillars" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                  Pillar Construct Mapping (6 Pillars)
+                </button>
+                <button type="button" onclick="switchExplorerView('questions')" id="explorer-tab-questions" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                  All Survey Questions (137 Items)
+                </button>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500">Teacher (50) · Provider (48) · Expert (39)</span>
+            </div>
+
+            <!-- Sub-View 1: Pillar Construct Mapping -->
+            <div id="explorer-view-pillars">
+              <!-- Interactive Pillar Filter Buttons -->
+              <div class="flex flex-wrap gap-2 mb-5" id="pillar-filter-bar">
+                <button onclick="filterCodebook('ALL')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All Pillars (137 Items)</button>
+                <button onclick="filterCodebook('P1')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P1: Coordination &amp; Leadership</button>
+                <button onclick="filterCodebook('P2')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P2: Connectivity &amp; Infrastructure</button>
+                <button onclick="filterCodebook('P3')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P3: Cost &amp; Sustainability</button>
+                <button onclick="filterCodebook('P4')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P4: Capacity &amp; Culture</button>
+                <button onclick="filterCodebook('P5')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P5: Content &amp; Solutions</button>
+                <button onclick="filterCodebook('P6')" class="pillar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">P6: Data &amp; Evidence</button>
+              </div>
+
+              <!-- Construct Validity Mapping Table (Comprehensive 6-Pillar Triangulation) -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-bold text-sm">Construct Mapping: UNESCO 6 Pillars vs. Macro &amp; Survey Ground-Truth</span>
+                  </div>
+                  <span id="codebook-count-badge" class="text-xs font-mono text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">110 Pillar-Mapped Qs · 6 Pillars (137 Total)</span>
+                </div>
+                <div id="codebook-mapping-container" class="divide-y divide-slate-200">
+                  <!-- Populated dynamically by renderCodebookMatrix() -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-View 2: Searchable Survey Questions (137 Items) -->
+            <div id="explorer-view-questions" class="hidden">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[280px]">
+                  <input type="text" id="survey-codebook-search" oninput="filterSurveyCodebook()" placeholder="Search questions, variables, keywords..." class="text-xs p-2 border border-stone-300 rounded-lg bg-white focus:border-emerald-600 focus:outline-none flex-1 max-w-xs">
+
+                  <select id="survey-codebook-instrument" onchange="filterSurveyCodebook()" class="text-xs p-2 border border-stone-300 rounded-lg bg-white focus:outline-none">
+                    <option value="ALL">All Instruments (137)</option>
+                    <option value="Teacher">Teacher Survey (50)</option>
+                    <option value="Provider">Provider Survey (48)</option>
+                    <option value="Expert">Expert Consultation (39)</option>
+                  </select>
+                </div>
+
+                <div class="text-xs font-mono text-stone-500">
+                  Showing <span id="survey-codebook-count" class="font-bold text-stone-800">137</span> / 137 Questions
+                </div>
+              </div>
+
+              <div id="survey-codebook-container" class="space-y-2 max-h-[460px] overflow-y-auto pr-2 border border-stone-200 rounded-xl p-3 bg-white">
+                <!-- Populated by JS -->
+              </div>
+            </div>
           </div>
-          <div id="codebook-mapping-container" class="divide-y divide-slate-200">
-            <!-- Populated dynamically by renderCodebookMatrix() -->
-          </div>
-        </div>
+        </details>
 
         <!-- ============================================================ -->
         <!-- 6-PILLARS COUNTRY DEEP DIVE EXPLORER (RWANDA, TANZANIA & SSA)-->
         <!-- ============================================================ -->
-        <div class="mt-12 pt-10 border-t border-slate-200" id="tab3-country-deepdive-section">
+        <div id="tab3-country-deepdive-section">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <div class="flex items-center gap-2 mb-2">
@@ -1921,7 +2015,6 @@
                     <th class="py-3 px-3">Country</th>
                     <th class="py-3 px-2 text-center">Score</th>
                     <th class="py-3 px-2 text-center">P1: Ed Gov %</th>
-                    <th class="py-3 px-2 text-center">P2: Rural Pwr</th>
                     <th class="py-3 px-2 text-center">P2: Sch Elec</th>
                     <th class="py-3 px-2 text-center">P2: Fixed BB</th>
                     <th class="py-3 px-2 text-center">P3: Data Cost</th>
@@ -1937,62 +2030,6 @@
               </table>
             </div>
           </div>
-
-          <!-- 104-ITEM SURVEY INSTRUMENTS & CODEBOOK EXPLORER (Relocated from Community Evidence) -->
-          <details id="survey-codebook-details" class="group bg-white rounded-2xl border border-stone-300 shadow-sm overflow-hidden mt-8 transition">
-            <summary class="p-5 sm:p-6 cursor-pointer flex items-center justify-between hover:bg-stone-50 transition list-none font-serif font-bold text-stone-900 select-none">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl">📖</span>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-base sm:text-lg font-bold text-stone-900">Alliance of Alliances (AoA) Survey Instruments (104 Mapped Items)</span>
-                  </div>
-                  <p class="text-xs text-stone-500 font-sans font-normal mt-0.5">
-                    Inspect every question operationalizing UNESCO's Six Pillars across Teacher, Provider, and Expert protocols.
-                  </p>
-                </div>
-              </div>
-              <span class="text-xs font-mono font-semibold text-stone-700 px-3 py-1.5 bg-stone-100 rounded-lg transition shrink-0 ml-2 border border-stone-200">
-                <span class="details-show">▸ Show 104 Questions</span>
-                <span class="details-hide">▾ Hide 104 Questions</span>
-              </span>
-            </summary>
-
-            <div class="p-6 pt-4 border-t border-stone-200 bg-stone-50/30">
-              <!-- Codebook Filters -->
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[280px]">
-                  <input type="text" id="survey-codebook-search" oninput="filterSurveyCodebook()" placeholder="Search questions, variables, keywords..." class="text-xs p-2 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white focus:border-emerald-600 focus:outline-none flex-1 max-w-xs">
-
-                  <select id="survey-codebook-pillar" onchange="filterSurveyCodebook()" class="text-xs p-2 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white focus:outline-none">
-                    <option value="ALL">All UNESCO Pillars (1–6)</option>
-                    <option value="1">Pillar 1: Coordination &amp; Leadership</option>
-                    <option value="2">Pillar 2: Connectivity &amp; Infrastructure</option>
-                    <option value="3">Pillar 3: Cost &amp; Sustainability</option>
-                    <option value="4">Pillar 4: Capacity &amp; Culture</option>
-                    <option value="5">Pillar 5: Content &amp; Solutions</option>
-                    <option value="6">Pillar 6: Data &amp; Evidence</option>
-                  </select>
-
-                  <select id="survey-codebook-instrument" onchange="filterSurveyCodebook()" class="text-xs p-2 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white focus:outline-none">
-                    <option value="ALL">All Instruments (104)</option>
-                    <option value="Teacher">Teacher Survey (40)</option>
-                    <option value="Provider">Provider Survey (33)</option>
-                    <option value="Expert">Expert Consultation (31)</option>
-                  </select>
-                </div>
-
-                <div class="text-xs font-mono text-stone-500">
-                  Showing <span id="survey-codebook-count" class="font-bold text-stone-800">104</span> / 104 Questions
-                </div>
-              </div>
-
-              <!-- Codebook Items Accordion / Grid -->
-              <div id="survey-codebook-container" class="space-y-2 max-h-[460px] overflow-y-auto pr-2 border border-stone-200 rounded-xl p-3 bg-stone-50/50">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </details>
         </div>
       </div>
 
@@ -4281,6 +4318,69 @@
   <!-- Interactive JavaScript Controller -->
   <script src="./data/processed/macro_fiscal_data.js"></script>
   <script src="./data/processed/trends_data.js"></script>
+  <script src="./data/processed/pillar6_data_gaps.js"></script>
+  <script>
+    (function initPillar6GapsPanel() {
+      function renderPillar6(mode) {
+        const bundle = window.PILLAR6_DATA_GAPS;
+        if (!bundle) return;
+        const kpiEl = document.getElementById('pillar6-summary-kpis');
+        const tbody = document.getElementById('pillar6-gaps-tbody');
+        if (!kpiEl || !tbody) return;
+
+        const s = bundle.summary || {};
+        kpiEl.innerHTML = [
+          { label: 'SSA Countries Audited', val: s.total_countries ?? 0, sub: 'UIS + MICS + Uwezo', cls: 'text-slate-900' },
+          { label: 'Survey Completion (CR.1)', val: `${s.countries_with_survey_completion ?? 0}/${s.total_countries ?? 0}`, sub: 'Broadly tracked', cls: 'text-blue-700' },
+          { label: 'Recent Learning (≥2020)', val: `${s.countries_with_recent_learning ?? 0}/${s.total_countries ?? 0}`, sub: 'UIS / MICS / Uwezo', cls: 'text-emerald-700' },
+          { label: 'Completion Without Learning', val: `${s.countries_completion_without_recent_learning ?? 0}/${s.total_countries ?? 0}`, sub: 'Learning blind spots', cls: 'text-rose-700' }
+        ].map(k => `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">${k.label}</div>
+            <div class="text-xl font-extrabold ${k.cls} mt-0.5">${k.val}</div>
+            <div class="text-[11px] text-slate-500">${k.sub}</div>
+          </div>
+        `).join('');
+
+        const rows = mode === 'all' ? (bundle.countries || []) : (bundle.focus_countries || []);
+        const fmtPct = (v, y) => v == null ? '<span class="text-rose-600 font-semibold">NULL</span>' : `<span class="font-semibold text-slate-900">${Number(v).toFixed(1)}%</span> <span class="text-slate-400">(${y})</span>`;
+        const tierBadge = (t) => {
+          if (t && t.startsWith('Complete')) return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          if (t && t.includes('Blind Spot')) return 'bg-rose-50 text-rose-800 border-rose-200';
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        };
+
+        tbody.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="px-4 py-2.5 font-semibold text-slate-900">${r.country} <span class="font-mono text-[11px] text-slate-400">${r.iso3}</span></td>
+            <td class="px-4 py-2.5 text-right">${fmtPct(r.school_elec_pct, r.school_elec_year)}</td>
+            <td class="px-4 py-2.5 text-right">${fmtPct(r.cr1_primary_pct, r.cr1_year)}</td>
+            <td class="px-4 py-2.5 text-right">${r.best_reading_pct == null ? '<span class="text-rose-600 font-semibold">NULL</span>' : `${Number(r.best_reading_pct).toFixed(1)}% <span class="text-slate-400">(${r.best_reading_year}, ${r.best_reading_source})</span>`}</td>
+            <td class="px-4 py-2.5 text-right font-mono">${r.completion_vs_learning_gap_pp == null ? '—' : `<span class="font-bold text-rose-700">${Number(r.completion_vs_learning_gap_pp).toFixed(1)} pp</span>`}</td>
+            <td class="px-4 py-2.5"><span class="inline-block px-2 py-0.5 rounded-md border text-[11px] font-semibold ${tierBadge(r.data_architecture_tier)}">${r.data_architecture_tier}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const btnFocus = document.getElementById('p6-filter-focus');
+        const btnAll = document.getElementById('p6-filter-all');
+        if (btnFocus && btnAll) {
+          btnFocus.addEventListener('click', () => {
+            btnFocus.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm';
+            btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100';
+            renderPillar6('focus');
+          });
+          btnAll.addEventListener('click', () => {
+            btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm';
+            btnFocus.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100';
+            renderPillar6('all');
+          });
+        }
+        renderPillar6('focus');
+      });
+    })();
+  </script>
   <script>
     // Embedded Living DPG Registry Data (Synced with data/resources_registry.json)
     const DPG_REGISTRY = [
@@ -7339,6 +7439,12 @@
     function highlightActiveCountryInTables(iso) {
       if (!iso) return;
       document.querySelectorAll('tr[data-country-iso]').forEach(r => {
+        if (typeof _tab3ActiveIso !== 'undefined' && _tab3ActiveIso === 'COMPARE' && r.closest('#tab3-comparison-tbody')) {
+          r.setAttribute('aria-selected', 'false');
+          r.querySelector('[data-active-country-marker]')?.classList.add('hidden');
+          r.classList.remove('bg-blue-100/70', 'bg-blue-50/40', 'ring-2', 'ring-inset', 'ring-blue-500', 'font-medium');
+          return;
+        }
         const isActive = r.getAttribute('data-country-iso') === iso;
         r.setAttribute('aria-selected', String(isActive));
         r.querySelector('[data-active-country-marker]')?.classList.toggle('hidden', !isActive);
@@ -9579,19 +9685,24 @@
         const scoreVal = computed ? `${computed.total} / 45` : (c.badge?.match(/\d+\s*\/\s*45/)?.[0] || '—');
         const scoreNum = computed ? computed.total : 25;
         const scoreCls = scoreNum >= 30
-          ? 'text-rose-800 bg-rose-50/60'
-          : (scoreNum >= 20 ? 'text-amber-800 bg-amber-50/60' : 'text-emerald-800 bg-emerald-50/60');
+          ? 'text-rose-700'
+          : (scoreNum >= 20 ? 'text-amber-700' : 'text-emerald-700');
         const schElec = c.deepDive?.lens4?.schoolPower || '—';
-        const isActive = iso === _activeIso;
+        const schElecDisplay = String(schElec).replace(/\s*\([^)]*\)\s*/g, '').trim() || '—';
+        const isCompareMode = (typeof _tab3ActiveIso !== 'undefined' && _tab3ActiveIso === 'COMPARE');
+        const isActive = !isCompareMode && iso === _activeIso;
+        const ruralPwrSrc = c.elecSource || 'World Bank WDI / UNESCO UIS';
+        const schElecMatch = String(schElec).match(/\(([^)]+)\)/);
+        const schElecSrc = c.elecSource || (schElecMatch ? schElecMatch[1] : 'UNESCO UIS (SCHBSP.1.WELEC)');
+        const bbSrc = 'ITU / World Bank WDI (Fixed broadband per 100)';
 
         return `
           <tr data-country-iso="${iso}" class="hover:bg-slate-50/80 transition cursor-pointer ${isActive ? 'bg-blue-50/40' : ''}" onclick="selectCountry('${iso}')">
             <td class="py-3 px-3 font-sans font-bold text-slate-900">${sup.country || iso}</td>
             <td class="py-3 px-2 text-center font-bold ${scoreCls}">${scoreVal}</td>
-            <td class="py-3 px-2 text-center" title="${c.edbudgetSource || 'UIS/COFOG'}">${c.edbudget || '—'}</td>
-            <td class="py-3 px-2 text-center">${c.elec || '—'}</td>
-            <td class="py-3 px-2 text-center">${schElec}</td>
-            <td class="py-3 px-2 text-center">${c.bb || '—'}</td>
+            <td class="py-3 px-2 text-center cursor-help" title="Source: ${c.edbudgetSource || 'UIS/COFOG'}">${c.edbudget || '—'}</td>
+            <td class="py-3 px-2 text-center cursor-help" title="Source: ${schElecSrc}">${schElecDisplay}</td>
+            <td class="py-3 px-2 text-center cursor-help" title="Source: ${bbSrc}">${c.bb || '—'}</td>
             <td class="py-3 px-2 text-center">${c.data || '—'}</td>
             <td class="py-3 px-2 text-center">${c.ptr || '—'}</td>
             <td class="py-3 px-2 text-center">${sup.qualTch || '—'}</td>
@@ -9625,6 +9736,10 @@
       if (iso === 'COMPARE') {
         card.classList.add('hidden');
         card.innerHTML = '';
+        document.querySelectorAll('#tab3-comparison-tbody tr[data-country-iso]').forEach(r => {
+          r.setAttribute('aria-selected', 'false');
+          r.classList.remove('bg-blue-100/70', 'bg-blue-50/40', 'ring-2', 'ring-inset', 'ring-blue-500', 'font-medium');
+        });
         const tableWrapper = document.getElementById('tab3-comparison-table-wrapper');
         if (tableWrapper) tableWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         syncAppUrlState();
@@ -27861,7 +27976,7 @@ const SURVEY_CODEBOOK = [
     "question": "A2.  Which best describes your school?",
     "condensed": "School type",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -27881,7 +27996,7 @@ const SURVEY_CODEBOOK = [
     "question": "A4.  In which language(s) do you normally give your lessons? (select all that apply)",
     "condensed": "Language(s) of instruction",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Categorical",
     "gap_flag": "GAP_FLAG: cross-ref with P-D1"
   },
@@ -27891,7 +28006,7 @@ const SURVEY_CODEBOOK = [
     "question": "A5.  How well do most of your students understand the language you give lessons in?",
     "condensed": "Student understanding of instruction language",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: no AI-readiness cross-ref"
   },
@@ -27911,7 +28026,7 @@ const SURVEY_CODEBOOK = [
     "question": "A7.  How long have you been teaching?",
     "condensed": "Years teaching experience",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -27921,7 +28036,7 @@ const SURVEY_CODEBOOK = [
     "question": "A8. What training have you had for teaching? (select all that apply)",
     "condensed": "Teacher training received",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -27931,7 +28046,7 @@ const SURVEY_CODEBOOK = [
     "question": "A9. Where is your school located?",
     "condensed": "School location (urban/rural)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -27941,8 +28056,18 @@ const SURVEY_CODEBOOK = [
     "question": "A10.  How many students are usually in your class?",
     "condensed": "Class size",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-A11",
+    "instrument": "Teacher",
+    "question": "A11. School GPS location (optional)",
+    "condensed": "School approximate GPS location (consent-gated)",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Geopoint",
     "gap_flag": ""
   },
   {
@@ -27951,7 +28076,7 @@ const SURVEY_CODEBOOK = [
     "question": "B1.  Do you use any digital tools (phone, tablet, TV, computer, laptop) in your teaching, even occasionally?",
     "condensed": "Uses digital tools at all? + barriers",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Binary+Multi",
     "gap_flag": "GAP_FLAG: key non-use barrier decomposition"
   },
@@ -27961,7 +28086,7 @@ const SURVEY_CODEBOOK = [
     "question": "B2.  Which kinds of digital tools do you typically use in your teaching, whether in class, for homework, or for feedback and communication? (select all that apply)",
     "condensed": "Types of tools used",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -27971,7 +28096,7 @@ const SURVEY_CODEBOOK = [
     "question": "B3.  In a typical school week, how often do you use digital tools for each of the following?",
     "condensed": "Frequency of tool use (5 domains)",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -27981,7 +28106,7 @@ const SURVEY_CODEBOOK = [
     "question": "B4.  Who mainly decides which digital tools you use in class? (select up to two)",
     "condensed": "Who decides which tools to use",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -27991,9 +28116,29 @@ const SURVEY_CODEBOOK = [
     "question": "B5.  What devices do your students mainly use for digital learning? (select all that apply)",
     "condensed": "Student device access",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: key infrastructure item"
+  },
+  {
+    "id": "T-B5b",
+    "instrument": "Teacher",
+    "question": "B5b. When your students use digital devices in class, what is the usual student-to-device ratio?",
+    "condensed": "Usual student-to-device ratio in class",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: classroom device sharing bottleneck"
+  },
+  {
+    "id": "T-B5c",
+    "instrument": "Teacher",
+    "question": "B5c. Do female and male students have equal access to devices in your classroom?",
+    "condensed": "Gender equity in classroom device access",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
   },
   {
     "id": "T-B6",
@@ -28001,7 +28146,7 @@ const SURVEY_CODEBOOK = [
     "question": "B6.  Does your school have reliable electricity?",
     "condensed": "School electricity reliability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate with E-F1"
   },
@@ -28011,9 +28156,19 @@ const SURVEY_CODEBOOK = [
     "question": "B7.  How reliable is internet access where you teach?",
     "condensed": "Internet reliability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate with P-C2 E-F1"
+  },
+  {
+    "id": "T-B7b",
+    "instrument": "Teacher",
+    "question": "B7b. Whose internet connection is mainly used during lessons?",
+    "condensed": "Whose internet connection is used during lessons",
+    "pillar_id": "2",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: hidden personal data taxation"
   },
   {
     "id": "T-B8",
@@ -28021,9 +28176,19 @@ const SURVEY_CODEBOOK = [
     "question": "B8.  Does your school or ministry recommend or approve specific digital tools for teaching?",
     "condensed": "Ministry/school tool recommendations",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
+  },
+  {
+    "id": "T-B9",
+    "instrument": "Teacher",
+    "question": "B9. Has a digital tool you relied on stopped working or disappeared from your school in the past two years?",
+    "condensed": "Relied-on digital tool disappeared/stopped in past 2 yrs + reason",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Binary+Categorical",
+    "gap_flag": "GAP_FLAG: empirical pilot collapse rate"
   },
   {
     "id": "T-C1",
@@ -28031,9 +28196,19 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Thinking about the digital tools you use, how much do you agree with each statement?",
     "condensed": "Tool fit matrix (language/curriculum/assessment/devices)",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-D1 P-D2"
+  },
+  {
+    "id": "T-C1b",
+    "instrument": "Teacher",
+    "question": "C1b. Does the digital content your students use match what they need for their national exam or leaving certificate?",
+    "condensed": "Digital content alignment with national exam / leaving certificate",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
   },
   {
     "id": "T-C2",
@@ -28041,7 +28216,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  When a tool does not fit your classroom well, what is usually the biggest reason? (select up to two)",
     "condensed": "Biggest reason tool doesn't fit",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28051,7 +28226,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3. When you decide whether a digital tool is worth using with your students, what makes you trust it most? (select up to two)",
     "condensed": "Trust signals for new tools",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28061,7 +28236,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  Which pressures in your teaching are most difficult right now? (choose up to two)",
     "condensed": "Most difficult classroom pressures",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28071,7 +28246,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  In your experience, roughly how many of your students also receive paid private tutoring or extra lessons outside school hours?",
     "condensed": "Private tutoring prevalence",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28081,7 +28256,7 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  Overall, do digital tools reduce or add to your workload?",
     "condensed": "Tools reduce or add to workload",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28091,9 +28266,19 @@ const SURVEY_CODEBOOK = [
     "question": "D4.  Which parts of your workload are most affected by the use of digital tools? (select all that apply)",
     "condensed": "Parts of workload affected by digital tools",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
     "gap_flag": ""
+  },
+  {
+    "id": "T-D5",
+    "instrument": "Teacher",
+    "question": "D5. In an average month, roughly how much of your own money do you spend on mobile data, phone charging or printing for your teaching?",
+    "condensed": "Monthly personal out-of-pocket spend on data, charging, or printing",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: recurrent OpEx shifted to teachers"
   },
   {
     "id": "T-E1",
@@ -28101,7 +28286,7 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  Do you use AI tools such as ChatGPT, Gemini or Meta AI (for example in WhatsApp), or other AI tools made for teachers, in your teaching or preparation?",
     "condensed": "AI tool use (ChatGPT/Gemini/Meta AI)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28111,7 +28296,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  Some teachers feel AI tools made for education are safer or more appropriate for school than general ones like ChatGPT. How much do you agree?",
     "condensed": "Education-specific AI seen as safer",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28121,7 +28306,7 @@ const SURVEY_CODEBOOK = [
     "question": "E3.  As far as you know, do your students use AI tools for their schoolwork?",
     "condensed": "Student AI tool use for schoolwork",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28131,7 +28316,7 @@ const SURVEY_CODEBOOK = [
     "question": "E4.  When students use AI tools in a national or local language, how well do the tools handle it?",
     "condensed": "AI performance in local/national languages",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-C3 P-D1"
   },
@@ -28141,7 +28326,7 @@ const SURVEY_CODEBOOK = [
     "question": "E5.  How confident do you personally feel using digital and AI tools in teaching?",
     "condensed": "Teacher digital/AI confidence",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28151,8 +28336,18 @@ const SURVEY_CODEBOOK = [
     "question": "E6.  Have you received any training or guidance on using digital or AI tools?",
     "condensed": "Training on digital/AI tools + source",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-E6b",
+    "instrument": "Teacher",
+    "question": "E6b. How recently did you receive any training specifically on using digital or AI tools in your teaching?",
+    "condensed": "Recency of digital/AI teaching training",
+    "pillar_id": "4",
+    "pillar_name": "Capacity & Culture",
+    "indicator_type": "Ordinal",
     "gap_flag": ""
   },
   {
@@ -28161,7 +28356,7 @@ const SURVEY_CODEBOOK = [
     "question": "E7.  Does your school or ministry have rules or guidance on using AI in the classroom?",
     "condensed": "School/ministry AI governance rules",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28181,7 +28376,17 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  As far as you know, how many of your students use a mobile phone or other device outside school on most days?\nAlmost none \u00b7 Some \u00b7 About half \u00b7 Most \u00b7 Almost all \u00b7 Don't know",
     "condensed": "Student out-of-school device use",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "T-F2b",
+    "instrument": "Teacher",
+    "question": "F2b. How often do problems that started online come up at school, for example bullying, or harmful or inappropriate content being shared?",
+    "condensed": "Frequency of online-originating harm/bullying at school",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28201,7 +28406,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  Does your school have rules about phones or personal devices during the school day?",
     "condensed": "School phone rules",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28221,7 +28426,7 @@ const SURVEY_CODEBOOK = [
     "question": "F6.  When digital tools are chosen at your school, is students' wellbeing considered?",
     "condensed": "Wellbeing considered when choosing tools",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28231,7 +28436,7 @@ const SURVEY_CODEBOOK = [
     "question": "F7.  If a student had a harmful experience linked to a digital tool (for example inappropriate content, bullying, or contact from a stranger), would you know how to report it?",
     "condensed": "Know how to report harm from digital tool",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28246,6 +28451,26 @@ const SURVEY_CODEBOOK = [
     "gap_flag": ""
   },
   {
+    "id": "T-G2",
+    "instrument": "Teacher",
+    "question": "G2. Would you be open to participating in future teacher focus groups or receiving a summary of this study's findings?",
+    "condensed": "Opt-in for future teacher focus groups / study summary",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-A1",
+    "instrument": "Provider",
+    "question": "A1. Organisation name",
+    "condensed": "Organisation name (stripped in de-identification)",
+    "pillar_id": "",
+    "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Text (PII)",
+    "gap_flag": ""
+  },
+  {
     "id": "P-A2",
     "instrument": "Provider",
     "question": "A2.  In which country is your organisation headquartered?",
@@ -28253,6 +28478,16 @@ const SURVEY_CODEBOOK = [
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
     "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-A2b",
+    "instrument": "Provider",
+    "question": "A2b. Organisation HQ or regional office GPS location (optional)",
+    "condensed": "Organisation HQ or regional office GPS location (consent-gated)",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Geopoint",
     "gap_flag": ""
   },
   {
@@ -28271,7 +28506,7 @@ const SURVEY_CODEBOOK = [
     "question": "A4.  What type of organisation are you?",
     "condensed": "Organisation type",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28281,7 +28516,7 @@ const SURVEY_CODEBOOK = [
     "question": "A5.  Which best describes where your organisation was founded and who owns it?",
     "condensed": "Ownership (local vs. foreign)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28311,8 +28546,38 @@ const SURVEY_CODEBOOK = [
     "question": "B1.  What does your main product or service mainly do? (select up to two)",
     "condensed": "Main product type",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B2",
+    "instrument": "Provider",
+    "question": "B2. Who are the main users?",
+    "condensed": "Main target users (teachers, learners, parents, admins)",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B3",
+    "instrument": "Provider",
+    "question": "B3. Which levels of education?",
+    "condensed": "Target education levels",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-B3b",
+    "instrument": "Provider",
+    "question": "B3b. Is your product primarily designed to build foundational reading or numeracy skills?",
+    "condensed": "Primarily designed for foundational reading or numeracy",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Binary",
     "gap_flag": ""
   },
   {
@@ -28331,7 +28596,7 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Through which channels is your product delivered? (select all that apply)",
     "condensed": "Delivery channels",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-B7"
   },
@@ -28341,7 +28606,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  Can the core product be used without an internet connection?",
     "condensed": "Offline capability",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 core Connectivity Assumption Gap"
   },
@@ -28351,7 +28616,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3.  What is the minimum device a user needs?",
     "condensed": "Minimum device required",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28361,7 +28626,7 @@ const SURVEY_CODEBOOK = [
     "question": "C4.  Who usually pays for the mobile data needed to use your product?",
     "condensed": "Who pays for mobile data",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Categorical",
     "gap_flag": "GAP_FLAG: HIGH \u2014 Cost Absorption Gap"
   },
@@ -28371,7 +28636,7 @@ const SURVEY_CODEBOOK = [
     "question": "C5.  Do you work with mobile network operators? (select all that apply)",
     "condensed": "MNO partnerships",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28381,7 +28646,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  In which languages is your product available? (select all that apply)",
     "condensed": "Languages product available in",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-A4 T-E4"
   },
@@ -28391,7 +28656,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  Is your content aligned with national curricula?",
     "condensed": "National curriculum alignment",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28401,7 +28666,7 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  When you enter a new country or language, who adapts the content?",
     "condensed": "Who adapts content for new country/language",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28411,9 +28676,19 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  What are your main sources of revenue or funding? (select up to two)",
     "condensed": "Revenue/funding sources",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 Cost Absorption Gap"
+  },
+  {
+    "id": "P-E1b",
+    "instrument": "Provider",
+    "question": "E1b. What is your approximate cost to serve one active learner per year in Sub-Saharan Africa (all costs: delivery, support, content)?",
+    "condensed": "Approximate annual cost per active learner in SSA",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: unit cost vs public per-pupil budget"
   },
   {
     "id": "P-E2",
@@ -28421,7 +28696,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  What is your main route to learners?",
     "condensed": "Route to learners",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28431,9 +28706,19 @@ const SURVEY_CODEBOOK = [
     "question": "E3.  If your main source of funding ended within the next year, what would most likely happen to your product?",
     "condensed": "Product continuity if main funding ends",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-B3"
+  },
+  {
+    "id": "P-E3b",
+    "instrument": "Provider",
+    "question": "E3b. If all external grant or donor funding ended tomorrow, for how many months could your Sub-Saharan Africa operations continue on domestic revenue or contracts alone?",
+    "condensed": "Operational runway (months) if external grant funding ended",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: post-grant survival horizon"
   },
   {
     "id": "P-E4",
@@ -28441,7 +28726,17 @@ const SURVEY_CODEBOOK = [
     "question": "E4.  If a school or ministry stopped using your product, could they take their data with them?",
     "condensed": "Data portability if school/ministry exits",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-E4b",
+    "instrument": "Provider",
+    "question": "E4b. Can your platform export or sync student learning data into national EMIS or open-standard systems (e.g. OpenEMIS, Ed-Fi, LTI, CSV)?",
+    "condensed": "Export/sync learning data to national EMIS or open standards",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28451,7 +28746,7 @@ const SURVEY_CODEBOOK = [
     "question": "E5.  Do you provide training or ongoing support for teachers or schools using your product?",
     "condensed": "Teacher training / support provided",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28461,7 +28756,7 @@ const SURVEY_CODEBOOK = [
     "question": "F1.  Does your product collect personal data (for example, names, phone numbers, photos or voice recordings, location, device identifiers, or learning and assessment records linked to a named or numbered learner) about children (under 18)?",
     "condensed": "Collects children's personal data",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Binary",
     "gap_flag": ""
   },
@@ -28471,7 +28766,7 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  Where is user data mainly stored?",
     "condensed": "Data storage location",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28481,7 +28776,7 @@ const SURVEY_CODEBOOK = [
     "question": "F3.  How do you obtain permission to collect children's data?",
     "condensed": "Children's data consent mechanism",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28491,7 +28786,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  Can users report harmful content, contact or behaviour in your product?",
     "condensed": "Harmful content/contact reporting mechanism",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28501,9 +28796,29 @@ const SURVEY_CODEBOOK = [
     "question": "F5.  Does your product use artificial intelligence (AI)?",
     "condensed": "AI use in product",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate E-D5"
+  },
+  {
+    "id": "P-F5b",
+    "instrument": "Provider",
+    "question": "F5b. If yes, which of the following does your product use?",
+    "condensed": "AI techniques used, pedagogical role & direct learner interaction",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Multi+Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-F6",
+    "instrument": "Provider",
+    "question": "F6. Has your product been tested for algorithmic bias or fairness across languages, genders or ability groups?",
+    "condensed": "Algorithmic bias/fairness testing across languages, gender, ability",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: unverified AI fairness in local contexts"
   },
   {
     "id": "P-G1",
@@ -28511,7 +28826,7 @@ const SURVEY_CODEBOOK = [
     "question": "G1.  What evidence do you have that your product achieves what it aims to? (select all that apply)",
     "condensed": "Evidence of product effectiveness",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: triangulate E-D4"
   },
@@ -28521,7 +28836,7 @@ const SURVEY_CODEBOOK = [
     "question": "G2.  Have you worked with a government education authority in Sub-Saharan Africa (e.g. a pilot, contract or endorsement)?",
     "condensed": "Government engagement (pilot/contract/endorsement)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28541,7 +28856,7 @@ const SURVEY_CODEBOOK = [
     "question": "G4.  Do you hold any external certification or recognition related to education quality, data protection, accessibility or public-good status (e.g. Digital Public Good)?",
     "condensed": "External certification / DPG recognition",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28551,7 +28866,7 @@ const SURVEY_CODEBOOK = [
     "question": "Familiarity with UNICEF EdTech for Good / Learning Cabinet",
     "condensed": "Familiarity with UNICEF EdTech for Good / Learning Cabinet",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -28561,7 +28876,7 @@ const SURVEY_CODEBOOK = [
     "question": "Hardest compliance areas if required",
     "condensed": "Hardest compliance areas if required",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28571,7 +28886,7 @@ const SURVEY_CODEBOOK = [
     "question": "Main reasons for compliance difficulty",
     "condensed": "Main reasons for compliance difficulty",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Multi-select",
     "gap_flag": ""
   },
@@ -28581,7 +28896,7 @@ const SURVEY_CODEBOOK = [
     "question": "International standards favour large providers",
     "condensed": "International standards favour large providers",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28591,7 +28906,7 @@ const SURVEY_CODEBOOK = [
     "question": "Biggest barriers to reaching more learners (rank 3)",
     "condensed": "Biggest barriers to reaching more learners (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -28606,10 +28921,50 @@ const SURVEY_CODEBOOK = [
     "gap_flag": ""
   },
   {
+    "id": "P-J2",
+    "instrument": "Provider",
+    "question": "J2. We may later develop a public directory of EdTech providers in the region. May we contact you about listing your organisation? Your answers to this survey will not be published in any directory.",
+    "condensed": "Consent to contact for regional EdTech provider directory",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
+    "id": "P-J3",
+    "instrument": "Provider",
+    "question": "J3. Would you be willing to take part in a short interview or focus group?",
+    "condensed": "Willingness to take part in short interview / focus group",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Binary",
+    "gap_flag": ""
+  },
+  {
     "id": "E-A1",
     "instrument": "Expert",
     "question": "A1.  Which education system will you answer for? Please choose the one you know best.",
     "condensed": "Country/system answered for",
+    "pillar_id": "",
+    "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A1b",
+    "instrument": "Expert",
+    "question": "A1b. Current location / office GPS (optional)",
+    "condensed": "Expert office/institutional GPS location (consent-gated)",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Geopoint",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A2",
+    "instrument": "Expert",
+    "question": "A2. Is there a second system you know well and would like to comment on? (optional)",
+    "condensed": "Optional second education system known well",
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
     "indicator_type": "Categorical",
@@ -28622,6 +28977,16 @@ const SURVEY_CODEBOOK = [
     "condensed": "Expert location (in-country vs. diaspora)",
     "pillar_id": "",
     "pillar_name": "Demographics & Baseline",
+    "indicator_type": "Categorical",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-A3b",
+    "instrument": "Expert",
+    "question": "A3b. If you are not based in that country, how would you describe your work in that system?",
+    "condensed": "Nature of work in system if not based in-country",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Categorical",
     "gap_flag": ""
   },
@@ -28661,9 +29026,19 @@ const SURVEY_CODEBOOK = [
     "question": "B2.  In the system you answer for, who in practice drives decisions about which EdTech reaches public schools? Rank your top three.",
     "condensed": "Who drives EdTech decisions (rank 3) + who pays",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Rank+Multi",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-E2 T-B4"
+  },
+  {
+    "id": "E-B2b",
+    "instrument": "Expert",
+    "question": "B2b. In the system you answer for, is the recurrent cost of EdTech (software licences, connectivity, hardware maintenance) funded through a dedicated annual government budget line, or primarily via development partners?",
+    "condensed": "Dedicated public budget line for recurrent EdTech costs",
+    "pillar_id": "3",
+    "pillar_name": "Cost & Sustainability",
+    "indicator_type": "Ordinal",
+    "gap_flag": "GAP_FLAG: recurrent budget line vs donor CapEx"
   },
   {
     "id": "E-B3",
@@ -28671,7 +29046,7 @@ const SURVEY_CODEBOOK = [
     "question": "B3.  When donor- or pilot-funded EdTech initiatives come to an end in the system you answer for, what typically happens?",
     "condensed": "What happens when donor pilots end",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal+Free text",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate P-E3"
   },
@@ -28681,9 +29056,19 @@ const SURVEY_CODEBOOK = [
     "question": "B4.  Where public bodies buy or adopt EdTech in the system you answer for, where does the process most often break down? (select up to three)",
     "condensed": "Where public procurement breaks down (select 3)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
     "gap_flag": ""
+  },
+  {
+    "id": "E-B4b",
+    "instrument": "Expert",
+    "question": "B4b. Where is the single greatest point of friction between national EdTech policy announcements and actual classroom delivery in your system?",
+    "condensed": "Single greatest friction point between policy announcements and classrooms",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Categorical",
+    "gap_flag": "GAP_FLAG: primary design-reality bottleneck"
   },
   {
     "id": "E-C1",
@@ -28691,7 +29076,7 @@ const SURVEY_CODEBOOK = [
     "question": "C1.  Where is the sharpest misfit between the tools in use and local classrooms? (select all that apply)",
     "condensed": "Sharpest misfit between tools and classrooms",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Multi-select",
     "gap_flag": "GAP_FLAG: triangulate T-C1 P-D2"
   },
@@ -28701,7 +29086,7 @@ const SURVEY_CODEBOOK = [
     "question": "C2.  How much genuine local adaptation of tools is happening?",
     "condensed": "How much genuine local adaptation is happening",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal+Free text",
     "gap_flag": ""
   },
@@ -28711,7 +29096,7 @@ const SURVEY_CODEBOOK = [
     "question": "C3.  For use in education, how close are AI tools to being genuinely usable in each of the following?",
     "condensed": "AI readiness for: official lang / early-grade L1 / home langs / classrooms (matrix)",
     "pillar_id": "5",
-    "pillar_name": "Equitable Access & Linguistic Inclusion",
+    "pillar_name": "Content & Solutions",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-E4 P-D1"
   },
@@ -28721,8 +29106,28 @@ const SURVEY_CODEBOOK = [
     "question": "C4. Many education systems face serious shortages of qualified teachers. In the system you answer for, what role is EdTech actually playing in relation to this? (select all that apply)",
     "condensed": "EdTech role re: teacher shortage",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-C5a",
+    "instrument": "Expert",
+    "question": "C5a. How well does available EdTech address foundational reading and maths skills in the early grades in your system?",
+    "condensed": "How well available EdTech addresses early-grade foundational reading & maths",
+    "pillar_id": "5",
+    "pillar_name": "Content & Solutions",
+    "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-C5b",
+    "instrument": "Expert",
+    "question": "C5b. How well does pre-service teacher education in your system prepare new teachers to use digital tools in the classroom?",
+    "condensed": "How well pre-service teacher education prepares teachers for digital tools",
+    "pillar_id": "4",
+    "pillar_name": "Capacity & Culture",
+    "indicator_type": "Ordinal",
     "gap_flag": ""
   },
   {
@@ -28731,7 +29136,7 @@ const SURVEY_CODEBOOK = [
     "question": "D1.  In the system you answer for, could each of the following be checked for an EdTech product today?",
     "condensed": "Can responsible EdTech criteria be checked today? (a\u2013i matrix)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal matrix",
     "gap_flag": "GAP_FLAG: HIGH"
   },
@@ -28741,7 +29146,7 @@ const SURVEY_CODEBOOK = [
     "question": "D2.  For the same list (a\u2013i), who would realistically do the checking? (select all that apply for each row)",
     "condensed": "Who would realistically do the checking (a\u2013i \u00d7 actor matrix)",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi matrix",
     "gap_flag": ""
   },
@@ -28751,8 +29156,18 @@ const SURVEY_CODEBOOK = [
     "question": "D3.  Where you answered \"only with outside support\" or \"not at present\" in D1, what are the main constraints? (select up to three)",
     "condensed": "Main constraints where checking is absent",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Multi-select",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-D3b",
+    "instrument": "Expert",
+    "question": "D3b. Which one of the areas a\u2013i is the most urgent gap in your system?",
+    "condensed": "Most urgent responsible-EdTech checking gap (areas a-i)",
+    "pillar_id": "6",
+    "pillar_name": "Data & Evidence",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   },
   {
@@ -28761,7 +29176,7 @@ const SURVEY_CODEBOOK = [
     "question": "D4.  If the ministry required evidence before adopting an EdTech product, which level would be realistic without shutting out local providers?",
     "condensed": "Realistic evidence threshold before government adoption",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28771,7 +29186,7 @@ const SURVEY_CODEBOOK = [
     "question": "D5.  Think about how AI is currently used in schools in the system you answer for: by teachers, by learners, or built into products. Which best describes oversight at present? (choose one)",
     "condensed": "AI oversight in schools now",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28781,8 +29196,18 @@ const SURVEY_CODEBOOK = [
     "question": "D6.  How familiar are you with the following?",
     "condensed": "Familiarity with UNICEF EdTech for Good + own approval list",
     "pillar_id": "1",
-    "pillar_name": "Management & Governance",
+    "pillar_name": "Coordination & Leadership",
     "indicator_type": "Ordinal",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-D7",
+    "instrument": "Expert",
+    "question": "D7. Is there a dedicated government body or ministry unit responsible for overseeing EdTech data and AI in your system?",
+    "condensed": "Dedicated government body/unit overseeing EdTech data & AI",
+    "pillar_id": "1",
+    "pillar_name": "Coordination & Leadership",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   },
   {
@@ -28791,7 +29216,7 @@ const SURVEY_CODEBOOK = [
     "question": "E1.  How much do you agree that EdTech providers active in your system meaningfully design for learner wellbeing (e.g. avoiding addictive features, protecting learners from harmful content or contact), rather than only claiming to?",
     "condensed": "Providers meaningfully design for learner wellbeing",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28801,7 +29226,7 @@ const SURVEY_CODEBOOK = [
     "question": "E2.  How prominent are concerns about screen time, online harm or phone use in education debates in your system?",
     "condensed": "Prominence of screen-time / online-harm debates",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Ordinal",
     "gap_flag": ""
   },
@@ -28811,7 +29236,7 @@ const SURVEY_CODEBOOK = [
     "question": "F1.  What are the biggest constraints on EdTech reaching learners in public schools in your system? Rank your top three.",
     "condensed": "Biggest constraints on EdTech reaching public schools (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": "GAP_FLAG: HIGH \u2014 triangulate T-B6 T-B7 P-C2"
   },
@@ -28821,7 +29246,7 @@ const SURVEY_CODEBOOK = [
     "question": "F2.  Tools that give teachers structured lesson guides (e.g. on tablets or phones), sometimes combined with coaching and monitoring, are now used at scale in some countries and regions. How much do you agree with each statement?",
     "condensed": "Structured lesson-guide tools: 4-item agreement matrix",
     "pillar_id": "4",
-    "pillar_name": "Connectivity & Digital Infrastructure",
+    "pillar_name": "Capacity & Culture",
     "indicator_type": "Ordinal matrix",
     "gap_flag": ""
   },
@@ -28831,7 +29256,7 @@ const SURVEY_CODEBOOK = [
     "question": "F3.  How significant is EdTech that families buy or use directly (e.g. learning apps or exam-preparation services, often paid for with mobile money or airtime)?",
     "condensed": "Family-direct EdTech significance + equity effect",
     "pillar_id": "3",
-    "pillar_name": "Pedagogy & Digital Learning Materials",
+    "pillar_name": "Cost & Sustainability",
     "indicator_type": "Ordinal+Binary",
     "gap_flag": ""
   },
@@ -28841,7 +29266,7 @@ const SURVEY_CODEBOOK = [
     "question": "F4.  When decisions about EdTech are made in your system, which kinds of evidence carry most weight? Rank your top three.",
     "condensed": "What evidence carries most weight in decisions (rank 3)",
     "pillar_id": "6",
-    "pillar_name": "Data Privacy & Ethics",
+    "pillar_name": "Data & Evidence",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -28851,7 +29276,7 @@ const SURVEY_CODEBOOK = [
     "question": "F5.  What role do mobile network operators play in EdTech in your system? (select all that apply)",
     "condensed": "MNO role in EdTech + influence",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Multi+Ordinal",
     "gap_flag": ""
   },
@@ -28861,7 +29286,7 @@ const SURVEY_CODEBOOK = [
     "question": "F6.  For refugee, displaced or crisis-affected learners, rank the biggest constraints on EdTech actually helping. Rank your top three.",
     "condensed": "Biggest constraints for refugee/displaced learners (rank 3)",
     "pillar_id": "2",
-    "pillar_name": "Teacher Professional Development",
+    "pillar_name": "Connectivity & Infrastructure",
     "indicator_type": "Rank",
     "gap_flag": ""
   },
@@ -28883,6 +29308,26 @@ const SURVEY_CODEBOOK = [
     "pillar_id": "ALL",
     "pillar_name": "Cross-Pillar Systemic",
     "indicator_type": "Qualitative",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-G3",
+    "instrument": "Expert",
+    "question": "G3. Would you like to suggest other experts for this panel, especially people working in the system you answered for? If so, please give their name, organisation, institutional role, or public profile link.",
+    "condensed": "Snowball nomination of other experts (especially in-country/frontline)",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Qualitative (PII)",
+    "gap_flag": ""
+  },
+  {
+    "id": "E-G4",
+    "instrument": "Expert",
+    "question": "G4. Round 2",
+    "condensed": "Opt-in for Delphi Round 2 and/or interview",
+    "pillar_id": "ALL",
+    "pillar_name": "Cross-Pillar Systemic",
+    "indicator_type": "Categorical",
     "gap_flag": ""
   }
 ];
@@ -29011,11 +29456,32 @@ const SURVEY_CODEBOOK = [
       if (heatmap) heatmap.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function switchExplorerView(view) {
+      const pillarsEl = document.getElementById('explorer-view-pillars');
+      const questionsEl = document.getElementById('explorer-view-questions');
+      const btnPillars = document.getElementById('explorer-tab-pillars');
+      const btnQuestions = document.getElementById('explorer-tab-questions');
+      const showQuestions = view === 'questions';
+      if (pillarsEl) pillarsEl.classList.toggle('hidden', showQuestions);
+      if (questionsEl) questionsEl.classList.toggle('hidden', !showQuestions);
+      if (btnPillars) {
+        btnPillars.className = showQuestions
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+      }
+      if (btnQuestions) {
+        btnQuestions.className = showQuestions
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
     function openSurveyCodebookInTab3() {
       if (typeof switchTab === 'function') switchTab('codebook-tab');
-      const details = document.getElementById('survey-codebook-details');
+      const details = document.getElementById('variable-explorer-details');
       if (details) {
         details.open = true;
+        switchExplorerView('questions');
         details.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -30541,6 +31007,9 @@ const SURVEY_CODEBOOK = [
       let totalShownItems = 0;
       const autoExpand = pillar !== 'ALL';
 
+      const crossPillarCount = items.filter(i => i.pillar_id === 'ALL').length;
+      const baselineCount = items.filter(i => !i.pillar_id).length;
+
       const html = targetPillars.map(pm => {
         const mapped = items.filter(it => it.pillar_id === pm.id || it.pillar_id === 'ALL');
         const primaryCount = items.filter(it => it.pillar_id === pm.id).length;
@@ -30573,55 +31042,48 @@ const SURVEY_CODEBOOK = [
         }).join('');
 
         return `
-          <div class="p-4 sm:p-5 hover:bg-slate-50/40 transition">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <!-- Pillar -->
-              <div class="md:col-span-3 min-w-0">
+          <div class="p-4 sm:p-5 hover:bg-slate-50/40 transition space-y-3">
+            <!-- Header: Pillar + Macro Sources -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-2.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold border ${pm.accent}">
                   ${pm.code}: ${pm.name}
                 </span>
-                <div class="mt-1.5 text-[11px] text-slate-500 font-mono">
-                  ${primaryCount} primary Qs (+3 cross-pillar)
-                </div>
+                <span class="text-[11px] text-slate-500 font-mono">
+                  ${primaryCount} primary Qs (+${crossPillarCount} cross-pillar)
+                </span>
               </div>
-
-              <!-- Macro Sources -->
-              <div class="md:col-span-4 min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Macro &amp; External Sources</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${pm.macroSources.map(s => `<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] leading-tight">${s}</span>`).join('')}
-                </div>
-              </div>
-
-              <!-- Survey Qs -->
-              <div class="md:col-span-5 min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Mapped Survey Items (T / P / E)</div>
-                <div class="space-y-1.5">
-                  <div class="flex items-start gap-2">
-                    <span class="text-[10px] font-bold text-emerald-700 w-16 shrink-0 pt-0.5">Teacher (${byInst.Teacher.length})</span>
-                    <div class="flex flex-wrap gap-1 min-w-0 flex-1">${renderIdChips(byInst.Teacher, 'bg-emerald-50 text-emerald-800 border-emerald-200')}</div>
-                  </div>
-                  <div class="flex items-start gap-2">
-                    <span class="text-[10px] font-bold text-blue-700 w-16 shrink-0 pt-0.5">Provider (${byInst.Provider.length})</span>
-                    <div class="flex flex-wrap gap-1 min-w-0 flex-1">${renderIdChips(byInst.Provider, 'bg-blue-50 text-blue-800 border-blue-200')}</div>
-                  </div>
-                  <div class="flex items-start gap-2">
-                    <span class="text-[10px] font-bold text-purple-700 w-16 shrink-0 pt-0.5">Expert (${byInst.Expert.length})</span>
-                    <div class="flex flex-wrap gap-1 min-w-0 flex-1">${renderIdChips(byInst.Expert, 'bg-purple-50 text-purple-800 border-purple-200')}</div>
-                  </div>
-                </div>
-
-                <details class="mt-2.5 group" ${autoExpand ? 'open' : ''}>
-                  <summary class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer select-none inline-flex items-center gap-1">
-                    <span>Show all ${mapped.length} question details</span>
-                    <span class="group-open:rotate-90 transition-transform inline-block">▸</span>
-                  </summary>
-                  <div class="mt-2 space-y-1.5 md:max-h-56 md:overflow-y-auto md:pr-1 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    ${detailRows}
-                  </div>
-                </details>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Macro:</span>
+                ${pm.macroSources.map(s => `<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] leading-tight">${s}</span>`).join('')}
               </div>
             </div>
+
+            <!-- Survey Qs: 3-column compact grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-2.5 rounded-xl bg-emerald-50/40 border border-emerald-200/60">
+                <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider mb-1.5">Teacher (${byInst.Teacher.length})</div>
+                <div class="flex flex-wrap gap-1">${renderIdChips(byInst.Teacher, 'bg-white text-emerald-800 border-emerald-200')}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-blue-50/40 border border-blue-200/60">
+                <div class="text-[10px] font-bold text-blue-800 uppercase tracking-wider mb-1.5">Provider (${byInst.Provider.length})</div>
+                <div class="flex flex-wrap gap-1">${renderIdChips(byInst.Provider, 'bg-white text-blue-800 border-blue-200')}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-purple-50/40 border border-purple-200/60">
+                <div class="text-[10px] font-bold text-purple-800 uppercase tracking-wider mb-1.5">Expert (${byInst.Expert.length})</div>
+                <div class="flex flex-wrap gap-1">${renderIdChips(byInst.Expert, 'bg-white text-purple-800 border-purple-200')}</div>
+              </div>
+            </div>
+
+            <details class="group" ${autoExpand ? 'open' : ''}>
+              <summary class="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer select-none inline-flex items-center gap-1">
+                <span>Show all ${mapped.length} question details</span>
+                <span class="group-open:rotate-90 transition-transform inline-block">▸</span>
+              </summary>
+              <div class="mt-2 space-y-1.5 md:max-h-56 md:overflow-y-auto md:pr-1 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                ${detailRows}
+              </div>
+            </details>
           </div>
         `;
       }).join('');
@@ -30631,8 +31093,8 @@ const SURVEY_CODEBOOK = [
       const badge = document.getElementById('codebook-count-badge');
       if (badge) {
         badge.textContent = pillar === 'ALL'
-          ? `${totalShownItems} Pillar-Mapped Qs (+3 Cross-Pillar, 18 Baseline)`
-          : `${totalShownItems} Primary Qs (+3 Cross-Pillar) for ${pillar}`;
+          ? `${totalShownItems} Pillar-Mapped Qs (+${crossPillarCount} Cross-Pillar, ${baselineCount} Baseline)`
+          : `${totalShownItems} Primary Qs (+${crossPillarCount} Cross-Pillar) for ${pillar}`;
       }
     }
 

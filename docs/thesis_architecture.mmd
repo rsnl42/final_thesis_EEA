@@ -1,0 +1,79 @@
+flowchart LR
+  subgraph SOURCES["Evidence sources"]
+    OFFICIAL["WB WDI · UNESCO UIS · ITU"]
+    FINANCE["IMF COFOG · IATI · World Bank projects"]
+    CITIZEN["Afrobarometer · Uwezo"]
+    NETWORK["M-Lab NDT · Ookla"]
+    BOUNDARY["geoBoundaries · regional crosswalks"]
+    KOBO["KoboToolbox submissions"]
+    DEMO["Synthetic/demo fixtures"]
+  end
+
+  subgraph PIPELINES["Build-time data engineering · Python"]
+    INGEST["Fetch / import pipelines"]
+    NORMALIZE["Clean, map indicators, weight/aggregate"]
+    SPATIAL["Join regions, build time series and change metrics"]
+    PRIVACY["Allowlist, de-identify, suppress small groups"]
+    PROVENANCE["Data dictionary, source metadata, caveats"]
+  end
+
+  subgraph DATA["Versioned data products"]
+    TABULAR["Processed CSV / JSON / JS datasets"]
+    GEO["Static GeoJSON boundaries"]
+    SERIES["Regional series, sample counts, change markers"]
+    ISOLATED["Demo data kept separate and labelled"]
+  end
+
+  subgraph APP["Browser application · static web platform"]
+    UI["index.html · CSS · JavaScript modules"]
+    STATE["Shared URL state / deep links"]
+    VIEWS["Macro lens · national indicators and finance"]
+    MAP["Meso lens · regional connectivity explorer"]
+    TOOLS["Micro lens · survey evidence and decision tools"]
+    STATIC["Standalone printable / offline tools"]
+  end
+
+  USERS["Researchers · policymakers · educators"]
+
+  OFFICIAL --> INGEST
+  FINANCE --> INGEST
+  CITIZEN --> INGEST
+  NETWORK --> INGEST
+  BOUNDARY --> SPATIAL
+  KOBO --> PRIVACY
+  INGEST --> NORMALIZE
+  NORMALIZE --> SPATIAL
+  NORMALIZE --> PRIVACY
+  NORMALIZE --> PROVENANCE
+  SPATIAL --> TABULAR
+  SPATIAL --> GEO
+  SPATIAL --> SERIES
+  PRIVACY --> TABULAR
+  DEMO -. "preview/testing only" .-> ISOLATED
+
+  TABULAR --> UI
+  GEO --> MAP
+  SERIES --> MAP
+  UI --> STATE
+  STATE --> VIEWS
+  STATE --> MAP
+  STATE --> TOOLS
+  TABULAR --> VIEWS
+  TABULAR --> TOOLS
+  ISOLATED -. "explicit demo mode" .-> TOOLS
+  UI --> STATIC
+  VIEWS --> USERS
+  MAP --> USERS
+  TOOLS --> USERS
+  STATIC --> USERS
+
+  classDef source fill:#eef4ff,stroke:#4263a5,color:#172b4d;
+  classDef process fill:#f1f8f2,stroke:#4d8b5a,color:#183d22;
+  classDef data fill:#fff7e8,stroke:#bd8a2c,color:#4a3510;
+  classDef app fill:#f5efff,stroke:#7754a8,color:#302047;
+  classDef user fill:#f1f3f5,stroke:#68737d,color:#20262c;
+  class OFFICIAL,FINANCE,CITIZEN,NETWORK,BOUNDARY,KOBO,DEMO source;
+  class INGEST,NORMALIZE,SPATIAL,PRIVACY,PROVENANCE process;
+  class TABULAR,GEO,SERIES,ISOLATED data;
+  class UI,STATE,VIEWS,MAP,TOOLS,STATIC app;
+  class USERS user;
