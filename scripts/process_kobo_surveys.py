@@ -160,8 +160,19 @@ def _read_records(path):
     return records
 
 
+def _field_value(record, field):
+    """Return the value for an exact or Kobo group-prefixed field key."""
+    if field in record and record[field] not in (None, ""):
+        return record[field]
+    suffix = f"/{field}"
+    for key, value in record.items():
+        if isinstance(key, str) and key.endswith(suffix) and value not in (None, ""):
+            return value
+    return record.get(field)
+
+
 def _value(record, field):
-    value = record.get(field)
+    value = _field_value(record, field)
     if not isinstance(value, str):
         return ""
     return value.strip()
@@ -235,7 +246,7 @@ def _multi_select(records, field, option_key):
     counts = Counter()
     denominator = 0
     for record in records:
-        selected = _codes(record.get(field)) & options.keys()
+        selected = _codes(_field_value(record, field)) & options.keys()
         if selected:
             denominator += 1
             counts.update(selected)
@@ -364,7 +375,7 @@ def build_aggregate(input_dir, generated_at=None):
         for field, option_key in fields.items():
             allowed = set(OPTIONS.get(option_key, {"yes", "no"}))
             for row in records[instrument]:
-                raw_value = row.get(field)
+                raw_value = _field_value(row, field)
                 if raw_value is None or raw_value == "":
                     continue
                 if option_key == "evidence":

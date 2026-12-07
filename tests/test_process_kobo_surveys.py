@@ -186,6 +186,31 @@ class ProcessKoboSurveysTests(unittest.TestCase):
         self.assertNotIn("private quote", serialized)
         self.assertNotIn("private-expert", serialized)
 
+    def test_supports_group_prefixed_kobo_field_keys(self):
+        records = fixture_records()
+        grouped_teachers = []
+        for row in records["teacher"]:
+            grouped_teachers.append({
+                "_id": row["_id"],
+                "section_a/A1_country": row["A1_country"],
+                "section_a/A9_location": row["A9_location"],
+                "section_b/B1_use_digital": row["B1_use_digital"],
+                "section_b/B6_electricity": row["B6_electricity"],
+                "section_b/B7_internet": row["B7_internet"],
+                "section_d/D3_workload_effect": row["D3_workload_effect"],
+            })
+        records["teacher"] = grouped_teachers
+        records["provider"][0]["section_g/G1_evidence"] = records["provider"][0].pop("G1_evidence")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_dir = Path(temp_dir) / "raw"
+            self.write_inputs(input_dir, records)
+            payload = build_aggregate(input_dir)
+
+        self.assertEqual(payload["status"], "available")
+        self.assertEqual(payload["teachers"]["total"], 10)
+        self.assertEqual(payload["countrySignals"]["Ghana"]["n"], 10)
+
 
 if __name__ == "__main__":
     unittest.main()
