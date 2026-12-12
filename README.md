@@ -30,13 +30,13 @@ The research investigates why top-down educational technology initiatives chroni
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ 1. MACRO LENS: SYSTEMIC POLICY & MACRO-FISCAL FOUNDATION                    │
 │    • Public Finance: IMF GFS COFOG domestic outlays (Education vs ICT)      │
-│    • Development Assistance: 29,388 IATI aid transactions ($1.84B Ed/$52M)  │
+│    • Development Assistance: IATI aid flows ($7.19B Ed vs $879.1M ICT)      │
 │    • Digital Recurrent Cliff: 40:1 domestic ratio; 35.4:1 external aid gap   │
 │    • Multi-Country Benchmarking: 48 SSA economies (WB WDI, UIS, ITU)         │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │ 2. MESO LENS: SPATIAL INFRASTRUCTURE & INSTITUTIONAL CAPABILITY            │
 │    • Subnational QoS Digest: M-Lab NDT Admin-1 speed, latency, 3/6/12m shifts│
-│    • Cellular Mapping: Ookla 2024Q1 spatial intelligence (41,754 tiles)     │
+│    • Cellular Mapping: Ookla 2026Q3 spatial intelligence (106,595 tiles)    │
 │    • Schoolhouse Mapping: UNICEF-ITU Giga geospatial pipelines (21,000 sch) │
 │    • Project Portfolio: 237 World Bank digital education investment loans   │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -123,7 +123,7 @@ The web observatory (`index.html`) is structured into **three primary view canva
 * **Location:** Canvas 1 (Systemic Policy) → Subtab: *"Pilot & Macro-Fiscal Deep-Dives"* → Select **"Lens 4: Macro-Fiscal & External Aid Reality"**.
 * **What You See:**
   - The domestic expenditure gap (e.g., 18.4% Education vs 0.46% ICT in Kenya, a **40:1 domestic financing gap**).
-  - The external aid asymmetry (**$1.84 Billion in education aid vs $52 Million in ICT aid**, a **35.4:1 external aid ratio** across 29,388 IATI transactions).
+  - The external aid asymmetry (**$7.19 Billion in education aid vs $879.1 Million in central ICT aid**, an **8.2:1 external aid ratio** across the 7 focus economies, 2017–2024).
   - 8-year cumulative timeseries (2017–2024) and the 2020 COVID-19 emergency surge spike.
 
 #### 3. Interactive 7-Country Discrepancy Heatmap & Triangulation Hub
@@ -172,7 +172,7 @@ The web observatory (`index.html`) is structured into **three primary view canva
 <summary><h2>4. Core Analytical Modules Summary</h2></summary>
 
 The interactive platform synthesizes the research across several core analytical models:
-* **The "Digital Recurrent Cliff" Quad-Lens:** Contrasts domestic education budgets against central ICT allocations (40:1 domestic financing gap) alongside external aid asymmetries (35.4:1 external aid gap across $1.84B education vs $52M ICT aid).
+* **The "Digital Recurrent Cliff" Quad-Lens:** Contrasts domestic education budgets against central ICT allocations (40:1 domestic financing gap in Kenya) alongside external aid asymmetries (8.2:1 external aid gap across $7.19B education vs $879.1M central ICT aid).
 * **Subnational M-Lab Admin-1 QoS & Longitudinal Shift Detector:** D3 v7 choropleth maps displaying download/upload throughput and latency across 121 subnational Admin-1 divisions with automated 3m, 6m, and 12m change markers.
 * **UNICEF-ITU Giga School Connectivity Layers:** Geospatial mapping of 21,000 schools across 7 economies with power availability and broadband categorization.
 * **Interactive 7-Country Discrepancy Heatmap:** Triangulates Afrobarometer citizen perceptions (R9 $N = 11,169$, R10 $N = 11,200$) with macro-fiscal metrics.

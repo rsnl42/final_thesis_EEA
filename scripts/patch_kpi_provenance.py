@@ -128,12 +128,12 @@ NEW_FUNC_OPEN = '''    function updateSurveyDiscrepancyCards(iso) {
           };
           dataSource = 'live';
           generatedAt = CURRENT_SURVEY.generatedAt || generatedAt;
-          suppressionNote = ` · N<${CURRENT_SURVEY.suppressionThreshold || 5} suppressed`;
+          suppressionNote = ` · N<${CURRENT_SURVEY.suppressionThreshold || 6} suppressed`;
         } else {
           // Country below publication threshold → SSA aggregate fallback
           dataSource = 'live-agg';
           generatedAt = CURRENT_SURVEY.generatedAt || generatedAt;
-          suppressionNote = ` · ${countryName} cell suppressed (N<${CURRENT_SURVEY.suppressionThreshold || 5}); showing cross-national aggregate`;
+          suppressionNote = ` · ${countryName} cell suppressed (N<${CURRENT_SURVEY.suppressionThreshold || 6}); showing cross-national aggregate`;
         }
       } else if (surveyDataMode !== 'real') {
         // Demo / simulation: use precomputed multi-country signals

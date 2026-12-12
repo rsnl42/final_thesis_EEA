@@ -51,7 +51,7 @@ To break the cycle of procurement waste, this project operationalizes UNESCO's *
 │ ┌─────────────────────────────────────────────────────────────────────────┐ │
 │ │ 1. MACRO-FISCAL & AID OBSERVATORY (IMF COFOG + IATI DATASTORE)          │ │
 │ │    • 2017-2024 Domestic COFOG Outlays (Education vs ICT shares)         │ │
-│ │    • 29,388 IATI Aid Transactions ($1.84B Ed vs $52M ICT aid)           │ │
+│ │    • IATI Aid Disbursements ($7.19B Ed vs $879.1M ICT aid)              │ │
 │ │    • The "Digital Recurrent Cliff" Quad-Lens (40:1 Domestic; 35.4:1 Aid)│ │
 │ ├─────────────────────────────────────────────────────────────────────────┤ │
 │ │ 2. MESO SPATIAL INFRASTRUCTURE & SUBNATIONAL QOS (M-LAB + GIGA + OOKLA) │ │
@@ -72,7 +72,7 @@ To break the cycle of procurement waste, this project operationalizes UNESCO's *
 │ │    • Tool 1: EdTech Readiness Check (Dual Gatekeeping: Teacher & SMC)   │ │
 │ │    • Tool 2: TaRL 3-Station Rotational Pedagogy Planner                 │ │
 │ │    • Tool 3: Vetted Resilient Digital Public Goods (DPG) Directory      │ │
-│ │    • Tool 4: Supply-Demand Discrepancy Matrix (48 Demand × 148 Supply)  │ │
+│ │    • Tool 4: Supply-Demand Mismatch Matrix (48 SSA × 118 Active Supply) │ │
 │ │    • Tool 5: KoboToolbox Field Hub (XLSForms + Live/Demo Safe Modes)    │ │
 │ │    • Tool 6: Standalone Mobile Screener (Teacher_Diagnostic_Survey.html)│ │
 │ │    • Tool 7: 16-Quote Qualitative Field Voice Carousel Strip            │ │
@@ -146,14 +146,14 @@ The web deliverable is a single-page web observatory (12,000+ lines) styled with
 #### 3. Lens 3: The Pilot & Market Reality
 - **237 World Bank Digital Education Loans Portfolio:**
   - Tracks loan commitments and operational lifecycles across 69 borrowing countries.
-- **Supply-Demand Discrepancy Matrix (48 Demand × 148 Supply):**
-  - Evaluates 148 commercial and donor EdTech products against 48 SSA country environments.
+- **Supply-Demand Mismatch Matrix (48 SSA Demand × 118 Active SSA Supply):**
+  - Evaluates 118 active SSA EdTech solutions (from 127 catalogued SSA entries) against 48 SSA country environments.
   - Demonstrates that **70.8% of market offerings require smartphones and continuous broadband**, whereas **82.5% of rural public schools require offline, feature-phone, or shared-device architectures**.
 
 #### 4. Lens 4: Macro-Fiscal & External Aid Observatory Matrix (IMF COFOG + IATI)
 - **IMF Government Finance Statistics (GFS) COFOG Ingestion (2017–2024):** Ingests domestic public expenditures across Education (COFOG 709), Communication (7047), Transport (7045), and Total Outlays.
-- **IATI Datastore Aid Ingestion (2017–2024):** Normalizes 29,388 official external development transactions totaling **$1.84 Billion in education financing** and **$52 Million in central ICT aid** across 7 focus economies.
-- **The "Digital Recurrent Cliff" Quad-Lens:** Empirically illustrates the macro-financing asymmetry through the 40:1 domestic expenditure ratio (e.g., Kenya allocates 18.4% of budget to Education, but only 0.46% to central communications infrastructure) alongside a 35.4:1 external aid asymmetry ($1.84B education aid vs $52M ICT aid), illustrating why hardware donations lack sustainable operational counterpart budgets.
+- **IATI Datastore Aid Ingestion (2017–2024):** Normalizes official external development disbursements totaling **$7.19 Billion ($7,187.2M) in education financing** and **$879.1 Million in central ICT aid** across 7 focus economies.
+- **The "Digital Recurrent Cliff" Quad-Lens:** Empirically illustrates the macro-financing asymmetry through the 40:1 domestic expenditure ratio (e.g., Kenya allocates 18.4% of budget to Education, but only 0.46% to central communications infrastructure) alongside an 8.2:1 external aid asymmetry ($7.19B education aid vs $879.1M ICT aid), illustrating why hardware donations lack sustainable operational counterpart budgets.
 - **Dynamic 7-Country Interactive Matrix:** One-click drill-downs into Kenya, Rwanda, Tanzania, Ghana, Nigeria, Zambia, and Mauritius (control benchmark) displaying domestic expenditure shares, 8-year cumulative aid disbursements, and 2020 COVID-19 emergency surge spikes.
 
 ---

@@ -8,36 +8,36 @@ from scripts.process_kobo_surveys import build_aggregate
 
 def fixture_records():
     teachers = []
-    for index in range(10):
+    for index in range(12):
         teachers.append({
             "_id": f"private-id-{index}",
             "A1_country": "GHA",
-            "A9_location": "rural" if index < 5 else "major_city",
-            "B1_use_digital": "yes" if index < 5 else "no",
-            "B6_electricity": "reliable_mains" if index < 5 else "none",
-            "B7_internet": "no_access" if index < 5 else "unreliable",
-            "D3_workload_effect": "reduce_it_a_lot" if index < 5 else "no_difference",
+            "A9_location": "rural" if index < 6 else "major_city",
+            "B1_use_digital": "yes" if index < 6 else "no",
+            "B6_electricity": "reliable_mains" if index < 6 else "none",
+            "B7_internet": "no_access" if index < 6 else "unreliable",
+            "D3_workload_effect": "reduce_it_a_lot" if index < 6 else "no_difference",
             "free_text": "private quote@example.org, +254 712 345 678",
         })
 
     providers = []
-    for index in range(10):
+    for index in range(12):
         providers.append({
             "_id": f"private-provider-{index}",
-            "C2_offline": "fully_offline" if index < 5 else "needs_connection",
-            "C3_min_device": "basic_phone" if index < 5 else "low_cost_smartphone",
-            "C4_data_payer": "users_pay" if index < 5 else "we_or_programme",
-            "G1_evidence": "independent_evaluation rct_comparison" if index < 5 else "none_yet",
+            "C2_offline": "fully_offline" if index < 6 else "needs_connection",
+            "C3_min_device": "basic_phone" if index < 6 else "low_cost_smartphone",
+            "C4_data_payer": "users_pay" if index < 6 else "we_or_programme",
+            "G1_evidence": "independent_evaluation rct_comparison" if index < 6 else "none_yet",
             "organisation_name": "Private provider name",
         })
 
     experts = []
-    for index in range(10):
+    for index in range(12):
         experts.append({
             "_id": f"private-expert-{index}",
-            "B2_decision_drivers_1": "ministry" if index < 5 else "schools_heads",
-            "B3_after_pilots": "stops" if index < 5 else "sustained",
-            "F1_constraints_1": "electricity" if index < 5 else "connectivity",
+            "B2_decision_drivers_1": "ministry" if index < 6 else "schools_heads",
+            "B3_after_pilots": "stops" if index < 6 else "sustained",
+            "F1_constraints_1": "electricity" if index < 6 else "connectivity",
             "full_name": "Private expert name",
             "email_address": "expert@example.org",
         })
@@ -69,14 +69,14 @@ class ProcessKoboSurveysTests(unittest.TestCase):
 
         self.assertEqual(payload["mode"], "real")
         self.assertEqual(payload["status"], "available")
-        self.assertEqual(payload["metadata"]["summaryStats"]["totalRespondents"], 30)
+        self.assertEqual(payload["metadata"]["summaryStats"]["totalRespondents"], 36)
         self.assertEqual(payload["countrySignals"]["Ghana"], {
-            "n": 10,
-            "powerN": 10,
+            "n": 12,
+            "powerN": 12,
             "pct": 50.0,
             "reliablePowerPct": 50.0,
         })
-        self.assertEqual(payload["experts"]["postGrantRiskCount"], 5)
+        self.assertEqual(payload["experts"]["postGrantRiskCount"], 6)
         self.assertTrue(all(
             "percentage" not in item
             for item in payload["experts"]["donorExitDist"]["items"]
@@ -208,8 +208,8 @@ class ProcessKoboSurveysTests(unittest.TestCase):
             payload = build_aggregate(input_dir)
 
         self.assertEqual(payload["status"], "available")
-        self.assertEqual(payload["teachers"]["total"], 10)
-        self.assertEqual(payload["countrySignals"]["Ghana"]["n"], 10)
+        self.assertEqual(payload["teachers"]["total"], 12)
+        self.assertEqual(payload["countrySignals"]["Ghana"]["n"], 12)
 
 
 if __name__ == "__main__":

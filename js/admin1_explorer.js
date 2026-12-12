@@ -29,6 +29,9 @@ const CSS = `
 .a1x{font:14px/1.4 system-ui,sans-serif;color:#1f2933}
 .a1x-controls{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem}
 .a1x-control-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+.a1x-layer-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:8px;background:#e2e8f0;align-self:flex-end}
+.a1x-layer-tab{border:none;background:transparent;color:#475569;font:600 12px/1.2 system-ui,sans-serif;padding:.4rem .7rem;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
+.a1x-layer-tab.active{background:#fff;color:#0f172a;box-shadow:0 1px 2px #0002}
 .a1x-controls label{display:flex;flex-direction:column;font-size:12px;color:#52606d}
 .a1x-controls select,.a1x-controls input{font:inherit;padding:.35rem .5rem;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
 .a1x-month-field{min-width:200px}.a1x-month-value{display:flex;align-items:center;gap:.45rem}.a1x-month-value input{min-width:100px;flex:1}
@@ -46,8 +49,13 @@ const CSS = `
 .a1x-map path.sel{stroke:#0284c7;stroke-width:2.5;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.25))}
 .a1x-schools circle{cursor:pointer;stroke:#fff;stroke-width:1;opacity:.88}
 .a1x-schools circle:hover{stroke:#0f172a;stroke-width:2;opacity:1}
-.a1x-school-callout rect{fill:#111827;fill-opacity:.96;stroke:#e2e8f0;stroke-width:1}
-.a1x-school-callout text{fill:#fff;font-family:system-ui,sans-serif;pointer-events:none}
+.a1x-school-detail{margin-top:.6rem;padding:.65rem .85rem;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.a1x-school-detail-title{font-weight:700;color:#0f172a;font-size:13px}
+.a1x-school-detail-meta{color:#475569;margin-top:2px}
+.a1x-school-detail-metrics{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.45rem}
+.a1x-school-detail-pill{background:#fff;border:1px solid #cbd5e1;border-radius:5px;padding:2px 7px;font-size:11px;color:#1e293b}
+.a1x-school-detail-close{border:none;background:transparent;color:#64748b;cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
+.a1x-school-detail-close:hover{color:#0f172a}
 .a1x-legend{display:flex;gap:2px;align-items:center;margin:.5rem 0;font-size:12px}
 .a1x-legend i{display:inline-block;width:26px;height:10px}
 .a1x-bi{display:grid;grid-template-columns:repeat(3,18px);gap:1px;margin:.5rem 0}.a1x-bi i{width:18px;height:18px}
@@ -77,14 +85,17 @@ export async function mountAdmin1Explorer(el, opts = {}) {
                m2: M[opts.metric2] && opts.metric2 !== opts.metric ? opts.metric2 : null, t: 0, sel: null, data: null,
                since: ["3m", "6m", "12m"].includes(opts.since) ? opts.since : null, showAll: false,
                schoolMode: "off", schoolMetric: "fixed_avg_d_mbps", schools: null, schoolMeta: null,
-               schoolError: null, selectedSchool: null };
+               schoolError: null, selectedSchool: null, controlView: "school" };
   let renderedCountry = null;
   let pendingPeriod = opts.period || null;
 
   const root = d3.select(el).html("").classed("a1x", true);
   const controls = root.append("div").attr("class", "a1x-controls");
-  const primaryControls = controls.append("div").attr("class", "a1x-control-row");
-  const secondaryControls = controls.append("div").attr("class", "a1x-control-row");
+  const topControls = controls.append("div").attr("class", "a1x-control-row");
+  const schoolControls = controls.append("div").attr("class", "a1x-control-row");
+  const regionalControls = controls.append("div").attr("class", "a1x-controls").style("margin-bottom", "0");
+  const primaryControls = regionalControls.append("div").attr("class", "a1x-control-row");
+  const secondaryControls = regionalControls.append("div").attr("class", "a1x-control-row");
   const body = root.append("div").attr("class", "a1x-body");
   const mapBox = body.append("div").attr("class", "a1x-map");
   mapBox.append("p").attr("class", "a1x-map-note")
@@ -96,9 +107,30 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   const foot = side.append("div").attr("class", "a1x-foot");
 
   const field = (row, label, node) => { const l = row.append("label"); l.append("span").text(label); return l.append(node); };
-  const selCountry = field(primaryControls, "Country", "select");
+  const selCountry = field(topControls, "Country", "select");
   selCountry.selectAll("option").data(manifest.countries).join("option")
     .attr("value", (c) => c.iso3).text((c) => c.name);
+  const layerTabs = topControls.append("div").attr("class", "a1x-layer-tabs").style("display", "none");
+  const btnSchoolTab = layerTabs.append("button").attr("type", "button").attr("class", "a1x-layer-tab active").text("School Overlay");
+  const btnRegionalTab = layerTabs.append("button").attr("type", "button").attr("class", "a1x-layer-tab").text("Regional (M-Lab)");
+  if (typeof window.createVizExportButton === "function") {
+    topControls.node().appendChild(
+      window.createVizExportButton(el, {
+        title: "Subnational Connectivity & School Explorer",
+        tooltip: "Download current map & panel view as PNG",
+      })
+    );
+  }
+  const syncControlVisibility = () => {
+    const isSchoolMode = st.schoolMode === "schools";
+    layerTabs.style("display", isSchoolMode ? null : "none");
+    btnSchoolTab.classed("active", st.controlView === "school");
+    btnRegionalTab.classed("active", st.controlView === "regional");
+    schoolControls.style("display", !isSchoolMode || st.controlView === "school" ? null : "none");
+    regionalControls.style("display", !isSchoolMode || st.controlView === "regional" ? null : "none");
+  };
+  btnSchoolTab.on("click", () => { st.controlView = "school"; syncControlVisibility(); });
+  btnRegionalTab.on("click", () => { st.controlView = "regional"; syncControlVisibility(); });
   const metricOptions = (sel, withNone) => {
     if (withNone) sel.append("option").attr("value", "").text("None (single map)");
     const kinds = d3.group(manifest.metrics, (m) => m.kind || "other");
@@ -107,7 +139,7 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   };
   const selM1 = field(primaryControls, "Show", "select"); metricOptions(selM1, false);
   const selM2 = field(primaryControls, "Compare with", "select"); metricOptions(selM2, true);
-  const selSchools = field(primaryControls, "School points", "select");
+  const selSchools = field(schoolControls, "School points", "select");
   selSchools.selectAll("option").data([
     { value: "off", label: "Off" },
     { value: "schools", label: "OSM schools + Ookla proxy" },
@@ -126,7 +158,9 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     { id: "connectivity_status", label: "Connectivity status", unit: "" },
   ];
   const activeSchoolMetrics = () => st.schoolMeta?.source === "osm_ookla_proxy" ? proxySchoolMetrics : legacySchoolMetrics;
-  const selSchoolMetric = field(primaryControls, "Dot color", "select");
+  const selSchoolMetric = field(schoolControls, "Dot color ⓘ", "select");
+  d3.select(selSchoolMetric.node().parentNode)
+    .attr("title", "Colors each OpenStreetMap school dot by the ~600 m Ookla Open Data tile around it: Fixed/Mobile download (High ≥20 Mbps, Moderate 5–<20 Mbps, Low <5 Mbps), latency (ms), or Ookla tile match.");
   selSchoolMetric.selectAll("option").data(proxySchoolMetrics).join("option")
     .attr("value", (d) => d.id).text((d) => d.label);
 
@@ -184,6 +218,7 @@ export async function mountAdmin1Explorer(el, opts = {}) {
 
   function renderSchoolLayer(svg, projection, geo, W, H) {
     svg.selectAll("g.a1x-schools").remove();
+    mapBox.selectAll("div.a1x-school-detail").remove();
     const metricsList = activeSchoolMetrics();
     if (!metricsList.some((m) => m.id === st.schoolMetric)) {
       st.schoolMetric = metricsList[0].id;
@@ -234,37 +269,51 @@ export async function mountAdmin1Explorer(el, opts = {}) {
         return s === "connected" ? "Connected" : s === "notConnected" ? "Not connected" : "Unknown";
       }
       if (metric.id === "ookla_matched") {
-        return row.ookla_matched ? "Matched (~600m tile)" : "No Ookla tile";
+        return row.ookla_matched ? "Matched (~600m tile)" : null;
       }
       const v = schoolMetricValue(row, metric.id);
-      return v == null ? "no Ookla tile" : `${v.toFixed(1)}${metric.unit}`;
+      return v == null ? null : `${v.toFixed(1)}${metric.unit}`;
     };
 
     const marks = svg.append("g").attr("class", "a1x-schools");
     marks.selectAll("circle").data(rows).join("circle")
       .attr("cx", (row) => projection([Number(row.longitude), Number(row.latitude)])[0])
       .attr("cy", (row) => projection([Number(row.longitude), Number(row.latitude)])[1])
-      .attr("r", (row) => row === st.selectedSchool ? 5 : 3.5)
+      .attr("r", (row) => row === st.selectedSchool ? 5.5 : 3.5)
       .attr("fill", colorFor)
       .on("click", (event, row) => { event.stopPropagation(); st.selectedSchool = row; api.select(row.admin1_id); })
       .append("title").text((row) => {
         const prefix = synthetic ? "SYNTHETIC DEMO" : isProxy ? "OSM + OOKLA PROXY" : "GIGA SCHOOL DATA";
-        return `${prefix} · ${row.school_name} · ${row.admin1_boundary} · ${metric.label}: ${formatMetricValue(row)}`;
+        const formatted = formatMetricValue(row);
+        return formatted != null
+          ? `${prefix} · ${row.school_name} · ${row.admin1_boundary} · ${metric.label}: ${formatted}`
+          : `${prefix} · ${row.school_name} · ${row.admin1_boundary}`;
       });
 
     if (st.selectedSchool && rows.includes(st.selectedSchool)) {
       const row = st.selectedSchool;
-      const [px, py] = projection([Number(row.longitude), Number(row.latitude)]);
-      const detail = `${row.admin1_boundary} · ${metric.label}: ${formatMetricValue(row)}`;
-      const boxWidth = 224, boxHeight = 42;
-      const boxX = Math.max(4, Math.min(W - boxWidth - 4, px - boxWidth / 2));
-      const boxY = py - boxHeight - 10 >= 4 ? py - boxHeight - 10 : Math.min(H - boxHeight - 4, py + 12);
-      const shorten = (text, max) => text.length > max ? `${text.slice(0, max - 3)}...` : text;
-      const callout = svg.append("g").attr("class", "a1x-school-callout").style("pointer-events", "none");
-      callout.append("rect").attr("x", boxX).attr("y", boxY).attr("width", boxWidth).attr("height", boxHeight).attr("rx", 5);
-      const text = callout.append("text").attr("x", boxX + 9).attr("font-size", 11);
-      text.append("tspan").attr("x", boxX + 9).attr("y", boxY + 15).text(shorten(row.school_name, 32));
-      text.append("tspan").attr("x", boxX + 9).attr("y", boxY + 31).attr("font-size", 9).text(shorten(detail, 43));
+      const detailBox = mapBox.append("div").attr("class", "a1x-school-detail");
+      const info = detailBox.append("div");
+      info.append("div").attr("class", "a1x-school-detail-title").text(row.school_name || "Unnamed school");
+      info.append("div").attr("class", "a1x-school-detail-meta")
+        .text(`${row.admin1_boundary || "Unknown region"} · ${isProxy ? "OSM + Ookla ~600 m tile proxy" : synthetic ? "Synthetic demo" : "Giga school data"}`);
+      const pills = info.append("div").attr("class", "a1x-school-detail-metrics");
+      let hasAnyMetric = false;
+      for (const m of metricsList) {
+        if (m.id === "ookla_matched" || m.id === "connectivity_status") continue;
+        const mv = schoolMetricValue(row, m.id);
+        if (mv != null) {
+          hasAnyMetric = true;
+          pills.append("span").attr("class", "a1x-school-detail-pill").text(`${m.label}: ${mv.toFixed(1)}${m.unit}`);
+        }
+      }
+      if (!hasAnyMetric) {
+        pills.append("span").attr("class", "a1x-muted")
+          .text(isProxy ? "No Ookla ~600 m speed-test tile recorded at this location." : "No school-level speed metrics recorded.");
+      }
+      detailBox.append("button").attr("type", "button").attr("class", "a1x-school-detail-close")
+        .attr("aria-label", "Close school details").text("×")
+        .on("click", () => { st.selectedSchool = null; renderMap(); });
     }
 
     const schoolLegend = legendBox.append("div").attr("class", "a1x-school-legend");
@@ -484,7 +533,13 @@ export async function mountAdmin1Explorer(el, opts = {}) {
         if (d.label === "Reset map zoom") svg.transition().duration(180).call(zoom.transform, d3.zoomIdentity);
         else svg.transition().duration(180).call(zoom.scaleBy, d.label === "Zoom in" ? 1.5 : 1 / 1.5);
       });
-    const projection = d3.geoMercator().fitSize([W, H], geo);
+    const fitGeo = st.country === "MUS"
+      ? {
+          type: "FeatureCollection",
+          features: geo.features.filter((f) => !["Rodrigues", "St. Brandon", "Agaléga"].includes(f.properties?.shapeName)),
+        }
+      : geo;
+    const projection = d3.geoMercator().fitExtent([[14, 14], [W - 14, H - 14]], fitGeo.features?.length ? fitGeo : geo);
     const path = d3.geoPath(projection);
     const sid = (f) => f.properties.shapeID;
     mapLayer.selectAll("path.r").data(geo.features).join("path").attr("class", (f) => "r" + (sid(f) === st.sel ? " sel" : ""))
@@ -539,6 +594,7 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     selSince.property("value", st.since || "");
     selCountry.property("value", st.country); selM1.property("value", st.m1); selM2.property("value", st.m2 || "");
     selSchools.property("value", st.schoolMode); selSchoolMetric.property("value", st.schoolMetric);
+    syncControlVisibility();
     renderMap();
   }
 
@@ -551,7 +607,8 @@ export async function mountAdmin1Explorer(el, opts = {}) {
     setPeriodLabel: (label) => { const k = st.data.series.periods.indexOf(label); if (k >= 0 && k !== st.t) api.setPeriod(k); },
     setSchoolMode: async (mode = "off") => {
       st.schoolMode = (mode === "schools" || mode === "synthetic") ? "schools" : "off";
-      if (st.schoolMode !== "schools") st.selectedSchool = null;
+      if (st.schoolMode === "schools") st.controlView = "school";
+      else st.selectedSchool = null;
       selSchools.property("value", st.schoolMode);
       await refresh(false);
     },
@@ -565,7 +622,8 @@ export async function mountAdmin1Explorer(el, opts = {}) {
   selSince.on("change", (e) => api.setSince(e.target.value));
   selSchools.on("change", async (e) => {
     st.schoolMode = e.target.value;
-    if (st.schoolMode !== "schools") st.selectedSchool = null;
+    if (st.schoolMode === "schools") st.controlView = "school";
+    else st.selectedSchool = null;
     await refresh(false);
   });
   selSchoolMetric.on("change", (e) => { st.schoolMetric = e.target.value; renderMap(); });

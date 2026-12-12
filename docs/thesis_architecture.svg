@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1160" viewBox="0 0 1900 1160" role="img" aria-labelledby="title description">
+  <title id="title">Education technology evidence platform architecture</title>
+  <desc id="description">A thesis-ready architecture diagram showing evidence sources flowing through Python data processing into published data artifacts and a static browser application, with an isolated synthetic-data demo path.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#64748b"/>
+    </marker>
+    <marker id="demo-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#7754a8"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+      .subtitle { font-size: 18px; fill: #536176; }
+      .stage { font-size: 18px; font-weight: 700; letter-spacing: 1.1px; }
+      .stage-num { font-size: 14px; font-weight: 700; }
+      .card-title { font-size: 18px; font-weight: 650; }
+      .card-sub { font-size: 14px; fill: #5b6678; }
+      .small { font-size: 14px; fill: #5b6678; }
+      .user-title { font-size: 17px; font-weight: 650; }
+      .user-sub { font-size: 14px; fill: #5b6678; }
+      .panel { fill: #ffffff; stroke: #dbe3ec; stroke-width: 1.5; }
+      .source-card { fill: #f1f6ff; stroke: #c9d8f3; stroke-width: 1.3; }
+      .novel-card { fill: #fff3da; stroke: #d39a2e; stroke-width: 2.2; }
+      .process-card { fill: #f1f8f2; stroke: #c9e2cc; stroke-width: 1.3; }
+      .data-card { fill: #fff8eb; stroke: #ead9b5; stroke-width: 1.3; }
+      .app-card { fill: #f6f1ff; stroke: #d9c9f3; stroke-width: 1.3; }
+      .connector { fill: none; stroke: #64748b; stroke-width: 3; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #91a0b3; stroke-width: 2; }
+      .branch-arrow { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+      .demo-connector { fill: none; stroke: #7754a8; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#demo-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1900" height="1160" fill="#ffffff"/>
+  <text class="title" x="48" y="58">Education technology evidence platform</text>
+  <text class="subtitle" x="49" y="91">A reproducible, privacy-aware data pipeline serving a static browser application</text>
+
+  <!-- Stage panels -->
+  <rect class="panel" x="40" y="160" width="290" height="725" rx="18"/>
+  <rect class="panel" x="400" y="160" width="355" height="725" rx="18"/>
+  <rect class="panel" x="825" y="160" width="300" height="725" rx="18"/>
+  <rect class="panel" x="1185" y="160" width="385" height="725" rx="18"/>
+  <rect class="panel" x="1630" y="160" width="210" height="725" rx="18"/>
+
+  <!-- Stage headings -->
+  <circle cx="68" cy="195" r="15" fill="#4263a5"/>
+  <text class="stage-num" x="68" y="200" text-anchor="middle" fill="#ffffff">01</text>
+  <text class="stage" x="93" y="201" fill="#294a83">EVIDENCE INPUTS</text>
+
+  <circle cx="428" cy="195" r="15" fill="#4d8b5a"/>
+  <text class="stage-num" x="428" y="200" text-anchor="middle" fill="#ffffff">02</text>
+  <text class="stage" x="453" y="201" fill="#32633c">PYTHON PIPELINES</text>
+
+  <circle cx="853" cy="195" r="15" fill="#bd8a2c"/>
+  <text class="stage-num" x="853" y="200" text-anchor="middle" fill="#ffffff">03</text>
+  <text class="stage" x="878" y="201" fill="#88611d">PUBLISHED DATA</text>
+
+  <circle cx="1213" cy="195" r="15" fill="#7754a8"/>
+  <text class="stage-num" x="1213" y="200" text-anchor="middle" fill="#ffffff">04</text>
+  <text class="stage" x="1238" y="201" fill="#563982">USER-FACING TOOLS</text>
+
+  <!-- Evidence sources -->
+  <rect class="source-card" x="58" y="225" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="252">Public indicators</text>
+  <text class="card-sub" x="76" y="276">World Bank · UNESCO UIS · ITU</text>
+
+  <rect class="source-card" x="58" y="304" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="331">Learning / household data</text>
+  <text class="card-sub" x="76" y="355">DHS · UNICEF MICS · HLO · SDI</text>
+
+  <rect class="source-card" x="58" y="383" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="410">Finance and projects</text>
+  <text class="card-sub" x="76" y="434">IMF COFOG · IATI · WB projects</text>
+
+  <rect class="source-card" x="58" y="462" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="489">Citizen assessments</text>
+  <text class="card-sub" x="76" y="513">Afrobarometer · Uwezo · SACMEQ</text>
+
+  <rect class="source-card" x="58" y="541" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="568">Connectivity measures</text>
+  <text class="card-sub" x="76" y="592">M-Lab NDT · Ookla</text>
+
+  <rect class="source-card" x="58" y="620" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="647">School connectivity</text>
+  <text class="card-sub" x="76" y="671">UNICEF-ITU Giga</text>
+
+  <rect class="source-card" x="58" y="699" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="726">Geographic reference</text>
+  <text class="card-sub" x="76" y="750">geoBoundaries · Admin-1 crosswalks</text>
+
+  <rect class="novel-card" x="58" y="778" width="254" height="70" rx="11"/>
+  <text class="card-title" x="76" y="805">KoboToolbox</text>
+  <text class="card-sub" x="76" y="829">Teacher · provider · expert forms</text>
+  <rect x="216" y="785" width="82" height="20" rx="10" fill="#d39a2e"/>
+  <text x="257" y="799" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">NOVEL INPUT</text>
+
+  <!-- Build-time processing: normalization branches into derived products, privacy and provenance -->
+  <rect class="process-card" x="420" y="238" width="315" height="82" rx="12"/>
+  <text class="card-title" x="440" y="270">Ingest and validate</text>
+  <text class="card-sub" x="440" y="295">Fetch / import · schema checks</text>
+
+  <path class="branch-arrow" d="M577 320 V363"/>
+  <rect class="process-card" x="420" y="365" width="315" height="88" rx="12"/>
+  <text class="card-title" x="440" y="399">Normalize indicators</text>
+  <text class="card-sub" x="440" y="425">Clean · map · weight / aggregate</text>
+
+  <path class="branch" d="M577 453 V488 H402 V820"/>
+  <path class="branch-arrow" d="M402 548 H420"/>
+  <path class="branch-arrow" d="M402 663 H420"/>
+  <path class="branch-arrow" d="M402 778 H420"/>
+
+  <rect class="process-card" x="420" y="510" width="315" height="78" rx="12"/>
+  <text class="card-title" x="440" y="541">Spatial + temporal build</text>
+  <text class="card-sub" x="440" y="566">Regional joins · series · change</text>
+
+  <rect class="process-card" x="420" y="625" width="315" height="78" rx="12"/>
+  <text class="card-title" x="440" y="656">Privacy safeguards</text>
+  <text class="card-sub" x="440" y="681">Allowlist · de-identify · suppress</text>
+
+  <rect class="process-card" x="420" y="740" width="315" height="78" rx="12"/>
+  <text class="card-title" x="440" y="771">Provenance and caveats</text>
+  <text class="card-sub" x="440" y="796">Data dictionary · source metadata</text>
+
+  <!-- Published artifacts are data bundles; the next stage shows how people use them -->
+  <rect class="data-card" x="845" y="253" width="260" height="100" rx="12"/>
+  <text class="card-title" x="867" y="288">Country indicator tables</text>
+  <text class="card-sub" x="867" y="315">CSV · profiles · time series</text>
+
+  <rect class="data-card" x="845" y="397" width="260" height="100" rx="12"/>
+  <text class="card-title" x="867" y="432">Regional map bundle</text>
+  <text class="card-sub" x="867" y="459">GeoJSON boundaries · Admin-1</text>
+  <text class="card-sub" x="867" y="479">Series · counts · change flags</text>
+
+  <rect class="data-card" x="845" y="541" width="260" height="100" rx="12"/>
+  <text class="card-title" x="867" y="576">Pillar synthesis tables</text>
+  <text class="card-sub" x="867" y="603">Linked indicators · citizen /</text>
+  <text class="card-sub" x="867" y="623">learning evidence</text>
+
+  <rect class="data-card" x="845" y="685" width="260" height="100" rx="12"/>
+  <text class="card-title" x="867" y="720">Survey aggregates</text>
+  <text class="card-sub" x="867" y="747">Privacy-screened JSON / JS</text>
+  <text class="card-sub" x="867" y="767">Metadata · definitions · caveats</text>
+
+  <!-- User-facing delivery: views belong to the dashboard; standalone tools are separate -->
+  <rect class="app-card" x="1205" y="230" width="345" height="96" rx="12"/>
+  <text class="card-title" x="1227" y="267">Interactive dashboard</text>
+  <text class="card-sub" x="1227" y="294">Static browser app · HTML / CSS / JS</text>
+
+  <text x="1207" y="363" font-size="13" font-weight="700" letter-spacing="1" fill="#70539a">DASHBOARD VIEWS</text>
+
+  <rect class="app-card" x="1205" y="382" width="345" height="72" rx="12"/>
+  <text class="card-title" x="1227" y="411">Country indicator views</text>
+  <text class="card-sub" x="1227" y="435">National access · finance · learning</text>
+
+  <rect class="app-card" x="1205" y="466" width="345" height="72" rx="12"/>
+  <text class="card-title" x="1227" y="495">Regional connectivity explorer</text>
+  <text class="card-sub" x="1227" y="519">Map patterns with sample caveats</text>
+
+  <rect class="app-card" x="1205" y="550" width="345" height="72" rx="12"/>
+  <text class="card-title" x="1227" y="579">Six-pillar evidence comparison</text>
+  <text class="card-sub" x="1227" y="603">Public indicators × survey findings</text>
+
+  <rect class="app-card" x="1205" y="634" width="345" height="72" rx="12"/>
+  <text class="card-title" x="1227" y="663">Frontline survey evidence</text>
+  <text class="card-sub" x="1227" y="687">Kobo summaries when releasable</text>
+
+  <rect x="1205" y="752" width="345" height="88" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text class="card-title" x="1227" y="786">Standalone planners / printables</text>
+  <text class="card-sub" x="1227" y="813">Embedded in dashboard + printable packs</text>
+
+  <!-- Users -->
+  <circle cx="1735" cy="261" r="34" fill="#eef1f5"/>
+  <path d="M1723 259a12 12 0 1 1 24 0a12 12 0 0 1-24 0 M1708 291c2-13 12-20 27-20s25 7 27 20" fill="none" stroke="#68737d" stroke-width="3" stroke-linecap="round"/>
+  <text class="stage" x="1735" y="337" text-anchor="middle" fill="#4b5563">AUDIENCE</text>
+  <line x1="1652" y1="365" x2="1818" y2="365" stroke="#e1e6ed"/>
+  <text class="user-title" x="1735" y="410" text-anchor="middle">Researchers</text>
+  <text class="user-title" x="1735" y="454" text-anchor="middle">Policymakers</text>
+  <text class="user-title" x="1735" y="498" text-anchor="middle">Educators</text>
+  <text class="user-sub" x="1735" y="563" text-anchor="middle">Explore evidence,</text>
+  <text class="user-sub" x="1735" y="585" text-anchor="middle">compare contexts,</text>
+  <text class="user-sub" x="1735" y="607" text-anchor="middle">inform decisions.</text>
+
+  <!-- Stage-to-stage flow -->
+  <path class="connector" d="M332 535 H394"/>
+  <path class="connector" d="M757 535 H819"/>
+  <path class="connector" d="M1127 535 H1179"/>
+  <path class="connector" d="M1572 535 H1624"/>
+
+  <!-- Synthetic fixtures follow a separate path and never join the empirical build -->
+  <rect x="40" y="920" width="1800" height="150" rx="18" fill="#fbf9ff" stroke="#d8c8f2" stroke-width="1.5"/>
+  <text x="66" y="951" font-size="14" font-weight="700" letter-spacing="1" fill="#6845a0">DEMO-ONLY PATH</text>
+
+  <rect x="300" y="940" width="330" height="64" rx="11" fill="#ffffff" stroke="#d8c8f2" stroke-width="1.5"/>
+  <text class="card-title" x="320" y="968">Synthetic Kobo fixtures</text>
+  <text class="card-sub" x="320" y="990">Clearly marked test submissions</text>
+
+  <path class="demo-connector" d="M630 972 H780"/>
+
+  <rect x="780" y="940" width="330" height="64" rx="11" fill="#ffffff" stroke="#d8c8f2" stroke-width="1.5"/>
+  <text class="card-title" x="800" y="968">Isolated demo JSON bundle</text>
+  <text class="card-sub" x="800" y="990">Separate from live survey output</text>
+
+  <path class="demo-connector" d="M1110 972 H1260"/>
+
+  <rect x="1260" y="940" width="330" height="64" rx="11" fill="#ffffff" stroke="#d8c8f2" stroke-width="1.5"/>
+  <text class="card-title" x="1280" y="968">Dashboard Demo mode</text>
+  <text class="card-sub" x="1280" y="990">Interface testing only</text>
+
+  <text x="66" y="1040" font-size="15" fill="#5b6678">Synthetic values are not empirical evidence and must not be interpreted or cited as findings.</text>
+
+  <text class="small" x="48" y="1110">Solid arrows show the empirical build and publication flow; dashed arrows show the isolated demo path.</text>
+</svg>

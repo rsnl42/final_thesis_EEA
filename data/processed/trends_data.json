@@ -581,7 +581,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "BDI": {
       "uis": {
@@ -1138,7 +1139,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "BEN": {
       "uis": {
@@ -1839,7 +1841,8 @@
           "year": 2021,
           "value": 14.2
         }
-      }
+      },
+      "ookla": {}
     },
     "BFA": {
       "uis": {
@@ -2635,7 +2638,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "BWA": {
       "uis": {
@@ -3057,7 +3061,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "CAF": {
       "uis": {
@@ -3443,7 +3448,8 @@
           "year": 2018,
           "value": 4.7
         }
-      }
+      },
+      "ookla": {}
     },
     "CIV": {
       "uis": {
@@ -4299,7 +4305,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "CMR": {
       "uis": {
@@ -4987,7 +4994,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "COD": {
       "uis": {
@@ -5499,7 +5507,8 @@
           "year": 2017,
           "value": 8.7
         }
-      }
+      },
+      "ookla": {}
     },
     "COG": {
       "uis": {
@@ -6000,7 +6009,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "COM": {
       "uis": {
@@ -6537,7 +6547,8 @@
           "year": 2022,
           "value": 25.6
         }
-      }
+      },
+      "ookla": {}
     },
     "CPV": {
       "uis": {
@@ -6945,7 +6956,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "DJI": {
       "uis": {
@@ -7303,7 +7315,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "DZA": {
       "uis": {
@@ -7849,7 +7862,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "EGY": {
       "uis": {
@@ -8401,7 +8415,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "ERI": {
       "uis": {
@@ -8577,7 +8592,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "ETH": {
       "uis": {
@@ -9216,7 +9232,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "GAB": {
       "uis": {
@@ -9710,7 +9727,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "GHA": {
       "uis": {
@@ -10479,6 +10497,26 @@
           "year": 2017,
           "value": 21.4
         }
+      },
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 30.51,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 25.84,
+              "median": 15.64,
+              "latency": 56.5
+            },
+            {
+              "y": "2026Q3",
+              "v": 30.51,
+              "median": 21.06,
+              "latency": 36.6
+            }
+          ]
+        }
       }
     },
     "GIN": {
@@ -11226,7 +11264,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "GMB": {
       "uis": {
@@ -11962,7 +12001,8 @@
           "year": 2018,
           "value": 12.4
         }
-      }
+      },
+      "ookla": {}
     },
     "GNB": {
       "uis": {
@@ -12217,7 +12257,8 @@
           "year": 2018,
           "value": 12.5
         }
-      }
+      },
+      "ookla": {}
     },
     "GNQ": {
       "uis": {
@@ -12483,7 +12524,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "KEN": {
       "uis": {
@@ -13255,7 +13297,27 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 70.73,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 46.17,
+              "median": 23.36,
+              "latency": 47.7
+            },
+            {
+              "y": "2026Q3",
+              "v": 70.73,
+              "median": 23.63,
+              "latency": 42.2
+            }
+          ]
+        }
+      }
     },
     "LBR": {
       "uis": {
@@ -13940,7 +14002,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "LSO": {
       "uis": {
@@ -14549,7 +14612,8 @@
           "year": 2018,
           "value": 44.2
         }
-      }
+      },
+      "ookla": {}
     },
     "MAR": {
       "uis": {
@@ -15069,7 +15133,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "MDG": {
       "uis": {
@@ -15854,7 +15919,8 @@
           "year": 2018,
           "value": 23.3
         }
-      }
+      },
+      "ookla": {}
     },
     "MLI": {
       "uis": {
@@ -16673,7 +16739,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "MOZ": {
       "uis": {
@@ -17316,7 +17383,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "MRT": {
       "uis": {
@@ -17810,7 +17878,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "MUS": {
       "uis": {
@@ -18428,7 +18497,27 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 180.52,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 128.9,
+              "median": 63.46,
+              "latency": 22.3
+            },
+            {
+              "y": "2026Q3",
+              "v": 180.52,
+              "median": 120.83,
+              "latency": 28.5
+            }
+          ]
+        }
+      }
     },
     "MWI": {
       "uis": {
@@ -19186,7 +19275,8 @@
           "year": 2019,
           "value": 18.9
         }
-      }
+      },
+      "ookla": {}
     },
     "NAM": {
       "uis": {
@@ -19927,7 +20017,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "NER": {
       "uis": {
@@ -20710,7 +20801,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "NGA": {
       "uis": {
@@ -21438,6 +21530,26 @@
         "ED_FLS_READ": {
           "year": 2021,
           "value": 26.8
+        }
+      },
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 39.34,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 64.72,
+              "median": 20.77,
+              "latency": 55.1
+            },
+            {
+              "y": "2026Q3",
+              "v": 39.34,
+              "median": 19.53,
+              "latency": 56.1
+            }
+          ]
         }
       }
     },
@@ -22514,7 +22626,27 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 32.67,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 33.28,
+              "median": 15.3,
+              "latency": 41.1
+            },
+            {
+              "y": "2026Q3",
+              "v": 32.67,
+              "median": 17.76,
+              "latency": 38.9
+            }
+          ]
+        }
+      }
     },
     "SDN": {
       "uis": {
@@ -22736,7 +22868,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "SEN": {
       "uis": {
@@ -23892,7 +24025,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "SLE": {
       "uis": {
@@ -24668,7 +24802,8 @@
           "year": 2017,
           "value": 16.0
         }
-      }
+      },
+      "ookla": {}
     },
     "SOM": {
       "uis": {
@@ -24914,7 +25049,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "SSD": {
       "uis": {
@@ -25158,7 +25294,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "STP": {
       "uis": {
@@ -25648,7 +25785,8 @@
           "year": 2019,
           "value": 38.4
         }
-      }
+      },
+      "ookla": {}
     },
     "SWZ": {
       "uis": {
@@ -26132,7 +26270,8 @@
           "year": 2021,
           "value": 49.2
         }
-      }
+      },
+      "ookla": {}
     },
     "SYC": {
       "uis": {
@@ -26560,7 +26699,8 @@
         }
       },
       "dhs": {},
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "TCD": {
       "uis": {
@@ -27160,7 +27300,8 @@
           "year": 2019,
           "value": 4.4
         }
-      }
+      },
+      "ookla": {}
     },
     "TGO": {
       "uis": {
@@ -27887,7 +28028,8 @@
           "year": 2017,
           "value": 17.7
         }
-      }
+      },
+      "ookla": {}
     },
     "TUN": {
       "uis": {
@@ -28430,7 +28572,8 @@
           "year": 2023,
           "value": 64.0
         }
-      }
+      },
+      "ookla": {}
     },
     "TZA": {
       "uis": {
@@ -29260,7 +29403,27 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 59.49,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 42.1,
+              "median": 21.75,
+              "latency": 44.5
+            },
+            {
+              "y": "2026Q3",
+              "v": 59.49,
+              "median": 23.38,
+              "latency": 45.9
+            }
+          ]
+        }
+      }
     },
     "UGA": {
       "uis": {
@@ -29941,7 +30104,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "ZAF": {
       "uis": {
@@ -30715,7 +30879,8 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {}
     },
     "ZMB": {
       "uis": {
@@ -31443,7 +31608,27 @@
           ]
         }
       },
-      "unicef": {}
+      "unicef": {},
+      "ookla": {
+        "mobile_dl": {
+          "latest_quarter": "2026Q3",
+          "latest_value": 48.33,
+          "series": [
+            {
+              "y": "2024Q1",
+              "v": 37.53,
+              "median": 18.74,
+              "latency": 63.5
+            },
+            {
+              "y": "2026Q3",
+              "v": 48.33,
+              "median": 22.07,
+              "latency": 50.6
+            }
+          ]
+        }
+      }
     },
     "ZWE": {
       "uis": {
@@ -32213,7 +32398,8 @@
           "year": 2019,
           "value": 44.4
         }
-      }
+      },
+      "ookla": {}
     }
   }
 }

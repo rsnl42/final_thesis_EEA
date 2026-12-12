@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 
-SUPPRESSION_THRESHOLD = 5
+SUPPRESSION_THRESHOLD = 6
 
 COUNTRY_NAMES = {
     "AGO": "Angola", "BEN": "Benin", "BWA": "Botswana",

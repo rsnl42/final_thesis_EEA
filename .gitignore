@@ -35,3 +35,6 @@ PISA/
 
 # node / build artefacts
 node_modules/
+
+# Local scratch / export folder
+temp/

@@ -603,7 +603,7 @@ for iso3, row in profiles.items():
             },
             'classroom': {
                 'title': 'What Happens in the Classroom',
-                'desc': f"Frontline classroom telemetry awaiting Kobo survey instrument publication threshold (N≥5)."
+                'desc': f"Frontline classroom telemetry awaiting Kobo survey instrument publication threshold (N>5)."
             },
             'fiscal': {
                 'title': 'Can the Budget Sustain It?',

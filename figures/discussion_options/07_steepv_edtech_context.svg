@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <rect x="0" y="0" width="1200" height="760" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="48" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#0f172a">STEEP-V Contextual Synthesis: Designing for EdTech Fit in SSA</text>
+  <text x="48" y="72" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Multi-dimensional framing of macro constraints, meso proxies, and micro safeguards informing design interventions</text>
+
+  <!-- Grid: 3 columns x 2 rows -->
+  <!-- Row 1: S, T, E(Econ) -->
+  <!-- S: Social & Linguistic -->
+  <rect x="48" y="102" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="48" y="102" width="352" height="46" rx="14" fill="#0f766e"/>
+  <rect x="48" y="132" width="352" height="16" fill="#0f766e"/>
+  <circle cx="80" cy="125" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="80" y="131" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">S</text>
+  <text x="104" y="131" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Social &amp; Linguistic</text>
+
+  <text x="68" y="176" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Classroom &amp; Citizen Reality</text>
+  <text x="68" y="200" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Multilingual classrooms vs. English/French</text>
+  <text x="78" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">dominance &amp; indigenous NLP drop.</text>
+  <text x="68" y="244" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• High teacher workload (e.g., PTR ~59.5</text>
+  <text x="78" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">in RWA) limits complex tool adoption.</text>
+  <text x="68" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Citizen/learning surveys (Afrobarometer,</text>
+  <text x="78" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">Uwezo) expose urban-rural divides.</text>
+  <rect x="68" y="328" width="312" height="44" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="80" y="347" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">Design Implication:</text>
+  <text x="80" y="363" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#134e4a">Local-language UX &amp; low-prep teacher workflows.</text>
+
+  <!-- T: Technological -->
+  <rect x="424" y="102" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="424" y="102" width="352" height="46" rx="14" fill="#1d4ed8"/>
+  <rect x="424" y="132" width="352" height="16" fill="#1d4ed8"/>
+  <circle cx="456" cy="125" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="456" y="131" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">T</text>
+  <text x="480" y="131" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Technological</text>
+
+  <text x="444" y="176" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Stack &amp; Connectivity Mismatch</text>
+  <text x="444" y="200" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• 70% D2C web/app solutions assume</text>
+  <text x="454" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">continuous bandwidth &amp; smart devices.</text>
+  <text x="444" y="244" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Fixed broadband &lt;3.1/100 (excl. MUS);</text>
+  <text x="454" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">Ookla/M-Lab show wide subnational variance.</text>
+  <text x="444" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• School-level QoS data remain scarce</text>
+  <text x="454" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">(OSM incomplete; area tiles are proxies).</text>
+  <rect x="444" y="328" width="312" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="456" y="347" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">Design Implication:</text>
+  <text x="456" y="363" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e3a8a">Offline-first / 3-tier modular architecture.</text>
+
+  <!-- E: Economic -->
+  <rect x="800" y="102" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="800" y="102" width="352" height="46" rx="14" fill="#b45309"/>
+  <rect x="800" y="132" width="352" height="16" fill="#b45309"/>
+  <circle cx="832" cy="125" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="832" y="131" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">E</text>
+  <text x="856" y="131" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Economic &amp; Fiscal</text>
+
+  <text x="820" y="176" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Cost &amp; Recurrent Cliff</text>
+  <text x="820" y="200" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Donor pilots fund CAPEX/launch, leaving</text>
+  <text x="830" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">OPEX (repairs, licenses) unbudgeted.</text>
+  <text x="820" y="244" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Metered data (~$2/GB) creates ~4–8%</text>
+  <text x="830" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">monthly income burden proxy for teachers.</text>
+  <text x="820" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• 86% of VC/EdTech investment clusters</text>
+  <text x="830" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">in 4 markets, leaving tail donor-reliant.</text>
+  <rect x="820" y="328" width="312" height="44" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="832" y="347" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">Design Implication:</text>
+  <text x="832" y="363" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#78350f">Zero-rated/offline sync &amp; explicit OPEX handover.</text>
+
+  <!-- Row 2: E(Env), P, V -->
+  <!-- E: Environmental / Infrastructure -->
+  <rect x="48" y="414" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="48" y="414" width="352" height="46" rx="14" fill="#15803d"/>
+  <rect x="48" y="444" width="352" height="16" fill="#15803d"/>
+  <circle cx="80" cy="437" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="80" y="443" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">E</text>
+  <text x="104" y="443" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Environmental &amp; Physical</text>
+
+  <text x="68" y="488" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Energy &amp; Hardware Preconditions</text>
+  <text x="68" y="512" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Power precedes connectivity: rural DHS</text>
+  <text x="78" y="530" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">electricity spans 5% (ZMB) to 42% (RWA).</text>
+  <text x="68" y="556" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Off-grid charging &amp; battery degradation</text>
+  <text x="78" y="574" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">create hidden downtime &amp; e-waste risks.</text>
+  <text x="68" y="600" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Regional averages mask Mauritius (100%)</text>
+  <text x="78" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">as a structural outlier vs. rural SSA.</text>
+  <rect x="68" y="640" width="312" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="80" y="659" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Design Implication:</text>
+  <text x="80" y="675" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#14532d">Solar-ready hardware &amp; low-power edge tools.</text>
+
+  <!-- P: Political & Governance -->
+  <rect x="424" y="414" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="424" y="414" width="352" height="46" rx="14" fill="#334155"/>
+  <rect x="424" y="444" width="352" height="16" fill="#334155"/>
+  <circle cx="456" cy="437" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="456" y="443" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">P</text>
+  <text x="480" y="443" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Political &amp; Governance</text>
+
+  <text x="444" y="488" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Decision Power &amp; Data Gaps</text>
+  <text x="444" y="512" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Power asymmetry: ministries &amp; donors</text>
+  <text x="454" y="530" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">decide; teachers/SMCs lack formal voice.</text>
+  <text x="444" y="556" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Official data gaps: uneven/stale IMF</text>
+  <text x="454" y="574" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">COFOG &amp; missing school-level metrics.</text>
+  <text x="444" y="600" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Policy transfer risk: importing OECD</text>
+  <text x="454" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">device-austerity narratives to scarcity.</text>
+  <rect x="444" y="640" width="312" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="456" y="659" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Design Implication:</text>
+  <text x="456" y="675" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">Participatory SMC/teacher screening &amp; DPGs.</text>
+
+  <!-- V: Values & Ethics -->
+  <rect x="800" y="414" width="352" height="288" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="800" y="414" width="352" height="46" rx="14" fill="#7c3aed"/>
+  <rect x="800" y="444" width="352" height="16" fill="#7c3aed"/>
+  <circle cx="832" cy="437" r="14" fill="#ffffff" opacity="0.22"/>
+  <text x="832" y="443" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">V</text>
+  <text x="856" y="443" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Values, Ethics &amp; Legal</text>
+
+  <text x="820" y="488" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Safeguards &amp; Epistemic Justice</text>
+  <text x="820" y="512" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Anti-extractivism: avoid uncompensated</text>
+  <text x="830" y="530" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">teacher labor or external-only data capture.</text>
+  <text x="820" y="556" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Child &amp; respondent privacy: alignment</text>
+  <text x="830" y="574" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">with Kenya DPA &amp; South Africa POPIA.</text>
+  <text x="820" y="600" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">• Transparent boundaries: clearly separate</text>
+  <text x="830" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155">empirical data from proxies &amp; prototypes.</text>
+  <rect x="820" y="640" width="312" height="44" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="832" y="659" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">Design Implication:</text>
+  <text x="832" y="675" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#4c1d95">Privacy-by-design &amp; non-extractive co-design.</text>
+
+  <!-- Footer -->
+  <text x="48" y="738" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">STEEP-V (Social, Technological, Economic, Environmental, Political, Values) synthesis of thesis findings across Macro, Meso, and Micro scales.</text>
+</svg>

@@ -1,0 +1,81 @@
+name: Quarterly Ookla Open Data Fetch
+
+on:
+  schedule:
+    # Runs at 06:00 UTC on the 1st of Jan, Apr, Jul, Oct (quarterly)
+    - cron: '0 6 1 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Target year (leave blank for latest completed quarter)'
+        required: false
+        default: ''
+        type: string
+      quarter:
+        description: 'Target quarter 1-4 (leave blank for latest completed quarter)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-ookla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pandas pyarrow s3fs shapely requests
+
+      - name: Fetch Ookla Mobile & Fixed Tiles for Focus Countries
+        run: |
+          YR="${{ github.event.inputs.year }}"
+          QTR="${{ github.event.inputs.quarter }}"
+          if [ -z "$YR" ] || [ -z "$QTR" ]; then
+            read -r YR QTR <<< $(python -c "
+          import datetime
+          today = datetime.date.today()
+          q = (today.month - 1) // 3 + 1
+          # Fetch the previous completed quarter
+          if q == 1:
+              print(today.year - 1, 4)
+          else:
+              print(today.year, q - 1)
+          ")
+          fi
+          echo "Fetching Ookla tiles for ${YR} Q${QTR}..."
+          for ISO in KEN RWA TZA GHA NGA ZMB MUS; do
+            for KIND in mobile fixed; do
+              python scripts/fetch_connectivity_data.py ookla \
+                --country "$ISO" \
+                --type "$KIND" \
+                --year "$YR" \
+                --quarter "$QTR" \
+                --out data/processed/connectivity || echo "Skipped ${ISO} ${KIND} ${YR}Q${QTR}"
+            done
+          done
+
+      - name: Rebuild Trends Bundle
+        run: |
+          python scripts/build_trends_bundle.py
+
+      - name: Commit Updated Ookla & Trends Data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Ookla Sync Bot"
+          git add data/processed/connectivity/ data/processed/trends_data.js data/processed/trends_data.json
+          if git diff --staged --quiet; then
+            echo "No new Ookla quarter data — already up to date."
+          else
+            git commit -m "data(ookla): quarterly Ookla open data update — $(date -u '+%Y-%m-%d') [skip ci]"
+            git push
+          fi

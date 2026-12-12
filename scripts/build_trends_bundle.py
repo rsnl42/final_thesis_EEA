@@ -94,18 +94,65 @@ def build_unicef_fls(fls_path: Path) -> dict:
     return out
 
 
+def build_ookla_trends(conn_dir: Path) -> dict:
+    """Return {ISO3: {mobile_dl: {latest_quarter, latest_value, series: [{y, v, median, latency}]}}}."""
+    import re
+    out = {}
+    if not conn_dir.exists():
+        return out
+    pattern = re.compile(r"^ookla_country_([A-Z]{3})_mobile_(\d{4}Q[1-4])\.csv$")
+    by_iso = {}
+    for p in sorted(conn_dir.glob("ookla_country_*_mobile_*.csv")):
+        m = pattern.match(p.name)
+        if not m:
+            continue
+        iso3, qtr = m.group(1), m.group(2)
+        try:
+            df = pd.read_csv(p)
+        except Exception:
+            continue
+        if df.empty:
+            continue
+        row = df.iloc[0]
+        dl = row.get("download_mbps_testweighted")
+        if pd.isna(dl):
+            continue
+        med = row.get("download_mbps_median_tile")
+        lat = row.get("latency_ms_testweighted")
+        by_iso.setdefault(iso3, {})[qtr] = {
+            "y": qtr,
+            "v": round(float(dl), 2),
+            "median": round(float(med), 2) if pd.notna(med) else None,
+            "latency": round(float(lat), 1) if pd.notna(lat) else None,
+        }
+    for iso3, qmap in by_iso.items():
+        series = [qmap[q] for q in sorted(qmap)]
+        if not series:
+            continue
+        out[iso3] = {
+            "mobile_dl": {
+                "latest_quarter": series[-1]["y"],
+                "latest_value": series[-1]["v"],
+                "series": series,
+            }
+        }
+    return out
+
+
 def main():
     uis = build_uis_trends(Path("data/uis/uis_timeseries.csv"))
     dhs = build_dhs_trends(Path("data/dhs/dhs_access_long.csv"))
     unicef = build_unicef_fls(Path("data/unicef/unicef_EDUCATION_FLS_ssa.csv"))
+    ookla = build_ookla_trends(Path("data/processed/connectivity"))
 
-    all_iso = sorted(set(uis) | set(dhs) | set(unicef))
+    all_iso = sorted(set(uis) | set(dhs) | set(unicef) | set(ookla))
     countries = {}
     for iso in all_iso:
         countries[iso] = {
             "uis": uis.get(iso, {}),
             "dhs": dhs.get(iso, {}),
             "unicef": unicef.get(iso, {}),
+            "ookla": ookla.get(iso, {}),
         }
 
     out_json = Path("data/processed/trends_data.json")

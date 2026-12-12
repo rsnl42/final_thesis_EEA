@@ -1,79 +1,100 @@
 flowchart LR
-  subgraph SOURCES["Evidence sources"]
-    OFFICIAL["WB WDI · UNESCO UIS · ITU"]
-    FINANCE["IMF COFOG · IATI · World Bank projects"]
-    CITIZEN["Afrobarometer · Uwezo"]
-    NETWORK["M-Lab NDT · Ookla"]
-    BOUNDARY["geoBoundaries · regional crosswalks"]
-    KOBO["KoboToolbox submissions"]
-    DEMO["Synthetic/demo fixtures"]
+  subgraph SOURCES["Evidence and reference inputs"]
+    OFFICIAL["Public indicators<br/>World Bank · UNESCO UIS · ITU"]
+    LEARNING["Learning / household data<br/>DHS · UNICEF MICS · HLO · SDI"]
+    FINANCE["Finance and projects<br/>IMF COFOG · IATI · World Bank projects"]
+    SURVEYS["Citizen assessments<br/>Afrobarometer · Uwezo · SACMEQ"]
+    CONNECTIVITY["Connectivity measures<br/>M-Lab NDT · Ookla"]
+    GIGA["School connectivity<br/>UNICEF-ITU Giga"]
+    GEO["Geographic reference<br/>geoBoundaries · Admin-1 crosswalks"]
+    KOBO["KoboToolbox submissions<br/>Teacher · provider · expert"]
   end
 
-  subgraph PIPELINES["Build-time data engineering · Python"]
-    INGEST["Fetch / import pipelines"]
-    NORMALIZE["Clean, map indicators, weight/aggregate"]
-    SPATIAL["Join regions, build time series and change metrics"]
-    PRIVACY["Allowlist, de-identify, suppress small groups"]
-    PROVENANCE["Data dictionary, source metadata, caveats"]
+  subgraph BUILD["Python data build and synthesis"]
+    INGEST["Ingest and validate"]
+    NORMALIZE["Normalize indicators<br/>Clean · map · weight / aggregate"]
+    SPATIAL["Spatial / temporal analysis<br/>Regional joins · series · change"]
+    PRIVACY["Privacy safeguards<br/>Allowlist · de-identify · suppress"]
+    PROVENANCE["Track sources, definitions<br/>and caveats"]
   end
 
-  subgraph DATA["Versioned data products"]
-    TABULAR["Processed CSV / JSON / JS datasets"]
-    GEO["Static GeoJSON boundaries"]
-    SERIES["Regional series, sample counts, change markers"]
-    ISOLATED["Demo data kept separate and labelled"]
+  subgraph PRODUCTS["Published data artifacts"]
+    PROFILES["Country indicator tables<br/>CSV · profiles · time series"]
+    REGIONAL["Regional map bundle<br/>GeoJSON boundaries · Admin-1 series"]
+    PILLARS["Pillar synthesis tables<br/>Linked indicators · citizen / learning evidence"]
+    KOBO_SUM["Survey aggregates<br/>Privacy-screened JSON / JS"]
+    METADATA["Build metadata<br/>Manifests · sources · definitions · caveats"]
   end
 
-  subgraph APP["Browser application · static web platform"]
-    UI["index.html · CSS · JavaScript modules"]
-    STATE["Shared URL state / deep links"]
-    VIEWS["Macro lens · national indicators and finance"]
-    MAP["Meso lens · regional connectivity explorer"]
-    TOOLS["Micro lens · survey evidence and decision tools"]
-    STATIC["Standalone printable / offline tools"]
+  subgraph DELIVERY["User-facing tools"]
+    subgraph DASHBOARD["Interactive browser dashboard"]
+      WEB["Static app · HTML / CSS / JS"]
+      COUNTRY["Country indicators"]
+      MAP["Regional connectivity explorer"]
+      TRIANGULATION["Six-pillar evidence comparison"]
+      FRONTLINE["Frontline survey evidence"]
+      DEMO_MODE["Explicit Demo mode"]
+      WEB --> COUNTRY
+      WEB --> MAP
+      WEB --> TRIANGULATION
+      WEB --> FRONTLINE
+      WEB --> DEMO_MODE
+    end
+    PRINTABLE["Standalone planners / printables<br/>Embedded in dashboard + printable packs"]
   end
 
-  USERS["Researchers · policymakers · educators"]
+  USERS["Researchers<br/>Policymakers<br/>Educators"]
+  DEMO["Synthetic Kobo fixtures<br/>Interface testing only · not empirical evidence"]
+  DEMO_BUILD["Isolated demo pipeline"]
+  DEMO_OUT["Separate demo JSON bundle"]
 
   OFFICIAL --> INGEST
+  LEARNING --> INGEST
   FINANCE --> INGEST
-  CITIZEN --> INGEST
-  NETWORK --> INGEST
-  BOUNDARY --> SPATIAL
+  SURVEYS --> INGEST
+  CONNECTIVITY --> INGEST
+  GEO --> SPATIAL
+  GIGA --> SPATIAL
   KOBO --> PRIVACY
   INGEST --> NORMALIZE
   NORMALIZE --> SPATIAL
   NORMALIZE --> PRIVACY
   NORMALIZE --> PROVENANCE
-  SPATIAL --> TABULAR
-  SPATIAL --> GEO
-  SPATIAL --> SERIES
-  PRIVACY --> TABULAR
-  DEMO -. "preview/testing only" .-> ISOLATED
+  NORMALIZE --> PROFILES
+  NORMALIZE --> PILLARS
+  NORMALIZE --> METADATA
+  SPATIAL --> REGIONAL
+  PRIVACY --> KOBO_SUM
+  PROVENANCE -.-> PROFILES
+  PROVENANCE -.-> REGIONAL
+  PROVENANCE -.-> PILLARS
+  PROVENANCE -.-> KOBO_SUM
+  PROVENANCE -.-> METADATA
 
-  TABULAR --> UI
-  GEO --> MAP
-  SERIES --> MAP
-  UI --> STATE
-  STATE --> VIEWS
-  STATE --> MAP
-  STATE --> TOOLS
-  TABULAR --> VIEWS
-  TABULAR --> TOOLS
-  ISOLATED -. "explicit demo mode" .-> TOOLS
-  UI --> STATIC
-  VIEWS --> USERS
+  PROFILES --> COUNTRY
+  REGIONAL --> MAP
+  PILLARS --> TRIANGULATION
+  KOBO_SUM --> FRONTLINE
+  COUNTRY --> USERS
   MAP --> USERS
-  TOOLS --> USERS
-  STATIC --> USERS
+  TRIANGULATION --> USERS
+  FRONTLINE --> USERS
+  DEMO -.-> DEMO_BUILD
+  DEMO_BUILD -.-> DEMO_OUT
+  DEMO_OUT -.-> DEMO_MODE
+  PRINTABLE --> USERS
 
   classDef source fill:#eef4ff,stroke:#4263a5,color:#172b4d;
+  classDef novel fill:#fff3da,stroke:#d39a2e,stroke-width:3px,color:#4a3510;
   classDef process fill:#f1f8f2,stroke:#4d8b5a,color:#183d22;
-  classDef data fill:#fff7e8,stroke:#bd8a2c,color:#4a3510;
+  classDef product fill:#fff7e8,stroke:#bd8a2c,color:#4a3510;
   classDef app fill:#f5efff,stroke:#7754a8,color:#302047;
   classDef user fill:#f1f3f5,stroke:#68737d,color:#20262c;
-  class OFFICIAL,FINANCE,CITIZEN,NETWORK,BOUNDARY,KOBO,DEMO source;
+  classDef note fill:#fbf9ff,stroke:#d8c8f2,color:#4b3b64;
+  class OFFICIAL,LEARNING,FINANCE,SURVEYS,CONNECTIVITY,GIGA,GEO source;
+  class KOBO novel;
   class INGEST,NORMALIZE,SPATIAL,PRIVACY,PROVENANCE process;
-  class TABULAR,GEO,SERIES,ISOLATED data;
-  class UI,STATE,VIEWS,MAP,TOOLS,STATIC app;
+  class PROFILES,REGIONAL,PILLARS,KOBO_SUM,METADATA product;
+  class WEB,COUNTRY,MAP,TRIANGULATION,FRONTLINE,DEMO_MODE,PRINTABLE app;
   class USERS user;
+  class DEMO,DEMO_BUILD,DEMO_OUT note;

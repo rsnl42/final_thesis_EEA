@@ -32,7 +32,7 @@ DEMO_DIR = REPO / "data" / "demo" / "kobo"
 PROC_DIR = REPO / "data" / "processed"
 INDEX_HTML = REPO / "index.html"
 
-SUPPRESSION = 5
+SUPPRESSION = 6
 
 # ── Option label maps ─────────────────────────────────────────────────────────
 ELEC_LABELS = {

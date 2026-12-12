@@ -2,8 +2,8 @@
   "schemaVersion": "2.1",
   "mode": "demo",
   "status": "ok",
-  "generatedAt": "2026-11-29T09:00:51.855843+00:00",
-  "suppressionThreshold": 5,
+  "generatedAt": "2026-12-12T21:45:20.934702+00:00",
+  "suppressionThreshold": 6,
   "metadata": {
     "studyTitle": "Sub-Saharan Africa EdTech Landscape Review (Synthetic Demo \u00b7 N=800)",
     "totalRespondents": 800,
@@ -14,7 +14,7 @@
       "totalExperts": 80,
       "countriesRepresented": 46
     },
-    "lastUpdated": "2026-11-29T09:00:51.855843+00:00"
+    "lastUpdated": "2026-12-12T21:45:20.934702+00:00"
   },
   "teachers": {
     "total": 600,
