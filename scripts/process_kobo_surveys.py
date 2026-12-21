@@ -330,6 +330,98 @@ def _country_signals(records):
     return signals
 
 
+def _record_country(record, instrument):
+    if instrument == "provider":
+        code = (_value(record, "A2_hq_country") or _value(record, "A1_country")).upper()
+    elif instrument == "expert":
+        code = (_value(record, "A1_country") or _value(record, "A1_system")).upper()
+    else:
+        code = _value(record, "A1_country").upper()
+    name = COUNTRY_NAMES.get(code)
+    return (code, name) if name else (None, None)
+
+
+def _compute_handset_pct(provider_device):
+    if provider_device["suppressed"] or provider_device["n"] is None:
+        return None
+    mobile_items = [
+        item for item in provider_device["items"]
+        if item["name"] in ("Basic phone", "Low-cost smartphone")
+    ]
+    return round(
+        sum(item["count"] for item in mobile_items) * 100 / provider_device["n"], 1
+    )
+
+
+def _build_stream_aggregates(teachers, providers, experts):
+    teacher_internet = _single_choice(teachers, "B7_internet", "internet")
+    teacher_workload = _single_choice(teachers, "D3_workload_effect", "workload")
+    teacher_power = _grouped_electricity(teachers)
+    provider_offline = _single_choice(providers, "C2_offline", "offline")
+    provider_device = _single_choice(providers, "C3_min_device", "device")
+    provider_payment = _single_choice(providers, "C4_data_payer", "data_payer")
+    provider_evidence = _multi_select(providers, "G1_evidence", "evidence")
+    expert_driver = _single_choice(experts, "B2_decision_drivers_1", "decision_driver", False)
+    expert_exit = _single_choice(experts, "B3_after_pilots", "post_pilot", False)
+    expert_constraints = _single_choice(experts, "F1_constraints_1", "constraint", False)
+
+    provider_phone_pct = _compute_handset_pct(provider_device)
+    expert_risk_count = _count_for_codes(
+        expert_exit,
+        {"Stops", "Continues in reduced form"},
+    )
+    if expert_exit["n"] is None or expert_exit["n"] < SUPPRESSION_THRESHOLD:
+        expert_risk_count = None
+
+    return {
+        "teachers": {
+            "total": _published_sample_size(len(teachers)),
+            "elecByLocation": teacher_power,
+            "internetDist": teacher_internet,
+            "workloadDist": teacher_workload,
+            "quotes": [],
+        },
+        "providers": {
+            "total": _published_sample_size(len(providers)),
+            "offlineDist": provider_offline,
+            "deviceDist": provider_device,
+            "handsetPercentage": provider_phone_pct,
+            "dataPaymentDist": provider_payment,
+            "evidenceDist": provider_evidence,
+        },
+        "experts": {
+            "total": _published_sample_size(len(experts)),
+            "decisionDriverDist": expert_driver,
+            "donorExitDist": expert_exit,
+            "systemConstraintDist": expert_constraints,
+            "postGrantRiskCount": expert_risk_count,
+        },
+    }
+
+
+def _build_by_country(teachers, providers, experts):
+    grouped = defaultdict(lambda: {"iso": None, "teacher": [], "provider": [], "expert": []})
+    for instrument, stream in (("teacher", teachers), ("provider", providers), ("expert", experts)):
+        for record in stream:
+            code, name = _record_country(record, instrument)
+            if not name:
+                continue
+            bucket = grouped[name]
+            bucket["iso"] = code
+            bucket[instrument].append(record)
+
+    result = {}
+    for name in sorted(grouped):
+        bucket = grouped[name]
+        blocks = _build_stream_aggregates(bucket["teacher"], bucket["provider"], bucket["expert"])
+        result[name] = {
+            "iso": bucket["iso"],
+            "country": name,
+            **blocks,
+        }
+    return result
+
+
 def _count_for_codes(distribution, names):
     if distribution["suppressed"]:
         return None
@@ -394,16 +486,8 @@ def build_aggregate(input_dir, generated_at=None):
     providers = records["provider"]
     experts = records["expert"]
 
-    teacher_internet = _single_choice(teachers, "B7_internet", "internet")
-    teacher_workload = _single_choice(teachers, "D3_workload_effect", "workload")
-    teacher_power = _grouped_electricity(teachers)
-    provider_offline = _single_choice(providers, "C2_offline", "offline")
-    provider_device = _single_choice(providers, "C3_min_device", "device")
-    provider_payment = _single_choice(providers, "C4_data_payer", "data_payer")
-    provider_evidence = _multi_select(providers, "G1_evidence", "evidence")
-    expert_driver = _single_choice(experts, "B2_decision_drivers_1", "decision_driver", False)
-    expert_exit = _single_choice(experts, "B3_after_pilots", "post_pilot", False)
-    expert_constraints = _single_choice(experts, "F1_constraints_1", "constraint", False)
+    streams = _build_stream_aggregates(teachers, providers, experts)
+    by_country = _build_by_country(teachers, providers, experts)
 
     total_primary = len(teachers) + len(providers) + len(experts)
     has_small_stream = any(
@@ -415,25 +499,9 @@ def build_aggregate(input_dir, generated_at=None):
         else "insufficient" if total_primary < SUPPRESSION_THRESHOLD
         else "available"
     )
-    mobile_items = [
-        item for item in provider_device["items"]
-        if item["name"] in ("Basic phone", "Low-cost smartphone")
-    ]
-    provider_phone_pct = None
-    if not provider_device["suppressed"] and provider_device["n"] is not None:
-        provider_phone_pct = round(
-            sum(item["count"] for item in mobile_items) * 100 / provider_device["n"], 1
-        )
-
-    expert_risk_count = _count_for_codes(
-        expert_exit,
-        {"Stops", "Continues in reduced form"},
-    )
-    if expert_exit["n"] is None or expert_exit["n"] < SUPPRESSION_THRESHOLD:
-        expert_risk_count = None
 
     payload = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "mode": "real",
         "status": status,
         "generatedAt": generated_at or datetime.now(timezone.utc).isoformat(),
@@ -445,31 +513,11 @@ def build_aggregate(input_dir, generated_at=None):
                 "totalTeachers": _published_sample_size(len(teachers)),
                 "totalProviders": _published_sample_size(len(providers)),
                 "totalExperts": _published_sample_size(len(experts)),
-                "countriesRepresented": len(_country_signals(teachers)),
+                "countriesRepresented": len(by_country) or len(_country_signals(teachers)),
             },
         },
-        "teachers": {
-            "total": _published_sample_size(len(teachers)),
-            "elecByLocation": teacher_power,
-            "internetDist": teacher_internet,
-            "workloadDist": teacher_workload,
-            "quotes": [],
-        },
-        "providers": {
-            "total": _published_sample_size(len(providers)),
-            "offlineDist": provider_offline,
-            "deviceDist": provider_device,
-            "handsetPercentage": provider_phone_pct,
-            "dataPaymentDist": provider_payment,
-            "evidenceDist": provider_evidence,
-        },
-        "experts": {
-            "total": _published_sample_size(len(experts)),
-            "decisionDriverDist": expert_driver,
-            "donorExitDist": expert_exit,
-            "systemConstraintDist": expert_constraints,
-            "postGrantRiskCount": expert_risk_count,
-        },
+        **streams,
+        "byCountry": by_country,
         "countrySignals": _country_signals(teachers),
         "followup": {
             "includedInPublicOutput": False,

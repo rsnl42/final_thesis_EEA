@@ -117,7 +117,8 @@ The web observatory (`index.html`) is structured into **three primary view canva
      - *Connectivity status*: Binary status (green = *Connected*, red = *Unconnected*).
      - *Power source*: Visualizes grid, solar, generator, or unpowered schools.
   4. **Interactive Telemetry:** Click directly on any school dot to trigger an interactive pop-up card displaying the school ID, coordinates, measured speed, power type, and Admin-1 province.
-* **Deep Linking:** You can deep-link directly into any country and school layer via URL parameters (e.g., `index.html?country=KEN&metric=download&schools=synthetic`).
+* **Deep Linking:** You can share exact views (country, comparison country, lens, segment, and systemic sub-tab) via URL parameters — e.g. `?country=RWA&compare=ZMB&lens=4&segment=national&section=pilot-tab` (as well as `?country=KEN&metric=download&schools=synthetic` for map layers).
+* **In-Panel PNG Exports:** Click any `⬇️` button on charts, tables, heatmaps, or maps to download a titled, timestamped PNG with provenance metadata (`js/viz_export.js`). Twemoji icons are rendered as native Unicode emojis during export to avoid nested SVG-in-`foreignObject` browser restrictions.
 
 #### 2. Macro-Fiscal Observatory & "Digital Recurrent Cliff" (Quad-Lens)
 * **Location:** Canvas 1 (Systemic Policy) → Subtab: *"Pilot & Macro-Fiscal Deep-Dives"* → Select **"Lens 4: Macro-Fiscal & External Aid Reality"**.
@@ -129,7 +130,7 @@ The web observatory (`index.html`) is structured into **three primary view canva
 #### 3. Interactive 7-Country Discrepancy Heatmap & Triangulation Hub
 * **Location:** Canvas 1 (Systemic Policy) → Scroll to the *"Interactive Discrepancy Heatmap"* section.
 * **Interactivity:**
-  - Toggle between **Afrobarometer Round 9** (2021–2023) and **Round 10** (2024–2025) panels to observe longitudinal shifts in citizen dissatisfaction.
+  - Toggle between **Afrobarometer Round 9** (2021–2023) and **Round 10** (2024–2026) panels to observe longitudinal shifts in citizen dissatisfaction.
   - Hover over cells to compare top-down macro metrics (World Bank/UIS) against frontline citizen reality.
   - Inspect Pillar 5 linguistic exclusion and commercial AI token tax benchmarks.
 
@@ -154,7 +155,7 @@ The web observatory (`index.html`) is structured into **three primary view canva
 #### 7. KoboToolbox Field Survey Evidence Hub
 * **Location:** Canvas 2 (Classroom Reality) → Select **"Tool 4: Community Evidence & Field Surveys"**.
 * **Mode Switching:**
-  - **Live Field Aggregates (`Real Data`):** Loads de-identified, allowlist-only field survey returns (`data/processed/survey_dashboard_live.json`) with automated small-group suppression ($N < 5$).
+  - **Live Field Aggregates (`Real Data`):** Loads de-identified, allowlist-only field survey returns (`data/processed/survey_dashboard_live.json`) with automated small-group suppression ($N < 6$, i.e. $N > 5$ publication threshold).
   - **Calibrated Demo Prior (`Demo Mode`):** Loads the statistically grounded simulation prior ($N = 800$) for demonstration and conference presentations.
 
 #### 8. Standalone Mobile & Printable Toolkits
@@ -209,7 +210,7 @@ python3 -m http.server 8000
 # Navigate to http://localhost:8000/
 ```
 
-### 3. Running the Automated Test Suite (54 Tests)
+### 3. Running the Automated Test Suite (77 Tests)
 ```bash
 # Run root decision logic, macro-fiscal, and compiler tests
 python3 -m pytest tests/ -v
@@ -238,6 +239,17 @@ python3 scripts/build_giga_layer.py
 # Process Kobo survey submissions in safe demo mode (synthetic fixture)
 python3 scripts/fetch_kobo_submissions.py --demo
 python3 scripts/process_kobo_surveys.py --input-dir data/demo/kobo --output data/processed/survey_dashboard_demo.json
+```
+
+### Automated GitHub Actions Pipelines
+The repository runs 7 scheduled/manual workflows under `.github/workflows/`:
+- `monthly_mlab_fetch.yml` — M-Lab Admin-1 QoS refresh
+- `quarterly_dhs_fetch.yml` — DHS household indicator refresh
+- `quarterly_imf_cofog_fetch.yml` — IMF GFS COFOG fiscal expenditure refresh
+- `quarterly_ookla_fetch.yml` — Ookla Open Data (~600 m tile) connectivity refresh
+- `quarterly_uis_fetch.yml` — UNESCO UIS school infrastructure & PTR refresh
+- `verify_dpg_links.yml` — Automated health check of Digital Public Goods URLs
+- `weekly_kobo_fetch.yml` — Safe KoboToolbox live aggregation (`N > 5` suppression threshold)
 ```
 
 </details>

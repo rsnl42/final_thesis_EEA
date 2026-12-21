@@ -8,11 +8,18 @@ __pycache__/
 .env.*
 !.env.example
 *.key
+*.pem
+*.p12
+*.pfx
+*.secret
+.pytest_cache/
 
 # Do not add future raw Kobo exports or live intermediate workbooks.
 data/raw/kobo/
 data/raw/SSA_Survey_Responses_Live.xlsx
 data/processed/survey_dashboard_live.json
+data/demo/kobo/live_test/
+data/schools/cache/
 
 # AoA survey source docs — Kobo links already distributed to end-users; keep locally for pipeline only
 AoA survey/

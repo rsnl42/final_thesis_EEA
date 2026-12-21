@@ -1,0 +1,153 @@
+{
+  "updated": "2026-12-21T10:37:15.288289+00:00",
+  "source": "s3://ookla-open-data/parquet/performance/",
+  "start": "2024Q1",
+  "end": "2026Q4",
+  "n_school_quadkeys": 37432,
+  "quarters": [
+    {
+      "kind": "fixed",
+      "quarter": "2024Q1",
+      "rows": 2643,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2024Q1",
+      "rows": 2764,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2024Q2",
+      "rows": 2599,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2024Q2",
+      "rows": 2996,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2024Q3",
+      "rows": 2818,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2024Q3",
+      "rows": 3356,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2024Q4",
+      "rows": 2786,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2024Q4",
+      "rows": 3261,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2025Q1",
+      "rows": 2824,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2025Q1",
+      "rows": 3185,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2025Q2",
+      "rows": 3025,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2025Q2",
+      "rows": 3244,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2025Q3",
+      "rows": 3307,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2025Q3",
+      "rows": 3909,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2025Q4",
+      "rows": 3402,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2025Q4",
+      "rows": 4076,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2026Q1",
+      "rows": 3670,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2026Q1",
+      "rows": 4210,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2026Q2",
+      "rows": 4026,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2026Q2",
+      "rows": 4642,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2026Q3",
+      "rows": 4407,
+      "status": "fetched"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2026Q3",
+      "rows": 5106,
+      "status": "fetched"
+    },
+    {
+      "kind": "fixed",
+      "quarter": "2026Q4",
+      "rows": 0,
+      "status": "unavailable"
+    },
+    {
+      "kind": "mobile",
+      "quarter": "2026Q4",
+      "rows": 0,
+      "status": "unavailable"
+    }
+  ]
+}

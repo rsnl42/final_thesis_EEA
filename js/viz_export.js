@@ -84,22 +84,33 @@
 
   const STYLE_PROPS = [
     'display', 'position', 'box-sizing', 'width', 'height', 'min-width', 'max-width',
-    'margin', 'padding', 'border', 'border-radius', 'background-color', 'background-image',
-    'color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
-    'letter-spacing', 'text-align', 'text-transform', 'white-space', 'word-break',
+    'margin', 'padding', 'border-top', 'border-right', 'border-bottom', 'border-left',
+    'border-radius', 'background-color', 'background-image', 'box-shadow',
+    'color', 'font-family', 'font-size', 'font-weight', 'font-style', 'font-variant-numeric',
+    'line-height', 'letter-spacing', 'text-align', 'text-transform', 'text-decoration',
+    'white-space', 'word-break', 'overflow-wrap',
     'flex', 'flex-direction', 'flex-wrap', 'align-items', 'justify-content', 'gap',
     'grid-template-columns', 'grid-column', 'vertical-align', 'opacity', 'overflow',
-    'border-collapse', 'table-layout', 'fill', 'stroke', 'stroke-width', 'stroke-dasharray'
+    'border-collapse', 'table-layout', 'fill', 'fill-opacity', 'stroke', 'stroke-opacity',
+    'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin'
   ];
+
+  const SKIP_VALUES = new Set(['none', 'normal', 'auto', 'static', 'visible', 'rgba(0, 0, 0, 0)', '0px', '0px none rgb(0, 0, 0)']);
 
   function inlineComputedStyles(srcNode, dstNode) {
     if (srcNode.nodeType !== 1 || dstNode.nodeType !== 1) return;
+    const isSvg = srcNode.namespaceURI === 'http://www.w3.org/2000/svg';
     const cs = window.getComputedStyle(srcNode);
     let styleStr = '';
     for (let i = 0; i < STYLE_PROPS.length; i++) {
       const prop = STYLE_PROPS[i];
+      if (isSvg && (prop.startsWith('border') || prop.startsWith('flex') || prop.startsWith('grid') || prop === 'background-color' || prop === 'background-image' || prop === 'padding' || prop === 'margin')) {
+        continue;
+      }
       const val = cs.getPropertyValue(prop);
-      if (val) styleStr += `${prop}:${val};`;
+      if (!val || SKIP_VALUES.has(val)) continue;
+      if (prop === 'background-image' && val.includes('url(') && !val.includes('gradient')) continue;
+      styleStr += `${prop}:${val};`;
     }
     if (styleStr) {
       dstNode.setAttribute('style', styleStr + (dstNode.getAttribute('style') || ''));
@@ -178,20 +189,29 @@
       el.style.maxWidth = 'none';
     });
 
-    // Inline external <img> (e.g. flagcdn) as CORS-safe data URIs; fallback to flag emoji if offline
+    // Inline external <img> (e.g. flagcdn PNGs) as CORS-safe data URIs.
+    // Convert twemoji SVG <img> elements back to native Unicode emoji text to avoid
+    // nested data:image/svg+xml inside <foreignObject> (which fails rasterization in Chrome/Safari).
     const imgs = Array.from(clone.querySelectorAll('img'));
     await Promise.all(imgs.map(async (img) => {
       const src = img.getAttribute('src') || '';
-      if (!src || src.startsWith('data:')) return;
+      const alt = (img.getAttribute('alt') || '').trim();
+      if (img.classList.contains('emoji') || /twemoji/i.test(src)) {
+        const span = document.createElement('span');
+        span.textContent = alt || '';
+        span.style.cssText = 'font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1em;';
+        img.replaceWith(span);
+        return;
+      }
+      if (!src || src.startsWith('data:image/png') || src.startsWith('data:image/jpeg') || src.startsWith('data:image/webp')) return;
       try {
         const url = new URL(src, window.location.href);
         if (url.origin !== window.location.origin) {
           const dataUri = await fetchAsDataUri(url.href);
-          if (dataUri) {
+          if (dataUri && !dataUri.startsWith('data:image/svg')) {
             img.setAttribute('src', dataUri);
             return;
           }
-          const alt = (img.getAttribute('alt') || '').trim();
           const m = url.pathname.match(/\/([a-z]{2})\.png$/i);
           const emoji = iso2ToFlagEmoji(m ? m[1] : (alt.length === 2 ? alt : ''));
           const span = document.createElement('span');
@@ -220,8 +240,10 @@
     a.download = filename;
     document.body.appendChild(a);
     a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 1500);
   }
 
   function escapeXml(str) {
@@ -391,7 +413,7 @@
 
       const wrapperDiv = document.createElement('div');
       wrapperDiv.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
-      wrapperDiv.style.cssText = `font-family:Inter,system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;width:${totalW}px;padding:${pad}px;box-sizing:border-box;`;
+      wrapperDiv.style.cssText = `font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;width:${totalW}px;padding:${pad}px;box-sizing:border-box;`;
       wrapperDiv.innerHTML = `
         <div style="border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
           <div style="min-width:0;">
