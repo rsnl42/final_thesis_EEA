@@ -882,6 +882,21 @@ def main(argv: list[str] | None = None) -> int:
         target_countries, imf_processed, iati_processed, context_processed, uis_context
     )
 
+    iati_audit_path = args.iati_tx.parent / "iati_audit.json"
+    iati_cleaned = len(iati_tx_rows)
+    iati_raw = None
+    if iati_audit_path.exists():
+        try:
+            with open(iati_audit_path, "r", encoding="utf-8") as af:
+                audit_obj = json.load(af)
+            iati_cleaned = audit_obj.get("rows_transactions", iati_cleaned)
+            iati_raw = audit_obj.get("raw_records_count") or audit_obj.get("total_found_api")
+        except Exception as exc:
+            logger.warning(f"Could not read {iati_audit_path}: {exc}")
+    dataset["metadata"]["iati_cleaned_transactions"] = iati_cleaned
+    if iati_raw is not None:
+        dataset["metadata"]["iati_raw_records"] = iati_raw
+
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out_json, "w", encoding="utf-8") as f:
         json.dump(dataset, f, indent=2)

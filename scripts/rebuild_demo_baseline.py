@@ -380,14 +380,17 @@ for iso, t_list in country_teachers.items():
     # Also add by country name for JS lookup
     signals[COUNTRY_NAMES.get(iso, iso)] = signals[iso]
 
-# SSA Benchmark (_BENCHMARK)
+# SSA Benchmark (_BENCHMARK) — pooled respondent totals across all teachers/rural teachers
+_total_rural_outage = sum(signals[iso].get("rural_outage_count", 0) for iso in COUNTRY_NAMES if iso in signals)
+_total_rural_n = sum(signals[iso].get("rural_n", 0) for iso in COUNTRY_NAMES if iso in signals)
+_total_personal_data = sum(signals[iso].get("personal_data_count", 0) for iso in COUNTRY_NAMES if iso in signals)
 signals["_BENCHMARK"] = {
-    "rural_outage_pct":   round(sum(signals[iso].get("rural_outage_pct",0) for iso in COUNTRY_NAMES if iso in signals) / max(len([iso for iso in COUNTRY_NAMES if iso in signals]),1), 1),
-    "rural_outage_count": sum(signals[iso].get("rural_outage_count",0) for iso in COUNTRY_NAMES if iso in signals),
-    "rural_n":            sum(signals[iso].get("rural_n",0) for iso in COUNTRY_NAMES if iso in signals),
-    "personal_data_pct":  round(sum(signals[iso].get("personal_data_pct",0) for iso in COUNTRY_NAMES if iso in signals) / max(len([iso for iso in COUNTRY_NAMES if iso in signals]),1), 1),
-    "personal_data_count":sum(signals[iso].get("personal_data_count",0) for iso in COUNTRY_NAMES if iso in signals),
-    "teachers_n":         T,
+    "rural_outage_pct":    round(pct(_total_rural_outage, _total_rural_n), 1),
+    "rural_outage_count":  _total_rural_outage,
+    "rural_n":             _total_rural_n,
+    "personal_data_pct":   round(pct(_total_personal_data, T), 1),
+    "personal_data_count": _total_personal_data,
+    "teachers_n":          T,
     "phone_pct":          round(pct(device_counter.get("basic_phone",0)+device_counter.get("low_cost_smartphone",0), P), 1),
     "offline_pct":        round(pct(offline_counter.get("fully_offline",0), P), 1),
     "providers_n":        P,

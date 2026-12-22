@@ -3,7 +3,7 @@ from collections import Counter
 
 import pandas as pd
 
-from make_synthetic_giga import FIELD_MAP as F
+from scripts.make_synthetic_giga import FIELD_MAP as F
 from scripts.build_giga_layer import clean_points, load_recent_measurements, load_regions, regional_layers
 
 

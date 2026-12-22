@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nigeria (NGA) · Dec 2021 Pre-Hindsight Snapshot — EdTech Policy Observatory</title>
+  <link rel="stylesheet" href="./dist/output.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
+    .font-serif { font-family: 'Merriweather', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .badge-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- Top Navigation Bar (Matches index.html) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md">Ω</div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight block leading-tight">EdTech Policy Observatory</span>
+          <span class="text-xs text-slate-500 font-medium hidden sm:block">Nigeria (NGA) · Pre-Hindsight Market-Research Snapshot</span>
+        </div>
+      </div>
+
+      <!-- Simple As-Of View Toggle + Back Link -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center p-1 rounded-xl bg-slate-100 border border-slate-300 shadow-inner">
+          <button onclick="setSnapshotMode('2021')" id="btn-mode-2021" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm bg-slate-900 text-white cursor-pointer">
+            🕒 Dec 2021 View (Pre-Hindsight)
+          </button>
+          <button onclick="setSnapshotMode('current')" id="btn-mode-current" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+            📊 Current View (2024–2026)
+          </button>
+        </div>
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shrink-0">
+          ← Back to Main Observatory
+        </a>
+        <button onclick="document.getElementById('lag-banner').classList.toggle('hidden')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-500 hover:text-slate-800 cursor-pointer shrink-0" title="Toggle data cutoff notes">
+          ⓘ Cutoff
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Publication Lag Context Strip (Hidden by default) -->
+    <div id="lag-banner" class="hidden mb-6 p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+
+    <!-- Country Detail Panel (Exact index.html structure) -->
+    <div id="country-detail-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-8 transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h3 class="text-2xl font-bold text-slate-900 font-serif flex items-center gap-2">
+              <img src="https://flagcdn.com/w40/ng.png" class="w-6 h-4.5 object-cover rounded shadow-xs" alt="NG">
+              <span>Nigeria (NGA)</span>
+            </h3>
+            <span id="profile-badge" class="badge-pill"></span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          As-Of Cutoff: <strong id="cutoff-label" class="text-slate-700"></strong>
+        </div>
+      </div>
+
+      <!-- 3-Pillar Discrepancy Metrics Grid (Exact 3-card x 3-KPI layout from index.html) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 py-6 border-b border-slate-100">
+        <!-- Pillar 2: Infrastructure -->
+        <div id="kpi-card-1" class="rounded-xl p-5 border-2 border-rose-500 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 2: Infrastructure</span>
+            <span id="p2-tag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200"></span>
+          </div>
+          <div class="text-lg font-bold text-slate-900 mb-1">Connectivity &amp; Power Gap</div>
+          <p id="p2-desc" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
+          <div class="pt-3 border-t border-slate-200/60 grid grid-cols-3 text-center gap-2">
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Internet</div>
+              <span id="val-net" class="text-xs font-bold text-slate-900 block mt-0.5"></span>
+              <span id="sub-net" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-net" class="bg-blue-600 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">⚡ Rural Power</div>
+              <span id="val-elec" class="text-xs font-bold text-rose-700 block mt-0.5"></span>
+              <span id="sub-elec" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-elec" class="bg-rose-500 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Fixed BB (/100)</div>
+              <span id="val-bb" class="text-xs font-bold text-rose-700 block mt-0.5"></span>
+              <span id="sub-bb" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-bb" class="bg-rose-500 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Cost Sustainability -->
+        <div id="kpi-card-2" class="rounded-xl p-5 border-2 border-rose-500 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 3: Cost Sustainability</span>
+            <span id="p3-tag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200"></span>
+          </div>
+          <div class="text-lg font-bold text-slate-900 mb-1">Economic &amp; Fiscal Gap</div>
+          <p id="p3-desc" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
+          <div class="pt-3 border-t border-slate-200/60 grid grid-cols-3 text-center gap-2">
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">GDP pc (PPP)</div>
+              <span id="val-gdp" class="text-xs font-bold text-slate-900 block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-gdp" class="bg-indigo-600 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Edu Budget (%)</div>
+              <span id="val-edbudget" class="text-xs font-bold text-rose-700 block mt-0.5"></span>
+              <span id="sub-edbudget" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-edbudget" class="bg-rose-500 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Mobile / 100</div>
+              <span id="val-mobsub" class="text-xs font-bold text-emerald-700 block mt-0.5"></span>
+              <span id="sub-mobsub" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-mobsub" class="bg-emerald-600 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 1/4/6: Learning & Capacity -->
+        <div id="kpi-card-3" class="rounded-xl p-5 border-2 border-amber-500 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pillar 4 &amp; 6: Capacity &amp; Learning</span>
+            <span id="p6-tag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200"></span>
+          </div>
+          <div class="text-lg font-bold text-slate-900 mb-1">Classroom &amp; Learning Baseline</div>
+          <p id="p6-desc" class="text-xs text-slate-600 leading-relaxed mb-4"></p>
+          <div class="pt-3 border-t border-slate-200/60 grid grid-cols-3 text-center gap-2">
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Primary PTR</div>
+              <span id="val-ptr" class="text-xs font-bold text-slate-900 block mt-0.5"></span>
+              <span id="sub-ptr" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-ptr" class="bg-blue-600 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium">Trained Tch</div>
+              <span id="val-trained" class="text-xs font-bold text-slate-900 block mt-0.5"></span>
+              <span id="sub-trained" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-trained" class="bg-amber-500 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-500 font-medium" id="lbl-learn">HLO Score</div>
+              <span id="val-learn" class="text-xs font-bold text-slate-900 block mt-0.5"></span>
+              <span id="sub-learn" class="text-[9px] font-semibold block mt-0.5"></span>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1 overflow-hidden">
+                <div id="bar-learn" class="bg-amber-500 h-full rounded-full transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Perspective 4-Lens Deep Dive (Matches index.html) -->
+      <div class="mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="badge-pill bg-blue-50 text-blue-800 border border-blue-200">Multi-Perspective 4-Dimension View</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif mt-2">
+              Nigeria Ecosystem: Pre-Hindsight Market Research vs. Reality
+            </h3>
+          </div>
+        </div>
+
+        <!-- 4-Lens Segment Switcher -->
+        <div class="mb-6 p-1.5 bg-slate-100 rounded-xl border border-slate-200 flex flex-wrap items-center gap-1.5">
+          <button onclick="setLens(1)" id="btn-lens-1" class="flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs transition cursor-pointer">
+            <div class="font-extrabold text-slate-900">Lens 1: Learning Reality</div>
+            <div class="text-[10px] text-slate-500 font-normal">HLO / LAYS gap vs. UIS reading proficiency</div>
+          </button>
+          <button onclick="setLens(2)" id="btn-lens-2" class="flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs transition cursor-pointer">
+            <div class="font-extrabold text-slate-800">Lens 2: Infrastructure &amp; Power Reality</div>
+            <div class="text-[10px] text-slate-500 font-normal">WDI connectivity, rural grid &amp; school data gaps</div>
+          </button>
+          <button onclick="setLens(3)" id="btn-lens-3" class="flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs transition cursor-pointer">
+            <div class="font-extrabold text-slate-800">Lens 3: Household Hardware Baseline</div>
+            <div class="text-[10px] text-slate-500 font-normal">DHS Urban vs. Rural phone, power, radio &amp; TV</div>
+          </button>
+          <button onclick="setLens(4)" id="btn-lens-4" class="flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs transition cursor-pointer">
+            <div class="font-extrabold text-slate-800">Lens 4: Macro-Fiscal &amp; External Aid</div>
+            <div class="text-[10px] text-slate-500 font-normal">Domestic budget shrink vs. 2020 donor surge</div>
+          </button>
+        </div>
+
+        <!-- Active Lens Content Container -->
+        <div id="lens-container" class="bg-slate-50/70 rounded-2xl border border-slate-200 p-5 sm:p-6"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 100% Real Official Data from Repo CSVs/JSONs
+    const YEARS_ALL = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+    const WDI = {
+      elecTotal: { 2015: 52.5, 2016: 59.3, 2017: 54.4, 2018: 56.5, 2019: 55.4, 2020: 55.4, 2021: 59.5, 2022: 60.5, 2023: 61.2, 2024: 62.5 },
+      elecUrban: { 2015: 81.5, 2016: 86.0, 2017: 86.8, 2018: 81.7, 2019: 83.9, 2020: 83.9, 2021: 89.2, 2022: 89.0, 2023: 85.0, 2024: 85.5 },
+      elecRural: { 2015: 25.9, 2016: 34.0, 2017: 22.6, 2018: 31.0, 2019: 25.5, 2020: 24.6, 2021: 26.3, 2022: 27.0, 2023: 32.9, 2024: 23.5 },
+      netUsers:  { 2015: 22.51, 2016: 24.14, 2017: 25.88, 2018: 27.74, 2019: 29.74, 2020: 31.89, 2021: 35.51, 2022: 39.15, 2023: 40.06, 2024: 41.21 },
+      mobileSub: { 2015: 79.10, 2016: 78.97, 2017: 72.37, 2018: 84.28, 2019: 88.12, 2020: 95.44, 2021: 89.29, 2022: 99.59, 2023: 98.48, 2024: 70.76 },
+      broadband: { 2015: 0.01, 2016: 0.06, 2017: 0.06, 2018: 0.04, 2019: 0.04, 2020: 0.03, 2021: 0.03, 2022: 0.04, 2023: 0.05, 2024: 0.08 },
+      eduBudget: { 2015: 9.26, 2016: 6.65, 2017: 6.12, 2018: 5.94, 2019: 5.85, 2020: 5.13, 2021: 5.14, 2022: 4.30, 2023: 3.65, 2024: 2.98 },
+      eduGdp:    { 2015: 0.44, 2016: 0.39, 2017: 0.40, 2018: 0.42, 2019: 0.36, 2020: 0.36, 2021: 0.38, 2022: 0.35, 2023: 0.32 },
+      gdpPpp:    { 2020: 7415, 2024: 9100 }
+    };
+    const UIS_PTR = { 2015: 48.6, 2016: 56.5, 2017: 51.1, 2018: 30.5, 2019: 28.0, 2020: 36.5, 2021: 33.3 };
+    const IATI_EDU = {
+      2017: { comm: 668.08, disb: 48.15 }, 2018: { comm: 73.43, disb: 116.30 },
+      2019: { comm: 74.24, disb: 93.60 }, 2020: { comm: 981.83, disb: 110.11 },
+      2021: { comm: 44.46, disb: 233.43 }, 2022: { comm: 227.60, disb: 392.06 },
+      2023: { comm: 838.26, disb: 416.98 }, 2024: { comm: 136.98, disb: 259.46 }
+    };
+    const DHS = [
+      { year: 2003, id: 'NG2003DHS', mobT: null, mobU: null, mobR: null, elecT: 52.2, elecU: 84.9, elecR: 33.8, radT: 72.8, tvT: 31.0 },
+      { year: 2008, id: 'NG2008DHS', mobT: 49.7, mobU: 76.1, mobR: 35.1, elecT: 50.3, elecU: 84.8, elecR: 31.4, radT: 74.4, tvT: 39.3 },
+      { year: 2010, id: 'NG2010MIS', mobT: 59.7, mobU: 80.0, mobR: 51.3, elecT: 48.0, elecU: 79.8, elecR: 34.9, radT: 68.7, tvT: 40.0 },
+      { year: 2013, id: 'NG2013DHS', mobT: 75.1, mobU: 88.6, mobR: 64.8, elecT: 55.6, elecU: 83.6, elecR: 34.4, radT: 68.3, tvT: 47.6 },
+      { year: 2015, id: 'NG2015MIS', mobT: 78.5, mobU: 90.2, mobR: 70.8, elecT: 52.2, elecU: 81.5, elecR: 32.8, radT: 61.0, tvT: 46.9 },
+      { year: 2018, id: 'NG2018DHS', mobT: 87.9, mobU: 94.5, mobR: 82.1, elecT: 59.4, elecU: 82.7, elecR: 38.9, radT: 60.6, tvT: 49.1 },
+      { year: 2021, id: 'NG2021MIS', mobT: 82.3, mobU: 88.8, mobR: 79.1, elecT: 48.9, elecU: 75.6, elecR: 35.6, radT: 43.7, tvT: 41.5 },
+      { year: 2024, id: 'NG2024DHS', mobT: 90.1, mobU: 95.1, mobR: 85.1, elecT: 55.2, elecU: 79.8, elecR: 29.9, radT: 46.4, tvT: 42.5 },
+      { year: 2025, id: 'NG2025DHS', mobT: 90.7, mobU: 95.1, mobR: 86.0, elecT: 54.6, elecU: 76.6, elecR: 31.6, radT: 41.7, tvT: 41.7 }
+    ];
+
+    let _mode = '2021';
+    let _lens = 2;
+
+    function svgChart(labels, seriesList, yMax, unit, cutoffIndex = null) {
+      const W = 540, H = 175, padL = 38, padR = 14, padT = 14, padB = 24;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const x = i => padL + (labels.length <= 1 ? pW / 2 : (i / (labels.length - 1)) * pW);
+      const y = v => padT + pH - (Math.min(yMax, Math.max(0, v)) / yMax) * pH;
+      let out = '';
+      [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+        const val = f * yMax, yy = y(val);
+        out += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+        out += `<text x="${padL - 5}" y="${yy + 3}" text-anchor="end" font-size="9" fill="#64748b">${Math.round(val)}${unit}</text>`;
+      });
+      if (cutoffIndex != null && cutoffIndex < labels.length - 1) {
+        const cx = (x(cutoffIndex) + x(cutoffIndex + 1)) / 2;
+        out += `<rect x="${cx}" y="${padT}" width="${W - padR - cx}" height="${pH}" fill="#f1f5f9" opacity="0.65"/>`;
+        out += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + pH}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+        out += `<text x="${cx + 4}" y="${padT + 9}" font-size="8" font-weight="700" fill="#64748b">Post-2021 →</text>`;
+      }
+      labels.forEach((l, i) => {
+        out += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#64748b">${l}</text>`;
+      });
+      seriesList.forEach(s => {
+        const pts = s.vals.map((v, i) => v == null ? null : { i, x: x(i), y: y(v), v, lbl: labels[i] }).filter(Boolean);
+        if (!pts.length) return;
+        if (cutoffIndex != null) {
+          const pre = pts.filter(p => p.i <= cutoffIndex);
+          const post = pts.filter(p => p.i >= cutoffIndex);
+          if (pre.length) {
+            out += `<path d="${pre.map((p, idx) => `${idx ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.3" stroke-linecap="round"/>`;
+          }
+          if (post.length > 1) {
+            out += `<path d="${post.map((p, idx) => `${idx ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.45" stroke-linecap="round"/>`;
+          }
+        } else {
+          out += `<path d="${pts.map((p, idx) => `${idx ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linecap="round"/>`;
+        }
+        pts.forEach((p, idx) => {
+          const isPost = cutoffIndex != null && p.i > cutoffIndex;
+          out += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${idx === pts.length - 1 ? 3.2 : 2.2}" fill="${s.color}" opacity="${isPost ? 0.45 : 1}"><title>${s.name} (${p.lbl}): ${p.v}${unit}</title></circle>`;
+        });
+      });
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">${out}</svg>`;
+    }
+
+    function setSnapshotMode(mode) {
+      _mode = mode;
+      const is21 = mode === '2021';
+      document.getElementById('btn-mode-2021').className = `px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${is21 ? 'font-bold shadow-sm bg-slate-900 text-white' : 'font-semibold text-slate-600 hover:text-slate-900'}`;
+      document.getElementById('btn-mode-current').className = `px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${!is21 ? 'font-bold shadow-sm bg-slate-900 text-white' : 'font-semibold text-slate-600 hover:text-slate-900'}`;
+
+      const lag = document.getElementById('lag-banner');
+      const wasHidden = lag.classList.contains('hidden');
+      lag.className = `${wasHidden ? 'hidden ' : ''}mb-6 p-3.5 rounded-xl border text-xs leading-relaxed ${is21 ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-blue-50 border-blue-200 text-blue-950'}`;
+      lag.innerHTML = is21
+        ? '<strong>Dec 2021 Cutoff (Pre-Hindsight):</strong> Shows only historical trends published by late 2021 — WDI &amp; UIS through <strong>2020</strong> (1–2 yr lag), DHS through <strong>NG2018DHS</strong> (published 2019; NG2021MIS was still in the field Oct–Dec 2021), World Bank HLO <strong>2020</strong>, and IATI / WB Projects through <strong>2020</strong>.'
+        : '<strong>Current Observatory View (2024–2026):</strong> Full post-2021 series including WDI <strong>2024</strong>, DHS <strong>NG2025DHS</strong>, UIS <strong>READ.PRIMARY 2025</strong>, and IATI <strong>2024</strong>.';
+
+      document.getElementById('cutoff-label').textContent = is21 ? 'December 2021 (1–2 yr reporting lag)' : '2024–2026 Latest';
+      const pb = document.getElementById('profile-badge');
+      pb.className = `badge-pill ${is21 ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}`;
+      pb.textContent = is21 ? 'Dec 2021 Pre-Hindsight Baseline' : 'Current Reality (Severe Discrepancy)';
+
+      // Update 3-Pillar Top Cards
+      document.getElementById('p2-tag').textContent = is21 ? '2020 WDI Cutoff' : '2024 WDI';
+      document.getElementById('p2-desc').textContent = is21
+        ? 'Internet climbed to 31.9% (2020), but fixed broadband was 0.03/100 and rural electricity fell to 24.6%.'
+        : 'Internet reached 41.2% (2024), while fixed broadband stayed 0.08/100 and rural electricity dropped to 23.5%.';
+      const setSub = (id, text, tone) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const cls = tone === 'red' ? 'text-rose-700 bg-rose-50 px-1 rounded'
+                  : tone === 'amber' ? 'text-amber-700 bg-amber-50 px-1 rounded'
+                  : tone === 'green' ? 'text-emerald-700 bg-emerald-50 px-1 rounded'
+                  : 'text-slate-400';
+        el.className = `text-[9px] font-mono font-semibold inline-block mt-0.5 ${cls}`;
+        el.textContent = text;
+      };
+
+      document.getElementById('val-net').textContent = is21 ? '31.9% (2020)' : '41.2% (2024)';
+      setSub('sub-net', is21 ? '↳ 41.2% by 2024 (slowed)' : '', 'amber');
+      document.getElementById('bar-net').style.width = is21 ? '31.9%' : '41.2%';
+      document.getElementById('val-elec').textContent = is21 ? '24.6% (2020)' : '23.5% (2024)';
+      setSub('sub-elec', is21 ? '↳ 23.5% by 2024 (−1.1 pp)' : '', 'red');
+      document.getElementById('bar-elec').style.width = is21 ? '24.6%' : '23.5%';
+      document.getElementById('val-bb').textContent = is21 ? '0.03' : '0.08';
+      setSub('sub-bb', is21 ? '↳ 0.08 by 2024 (flat)' : '', 'amber');
+      document.getElementById('bar-bb').style.width = is21 ? '2%' : '3%';
+
+      document.getElementById('p3-tag').textContent = is21 ? '2020 Fiscal Red Flag' : '2024 Fiscal Deficit';
+      document.getElementById('p3-desc').textContent = is21
+        ? 'Mobile subs surged to 95.4/100 (2020), but federal education budget was already shrinking (9.26% in 2015 → 5.13% in 2020).'
+        : 'Federal education allocation fell further to 2.98% of government budget (0.23% of GDP), leaving EdTech dependent on private/donor spend.';
+      document.getElementById('val-gdp').textContent = is21 ? '$7,415 (2020)' : '$9,100 (2024)';
+      document.getElementById('bar-gdp').style.width = is21 ? '37%' : '45%';
+      document.getElementById('val-edbudget').textContent = is21 ? '5.13% (2020)' : '2.98% (2024)';
+      setSub('sub-edbudget', is21 ? '↳ 2.98% by 2024 (−2.15 pp)' : '', 'red');
+      document.getElementById('bar-edbudget').style.width = is21 ? '25.6%' : '14.9%';
+      document.getElementById('val-mobsub').textContent = is21 ? '95.4 (2020)' : '70.8 (2024)';
+      setSub('sub-mobsub', is21 ? '↳ 70.8 by 2024 (−24.6)' : '', 'red');
+      document.getElementById('bar-mobsub').style.width = is21 ? '95.4%' : '70.8%';
+
+      document.getElementById('p6-tag').textContent = is21 ? '2020 HCI / UIS' : '2025 UIS';
+      document.getElementById('p6-desc').textContent = is21
+        ? 'HLO (2020) was 309/625 with 5.15 learning-loss years. UIS school ICT/power data was completely unreported.'
+        : 'UIS READ.PRIMARY (2025) shows only 13.5% reading proficiency (86.5% non-proficient) at end of primary.';
+      document.getElementById('val-ptr').textContent = is21 ? '36.5:1 (2020)' : '33.3:1 (2021)';
+      setSub('sub-ptr', is21 ? '↳ 33.3:1 by 2021 (latest)' : 'Latest UIS year', 'green');
+      document.getElementById('bar-ptr').style.width = is21 ? '61%' : '55%';
+      document.getElementById('val-trained').textContent = '62.2% (2018)';
+      setSub('sub-trained', 'No newer UIS/WDI yr', 'amber');
+      document.getElementById('bar-trained').style.width = '62.2%';
+      document.getElementById('lbl-learn').textContent = is21 ? 'HLO Score' : 'Non-Proficient';
+      document.getElementById('val-learn').textContent = is21 ? '309 / 625' : '86.5% (2025)';
+      setSub('sub-learn', is21 ? 'No newer HCI wave (2020)' : 'UIS READ.PRIMARY 2025', is21 ? 'amber' : 'red');
+      document.getElementById('bar-learn').style.width = is21 ? '49.4%' : '86.5%';
+
+      renderLens();
+    }
+
+    function setLens(n) {
+      _lens = n;
+      renderLens();
+    }
+
+    function renderLens() {
+      const is21 = _mode === '2021';
+      [1, 2, 3, 4].forEach(n => {
+        const b = document.getElementById('btn-lens-' + n);
+        b.className = n === _lens
+          ? 'flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs font-bold transition shadow-sm bg-white text-slate-900 border border-slate-300 ring-1 ring-slate-900/10 cursor-pointer'
+          : 'flex-1 min-w-[200px] text-left p-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition border border-transparent hover:bg-slate-200/50 cursor-pointer';
+      });
+
+      const el = document.getElementById('lens-container');
+      const yrs = is21 ? YEARS_ALL.filter(y => y <= 2020) : YEARS_ALL;
+      const dhsRows = is21 ? DHS.filter(d => d.year <= 2018) : DHS;
+      const latestDhs = dhsRows[dhsRows.length - 1];
+
+      if (_lens === 1) {
+        el.innerHTML = `
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-slate-600">Source: World Bank HCI (2020)${is21 ? '' : ' · UNESCO UIS READ.PRIMARY (2025)'}</span>
+              <h4 class="text-lg font-bold text-slate-900 font-serif mt-0.5">Educational Efficiency &amp; Foundational Learning</h4>
+            </div>
+            <span class="badge-pill bg-blue-100 text-blue-900 border border-blue-200">${is21 ? 'Available in Dec 2021' : 'Updated 2025'}</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 mb-4">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-slate-700">Expected Schooling vs. Learning-Adjusted Years of Schooling (LAYS, 2020)</span>
+              <span class="font-mono text-rose-700">5.15 Years Lost</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center gap-3">
+                <span class="w-32 text-slate-500">Expected Schooling</span>
+                <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-600 h-full rounded-full" style="width:${(10.19/14)*100}%"></div></div>
+                <span class="font-mono font-bold text-blue-800 w-16 text-right">10.19 yrs</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-32 text-slate-500">Actual Learning (LAYS)</span>
+                <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${(5.04/14)*100}%"></div></div>
+                <span class="font-mono font-bold text-emerald-800 w-16 text-right">5.04 yrs</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-3 flex justify-between">
+              <span>HLO Standardized Test Score (2020): <strong class="text-slate-900">309.02</strong> / 625 (Min benchmark = 300)</span>
+              <span class="font-mono">World Bank Human Capital Index</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Primary Completion (UIS CR.1)</div>
+              <div class="text-2xl font-black text-slate-900 my-1">${is21 ? '70.6%' : '77.4%'}</div>
+              <span class="badge-pill bg-slate-100 text-slate-700">${is21 ? '2018 Latest in 2021' : '2024 Latest'}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Rural vs Urban Completion</div>
+              <div class="text-2xl font-black text-amber-700 my-1">${is21 ? '56.9% vs 87.5%' : '70.2% vs 88.8%'}</div>
+              <span class="badge-pill bg-amber-100 text-amber-800">${is21 ? '30.6 pp gap (2018)' : '18.6 pp gap (2024)'}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">End-of-Primary Non-Proficiency</div>
+              <div class="text-2xl font-black ${is21 ? 'text-slate-400' : 'text-rose-700'} my-1">${is21 ? 'Unreported' : '86.5%'}</div>
+              <span class="badge-pill ${is21 ? 'bg-slate-100 text-slate-600' : 'bg-rose-100 text-rose-800'}">${is21 ? 'UIS READ.PRIMARY absent in 2021' : 'UIS READ.PRIMARY 2025 (13.5% prof.)'}</span>
+            </div>
+          </div>`;
+      } else if (_lens === 2) {
+        el.innerHTML = `
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-slate-600">Source: World Bank WDI (${yrs[0]}–${yrs[yrs.length-1]}) · UNESCO UIS (PTRHC.1)</span>
+              <h4 class="text-lg font-bold text-slate-900 font-serif mt-0.5">Infrastructure &amp; Power Trends (${yrs[0]}–${yrs[yrs.length-1]})</h4>
+            </div>
+            <span class="badge-pill bg-rose-100 text-rose-800 border border-rose-200">Red Flags Visible Pre-2021</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Mobile Subs / 100</div>
+              <div class="text-2xl font-black text-blue-700 my-1">${WDI.mobileSub[yrs[yrs.length-1]]}</div>
+              <span class="badge-pill bg-blue-100 text-blue-800">${yrs[yrs.length-1]} · Bull Signal</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Internet Users (%)</div>
+              <div class="text-2xl font-black text-indigo-700 my-1">${WDI.netUsers[yrs[yrs.length-1]]}%</div>
+              <span class="badge-pill bg-indigo-100 text-indigo-800">${yrs[yrs.length-1]} · Growing</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-rose-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Rural Electricity (%)</div>
+              <div class="text-2xl font-black text-rose-700 my-1">${WDI.elecRural[yrs[yrs.length-1]]}%</div>
+              <span class="badge-pill bg-rose-100 text-rose-800">Red Flag (${yrs[yrs.length-1]})</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-rose-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Fixed Broadband / 100</div>
+              <div class="text-2xl font-black text-rose-700 my-1">${WDI.broadband[yrs[yrs.length-1]]}</div>
+              <span class="badge-pill bg-rose-100 text-rose-800">Red Flag (~0% Home Wi-Fi)</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-800">Historical Trajectory (${yrs[0]}–${yrs[yrs.length-1]})</span>
+              <div class="flex flex-wrap gap-3 text-[11px] text-slate-600">
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 mr-1"></span>Mobile/100</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 mr-1"></span>Urban Power %</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-600 mr-1"></span>Internet %</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 mr-1"></span>Rural Power %</span>
+              </div>
+            </div>
+            ${svgChart(YEARS_ALL, [
+              { name: 'Mobile/100', color: '#2563eb', vals: YEARS_ALL.map(y => WDI.mobileSub[y]) },
+              { name: 'Urban Power %', color: '#059669', vals: YEARS_ALL.map(y => WDI.elecUrban[y]) },
+              { name: 'Internet %', color: '#4f46e5', vals: YEARS_ALL.map(y => WDI.netUsers[y]) },
+              { name: 'Rural Power %', color: '#e11d48', vals: YEARS_ALL.map(y => WDI.elecRural[y]) }
+            ], 105, '', is21 ? 5 : null)}
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>School-Level Blind Spot (UIS):</strong> UNESCO UIS has <strong>zero</strong> school-level electricity (<code>SCHBSP.1.WELEC</code>), internet (<code>SCHBSP.1.WINTERN</code>), or computer (<code>SCHBSP.1.WCOMPUT</code>) records for Nigeria in 2021 (and still today).
+          </div>`;
+      } else if (_lens === 3) {
+        el.innerHTML = `
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-slate-600">Source: DHS Program API (${dhsRows[0].year}–${latestDhs.year} · Latest: ${latestDhs.id})</span>
+              <h4 class="text-lg font-bold text-slate-900 font-serif mt-0.5">Household Hardware Baseline: Urban vs. Rural (${latestDhs.id})</h4>
+            </div>
+            <span class="badge-pill bg-emerald-100 text-emerald-800 border border-emerald-200">${is21 ? 'NG2021MIS not yet published in Dec 2021' : 'Includes NG2021MIS–NG2025DHS'}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">📱 Mobile Phone</div>
+              <div class="text-2xl font-black text-blue-700 my-1">${latestDhs.mobT}%</div>
+              <div class="text-[11px] text-slate-600">Urban: <strong>${latestDhs.mobU}%</strong> · Rural: <strong>${latestDhs.mobR}%</strong></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">⚡ Household Power</div>
+              <div class="text-2xl font-black text-rose-700 my-1">${latestDhs.elecT}%</div>
+              <div class="text-[11px] text-slate-600">Urban: <strong>${latestDhs.elecU}%</strong> · Rural: <strong>${latestDhs.elecR}%</strong></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">📻 Radio</div>
+              <div class="text-2xl font-black text-slate-900 my-1">${latestDhs.radT}%</div>
+              <div class="text-[11px] text-slate-500">National households (${latestDhs.year})</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">📺 Television</div>
+              <div class="text-2xl font-black text-slate-900 my-1">${latestDhs.tvT}%</div>
+              <div class="text-[11px] text-slate-500">National households (${latestDhs.year})</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-800">DHS Longitudinal Split (${dhsRows[0].year}–${latestDhs.year})</span>
+              <div class="flex flex-wrap gap-3 text-[11px] text-slate-600">
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 mr-1"></span>Urban Mobile</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400 mr-1"></span>Rural Mobile</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 mr-1"></span>Urban Power</span>
+                <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600 mr-1"></span>Rural Power</span>
+              </div>
+            </div>
+            ${svgChart(DHS.map(d => d.year), [
+              { name: 'Urban Mobile', color: '#2563eb', vals: DHS.map(d => d.mobU) },
+              { name: 'Rural Mobile', color: '#38bdf8', vals: DHS.map(d => d.mobR) },
+              { name: 'Urban Power', color: '#059669', vals: DHS.map(d => d.elecU) },
+              { name: 'Rural Power', color: '#e11d48', vals: DHS.map(d => d.elecR) }
+            ], 100, '%', is21 ? 5 : null)}
+          </div>`;
+      } else {
+        const iatiYrs = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+        const maxAid = Math.max(...iatiYrs.map(y => IATI_EDU[y].comm));
+        el.innerHTML = `
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-slate-600">Source: World Bank WDI · IATI Datastore · WB Projects API</span>
+              <h4 class="text-lg font-bold text-slate-900 font-serif mt-0.5">Macro-Fiscal &amp; External Aid Surge (2017–2024)</h4>
+            </div>
+            <span class="badge-pill bg-rose-100 text-rose-800 border border-rose-200">Domestic Budget Shrink vs. Donor Surge</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="p-3.5 rounded-xl bg-white border border-rose-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Fed. Edu Budget (% Gov)</div>
+              <div class="text-2xl font-black text-rose-700 my-1">${WDI.eduBudget[yrs[yrs.length-1]]}%</div>
+              <span class="badge-pill bg-rose-100 text-rose-800">${is21 ? 'Down from 9.26% (2015)' : 'Down from 5.13% (2020)'}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">2020 IATI Edu Commitments</div>
+              <div class="text-2xl font-black text-indigo-700 my-1">$981.8M</div>
+              <span class="badge-pill bg-indigo-100 text-indigo-800">Up from $74.2M (2019)</span>
+              ${is21 ? '<div class="text-[9px] font-mono font-semibold text-rose-700 bg-rose-50 px-1 rounded inline-block mt-1">↳ $137.0M by 2024 (dropped)</div>' : ''}
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500">2020 WB Approvals (NGA)</div>
+              <div class="text-2xl font-black text-emerald-700 my-1">$1.21B</div>
+              <span class="badge-pill bg-emerald-100 text-emerald-800">AGILE, ID4D, IDEAS, Edo BESST</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 mb-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-3">
+              <span>IATI Education Aid Commitments ($M USD) vs. Domestic Edu Budget (% Gov)</span>
+              ${is21 ? '<span class="text-[10px] font-mono text-slate-500">Faded bars = Post-2021 hindsight</span>' : ''}
+            </div>
+            <div class="grid grid-cols-8 gap-2 items-end h-32 pt-2">
+              ${iatiYrs.map(y => {
+                const h = Math.max(6, (IATI_EDU[y].comm / maxAid) * 100);
+                const faded = is21 && y > 2020 ? 'opacity-40' : '';
+                return `
+                  <div class="flex flex-col items-center justify-end h-full ${faded}">
+                    <span class="text-[10px] font-mono font-bold text-indigo-700 mb-1">$${Math.round(IATI_EDU[y].comm)}M</span>
+                    <div class="w-full max-w-[42px] bg-indigo-500 rounded-t-md transition-all" style="height:${h}%"></div>
+                    <span class="text-[10px] font-mono text-slate-600 mt-1">${y}</span>
+                    <span class="text-[9px] font-mono text-rose-700 font-bold">${WDI.eduBudget[y]}%</span>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center"><span><strong>AGILE</strong> (Approved Jul 2020)</span><span class="font-mono font-bold">$500.0M</span></div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center"><span><strong>Nigeria Digital ID4D</strong> (Approved Feb 2020)</span><span class="font-mono font-bold">$430.0M</span></div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center"><span><strong>IDEAS</strong> (Approved Feb 2020)</span><span class="font-mono font-bold">$200.0M</span></div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center"><span><strong>Edo BESST</strong> (Approved Aug 2020)</span><span class="font-mono font-bold">$75.0M</span></div>
+          </div>`;
+      }
+    }
+
+    setSnapshotMode('2021');
+  </script>
+</body>
+</html>

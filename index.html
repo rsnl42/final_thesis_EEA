@@ -346,6 +346,7 @@
     
     /* Landing Hero Mesh */
     .hero-mesh-landing {
+      position: relative;
       background-color: #0b132b !important;
       background-image: 
         radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.45) 0px, transparent 55%),
@@ -357,6 +358,510 @@
       background: rgba(255, 255, 255, 0.08) !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
       backdrop-filter: blur(8px);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-landing-metric-interactive {
+      cursor: pointer;
+    }
+    .hero-landing-metric-interactive:hover {
+      background: rgba(255, 255, 255, 0.13) !important;
+      border-color: rgba(148, 163, 184, 0.48) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -10px rgba(2, 6, 23, 0.65);
+    }
+    .hero-landing-metric-interactive:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+    .hero-metric-hint {
+      font-size: 9.5px;
+      letter-spacing: 0.02em;
+      color: rgba(203, 213, 225, 0.72);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      margin-top: 2px;
+      display: inline-block;
+    }
+    .hero-landing-metric-interactive:hover .hero-metric-hint {
+      color: #e2e8f0;
+    }
+    /* Old-school cricket scorecard / flip-digit tiles for live variable KPIs */
+    .scorecard-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+    .scorecard-digits {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+    .scorecard-digit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.38rem;
+      height: 1.95rem;
+      padding: 0 0.25rem;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 48%, #020617 50%, #0f172a 52%, #172554 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 5px rgba(2, 6, 23, 0.55);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+    .scorecard-digit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(2, 6, 23, 0.85);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .scorecard-digits-teal .scorecard-digit { color: #5eead4; }
+    .scorecard-digits-amber .scorecard-digit { color: #fcd34d; }
+    .scorecard-star {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-left: 1px;
+      line-height: 1;
+      vertical-align: super;
+    }
+    .scorecard-star[hidden] { display: none !important; }
+    .scorecard-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .scorecard-disclaimer {
+      margin-top: 10px;
+      font-size: 10px;
+      line-height: 1.35;
+      color: rgba(203, 213, 225, 0.74);
+      text-align: right;
+    }
+    @media (min-width: 640px) {
+      .hero-mesh-landing {
+        padding-bottom: 3.1rem !important;
+      }
+      .scorecard-disclaimer {
+        position: absolute;
+        right: 1.5rem;
+        bottom: 0.75rem;
+        margin-top: 0;
+        max-width: min(620px, 65%);
+      }
+    }
+    .scorecard-disclaimer[hidden] { display: none !important; }
+    /* Countries Represented Modal & Stacked Survey Breakdown */
+    #survey-countries-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #survey-countries-modal[hidden] { display: none !important; }
+    .sc-modal-dialog {
+      width: min(100%, 46rem);
+      max-height: calc(100dvh - 2.25rem);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sc-modal-header {
+      padding: 0.95rem 1.25rem;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .sc-modal-close {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sc-modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .sc-privacy-banner {
+      padding: 0.6rem 1.25rem;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 11px;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .sc-modal-body {
+      padding: 1rem 1.25rem 1.25rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .sc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .sc-search {
+      flex: 1 1 180px;
+      max-width: 280px;
+      width: 100%;
+      padding: 0.42rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    @media (max-width: 479px) {
+      .sc-search { max-width: none; }
+      #survey-countries-modal { padding: 0.5rem; }
+      .sc-modal-header { padding: 0.8rem 0.95rem; }
+      .sc-privacy-banner { padding: 0.55rem 0.95rem; }
+      .sc-modal-body { padding: 0.85rem 0.95rem 1rem; }
+    }
+    .sc-search:focus {
+      outline: 2px solid #0072B2;
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+    .sc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 380px) {
+      .sc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 640px) {
+      .sc-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+    }
+    .sc-country-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.28rem;
+      padding: 0.62rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sc-country-tile:hover {
+      border-color: #6366f1;
+      background: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.28);
+    }
+    .sc-country-tile:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 1px;
+    }
+    .sc-country-tile.is-low-n {
+      border-color: #fcd34d;
+      background: #fffdf5;
+    }
+    .sc-country-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .sc-flag {
+      width: 22px;
+      height: 15px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      flex-shrink: 0;
+    }
+    .sc-flag-fallback {
+      width: 22px;
+      height: 15px;
+      border-radius: 3px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 9px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sc-country-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1 1 auto;
+    }
+    .sc-country-count {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-left: calc(22px + 0.45rem);
+    }
+    .sc-low-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .sc-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .sc-mode-demo {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .sc-mode-live {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+    .sc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sc-back-btn:hover {
+      background: #e2e8f0;
+    }
+    .sc-stacked-track {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin: 0.9rem 0 0.5rem;
+    }
+    .sc-seg {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width 0.28s ease;
+      box-sizing: border-box;
+    }
+    .sc-seg.has-label {
+      min-width: 26px;
+      padding: 0 4px;
+    }
+    .sc-seg + .sc-seg {
+      border-left: 2px solid #ffffff;
+    }
+    /* Colorblind-safe Okabe-Ito fills + redundant grayscale-safe patterns */
+    .sc-fill-teachers {
+      background-color: #0072B2;
+      color: #ffffff;
+    }
+    .sc-fill-providers {
+      background-color: #E69F00;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(15, 23, 42, 0.14) 5px,
+        rgba(15, 23, 42, 0.14) 7px
+      );
+      color: #0f172a;
+    }
+    .sc-fill-experts {
+      background-color: #CC79A7;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.24) 1.2px, transparent 1.2px);
+      background-size: 6px 6px;
+      color: #0f172a;
+    }
+    .sc-seg-suppressed {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fef3c7,
+        #fef3c7 6px,
+        #fde68a 6px,
+        #fde68a 12px
+      );
+      color: #92400e;
+      font-size: 10px;
+      min-width: 26px;
+      padding: 0 3px;
+    }
+    .sc-breakdown-list {
+      margin-top: 0.9rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sc-breakdown-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.62rem 0.8rem;
+      font-size: 12px;
+      background: #ffffff;
+    }
+    @media (max-width: 420px) {
+      .sc-breakdown-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 0.2rem;
+      }
+      .sc-breakdown-val {
+        grid-column: 2 / -1;
+        justify-content: flex-start !important;
+      }
+    }
+    .sc-breakdown-row + .sc-breakdown-row {
+      border-top: 1px solid #f1f5f9;
+    }
+    .sc-breakdown-row.is-total {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+    .sc-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+    /* Official UNESCO 6 Pillars detail popover */
+    .pillars-card-wrap {
+      position: relative;
+    }
+    .pillars-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 60;
+      width: min(92vw, 390px);
+      background: #0f172a;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 12px;
+      padding: 14px 15px;
+      box-shadow: 0 22px 45px -12px rgba(2, 6, 23, 0.82);
+      color: #e2e8f0;
+      text-align: left;
+    }
+    .pillars-popover[hidden] { display: none !important; }
+    .pillars-popover-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+    .pillars-popover-item {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 7px;
+      align-items: start;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .pillars-popover-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 1px;
     }
     
     /* Universal open/close state styling for details */
@@ -376,6 +881,25 @@
     /* Ensure visible state for hidden utility */
     .hidden { display: none !important; }
     .block { display: block !important; }
+
+    /* WCAG AA text contrast on light surfaces (avoids 2.5:1 muted grey on white) */
+    #canvas-landing main .text-slate-400,
+    #canvas-classroom .text-slate-400,
+    #canvas-systemic .text-slate-400 {
+      color: #475569 !important;
+    }
+    #canvas-landing main .text-stone-400,
+    #canvas-classroom .text-stone-400,
+    #canvas-systemic .text-stone-400 {
+      color: #57534e !important;
+    }
+    #canvas-landing main .bg-slate-900 .text-slate-400,
+    #canvas-landing main .bg-slate-800 .text-slate-400,
+    #canvas-classroom .bg-slate-900 .text-slate-400,
+    #canvas-systemic .bg-slate-900 .text-slate-400,
+    #hero-banner .text-slate-400 {
+      color: #cbd5e1 !important;
+    }
     
     /* Stakeholder Lens Switcher High-Contrast Protection */
     .lens-btn-active-systemic {
@@ -450,19 +974,24 @@
       </div>
 
       <!-- Stakeholder Lens Switcher (The Core Lens Control) -->
-      <div class="flex items-center p-1 rounded-xl bg-slate-100 border border-slate-300 shadow-inner">
-        <button onclick="switchLens('landing')" id="lens-btn-landing" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm bg-slate-900 text-white flex items-center gap-1.5 cursor-pointer">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          🌐 Central Observatory
-        </button>
-        <button onclick="switchLens('classroom')" id="lens-btn-classroom" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
-          <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-          🌱 For Teachers &amp; Schools
-        </button>
-        <button onclick="switchLens('systemic')" id="lens-btn-systemic" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
-          <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-          🏛️ For Policymakers &amp; Donors
-        </button>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center p-1 rounded-xl bg-slate-100 border border-slate-300 shadow-inner">
+          <button onclick="switchLens('landing')" id="lens-btn-landing" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm bg-slate-900 text-white flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            🌐 Central Observatory
+          </button>
+          <button onclick="switchLens('classroom')" id="lens-btn-classroom" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            🌱 For Teachers &amp; Schools
+          </button>
+          <button onclick="switchLens('systemic')" id="lens-btn-systemic" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            🏛️ For Policymakers &amp; Donors
+          </button>
+        </div>
+        <a href="./demo_2021_snapshot.html" target="_blank" rel="noopener noreferrer" id="temp-2021-view-link" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 flex items-center gap-1.5 shrink-0" title="Temporary presentation demo: Nigeria 2021 pre-hindsight snapshot">
+          🕒 2021 View
+        </a>
       </div>
     </div>
   </header>
@@ -521,23 +1050,68 @@
 
         <!-- 4 Global Macro Pillars -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-700/60 text-xs">
-          <div class="hero-landing-metric rounded-xl p-3 border">
+          <!-- Card 1: Fixed macro footprint — opens continental Africa map -->
+          <button type="button" onclick="if (typeof window.openAfricaMapModal === 'function') window.openAfricaMapModal();" class="hero-landing-metric hero-landing-metric-interactive rounded-xl p-3 border text-left w-full" title="Open the interactive Sub-Saharan Africa continental map">
             <span class="text-slate-400 block text-[10px] uppercase font-mono">Macro Monitored</span>
-            <span class="text-xl font-bold text-sky-400">48 SSA Nations</span>
-          </div>
-          <div class="hero-landing-metric rounded-xl p-3 border">
+            <span id="hero-landing-nations-val" class="text-xl font-bold text-sky-400 block mt-0.5 leading-tight">48 SSA Nations</span>
+            <span class="hero-metric-hint">Explore Africa map ↗</span>
+          </button>
+
+          <!-- Card 2: Variable live counter — unpadded cricket scorecard digits -->
+          <div class="hero-landing-metric rounded-xl p-3 border" aria-live="polite">
             <span class="text-slate-400 block text-[10px] uppercase font-mono">Community Telemetry</span>
-            <span id="hero-kpi-responses-val" class="text-xl font-bold text-teal-400">800* Submissions Logged</span>
+            <div class="scorecard-row">
+              <span id="hero-kpi-responses-val" class="scorecard-digits scorecard-digits-teal" aria-label="800 Submissions Logged">
+                <span class="scorecard-digit">8</span><span class="scorecard-digit">0</span><span class="scorecard-digit">0</span>
+              </span><sup id="hero-kpi-responses-star" class="scorecard-star" title="Synthetic demo baseline">*</sup>
+              <span class="scorecard-label text-teal-300">Submissions Logged</span>
+            </div>
           </div>
-          <div class="hero-landing-metric rounded-xl p-3 border">
+
+          <!-- Card 3: Variable live counter — opens Countries Represented modal -->
+          <button type="button" onclick="if (typeof openSurveyCountriesModal === 'function') openSurveyCountriesModal();" class="hero-landing-metric hero-landing-metric-interactive rounded-xl p-3 border text-left w-full" title="View all countries represented and their survey response counts">
             <span class="text-slate-400 block text-[10px] uppercase font-mono">Geographic Reach</span>
-            <span id="hero-kpi-countries-val" class="text-xl font-bold text-amber-400">8* Countries Represented</span>
-          </div>
-          <div class="hero-landing-metric rounded-xl p-3 border">
-            <span class="text-slate-400 block text-[10px] uppercase font-mono">Core Framework</span>
-            <span class="text-xl font-bold text-emerald-400">6 Pillars Operationalized</span>
+            <div class="scorecard-row">
+              <span id="hero-kpi-countries-val" class="scorecard-digits scorecard-digits-amber" aria-label="48 Countries Represented">
+                <span class="scorecard-digit">4</span><span class="scorecard-digit">8</span>
+              </span><sup id="hero-kpi-countries-star" class="scorecard-star" title="Synthetic demo baseline">*</sup>
+              <span class="scorecard-label text-amber-300">Countries Represented</span>
+            </div>
+            <span class="hero-metric-hint">View country breakdown ↗</span>
+          </button>
+
+          <!-- Card 4: Fixed framework — official UNESCO 6 Pillars detail popover -->
+          <div class="pillars-card-wrap">
+            <button type="button" id="btn-hero-pillars-info" onclick="toggleHeroPillarsPopover(event)" aria-expanded="false" aria-controls="hero-pillars-popover" class="hero-landing-metric hero-landing-metric-interactive rounded-xl p-3 border text-left w-full h-full">
+              <span class="text-slate-400 block text-[10px] uppercase font-mono">Core Framework</span>
+              <span class="text-xl font-bold text-emerald-400 block mt-0.5 leading-tight">6 Pillars Operationalized</span>
+              <span class="hero-metric-hint">View UNESCO pillars ▾</span>
+            </button>
+            <div id="hero-pillars-popover" class="pillars-popover" role="dialog" aria-label="UNESCO Six Pillars for the Digital Transformation of Education" hidden>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.22);">
+                <div>
+                  <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#6ee7b7;font-family:'JetBrains Mono',ui-monospace,monospace;">UNESCO (2024) Common Framework</div>
+                  <div style="font-size:12.5px;font-weight:700;color:#ffffff;margin-top:2px;">Six pillars for the digital transformation of education</div>
+                </div>
+                <button type="button" onclick="toggleHeroPillarsPopover(event, false)" aria-label="Close pillars summary" style="color:#94a3b8;font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;">✕</button>
+              </div>
+              <ul class="pillars-popover-list">
+                <li class="pillars-popover-item"><span class="pillars-popover-num">1</span><span><strong style="color:#ffffff;">Coordination and leadership</strong> — Governance structures, strategic vision, and multi-stakeholder alignment across education levels.</span></li>
+                <li class="pillars-popover-item"><span class="pillars-popover-num">2</span><span><strong style="color:#ffffff;">Connectivity and infrastructure</strong> — Reliable electricity, internet, devices, software, and learning spaces (including offline/low-tech options).</span></li>
+                <li class="pillars-popover-item"><span class="pillars-popover-num">3</span><span><strong style="color:#ffffff;">Cost and sustainability</strong> — Formal long-term budgets, aligned funding models, financial M&amp;E, and green resource management.</span></li>
+                <li class="pillars-popover-item"><span class="pillars-popover-num">4</span><span><strong style="color:#ffffff;">Capacity and culture</strong> — Digital literacies, competencies, skills, and mindsets for safe, effective use by educators and learners.</span></li>
+                <li class="pillars-popover-item"><span class="pillars-popover-num">5</span><span><strong style="color:#ffffff;">Content and solutions</strong> — Quality, open, inclusive, curriculum-aligned digital materials, platforms, and assessment tools.</span></li>
+                <li class="pillars-popover-item"><span class="pillars-popover-num">6</span><span><strong style="color:#ffffff;">Data and evidence</strong> — Interoperable systems (EMIS, LMS, DPI) collecting and using data for evidence-informed planning and learning.</span></li>
+              </ul>
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);font-size:10px;color:#94a3b8;">
+                Source: <a href="https://www.unesco.org/en/global-education-coalition/digital-transformation-collaborative" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;font-weight:600;text-decoration:underline;">UNESCO Digital Transformation Collaborative ↗</a>
+              </div>
+            </div>
           </div>
         </div>
+        <p id="hero-kpi-synthetic-note" class="scorecard-disclaimer">
+          * Calibrated synthetic demo baseline shown while live Kobo survey submissions are awaited.
+        </p>
       </div>
     </section>
 
@@ -1113,8 +1687,8 @@
             <div>
               <div class="flex items-center gap-2 mb-1.5 flex-wrap">
                 <span class="badge-pill bg-rose-100 text-rose-800 text-xs font-bold font-mono">Layer 1 × Layer 2 Triangulation</span>
-                <span class="badge-pill bg-indigo-100 text-indigo-800 text-xs font-bold font-mono">Afrobarometer R10 (N=11,200)</span>
-                <span class="badge-pill bg-slate-100 text-slate-700 text-xs font-bold font-mono">7 Focus Economies</span>
+                <span id="heatmap-ab-badge" class="badge-pill bg-indigo-100 text-indigo-800 text-xs font-bold font-mono">Afrobarometer R10 (N=11,200)</span>
+                <span id="heatmap-focus-count-badge" class="badge-pill bg-slate-100 text-slate-700 text-xs font-bold font-mono">7 Focus Economies</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif">Multi-Country Discrepancy Heatmap: Macro vs. Field Evidence</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-4xl">
@@ -1193,7 +1767,7 @@
             </div>
             <h2 id="mlab-digest-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif">Regional Connectivity Digest &amp; Longitudinal Shift Detector</h2>
             <p class="text-xs text-slate-600 mt-1 max-w-3xl">
-              M-Lab NDT public speed tests aggregated by geoBoundaries Admin-1 region across seven countries (2025-10 to 2026-09). The choropleth shows the selected M-Lab metric for the selected month; it is not school-level data. School dots show the <strong>OSM + Ookla (~600 m tile) fallback proxy</strong> by default while GigaMaps API access is pending, and remain a separate layer from M-Lab. <strong>Highlight changes</strong> compares regions with 3, 6, or 12 months earlier.
+              M-Lab NDT public speed tests aggregated by geoBoundaries Admin-1 region across seven countries (<span id="mlab-digest-window">2025-10 to 2026-09</span>). The choropleth shows the selected M-Lab metric for the selected month; it is not school-level data. School dots show the <strong>OSM + Ookla (~600 m tile) fallback proxy</strong> by default while GigaMaps API access is pending, and remain a separate layer from M-Lab. <strong>Highlight changes</strong> compares regions with 3, 6, or 12 months earlier.
             </p>
           </div>
           <div class="shrink-0 self-center flex flex-wrap items-center gap-2">
@@ -1219,11 +1793,11 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
               <span class="badge-pill bg-purple-100 text-purple-800 text-[10px] font-bold">Catalogued EdTech Supply</span>
-              <span class="badge-pill bg-blue-100 text-blue-800 text-[10px] font-bold">48 SSA Demand Profiles</span>
+              <span id="supply-matrix-demand-badge" class="badge-pill bg-blue-100 text-blue-800 text-[10px] font-bold">48 SSA Demand Profiles</span>
               <span class="badge-pill bg-teal-100 text-teal-800 text-[10px] font-bold">Domain &amp; Scope Filters</span>
             </div>
             <h2 id="supply-demand-mismatch-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif">Supply–Demand Mismatch Matrix</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">48 Sub-Saharan African demand profiles matched to catalogued EdTech supply. Teacher-use figures appear only for a publishable Kobo sample or in explicitly selected Demo mode; expert responses are not used.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1"><span id="supply-matrix-subtitle-count">48</span> Sub-Saharan African demand profiles matched to catalogued EdTech supply. Teacher-use figures appear only for a publishable Kobo sample or in explicitly selected Demo mode; expert responses are not used.</p>
           </div>
           <div class="shrink-0 self-center">
             <button onclick="toggleSupplyDemandMatrix()" id="btn-toggle-supply-matrix" aria-controls="supply-demand-mismatch-matrix" aria-expanded="false" class="landing-toggle">
@@ -1740,7 +2314,7 @@
                 <div class="flex-1">
                   <div class="flex items-center gap-2 mb-1.5">
                     <span class="badge-pill bg-blue-100 text-blue-800 text-xs font-bold">IMF GFS COFOG · IATI Datastore</span>
-                    <span class="badge-pill bg-purple-100 text-purple-800 text-xs font-bold">2017–2024 Harmonized Window</span>
+                    <span id="macro-fiscal-window-badge" class="badge-pill bg-purple-100 text-purple-800 text-xs font-bold">2017–2024 Harmonized Window</span>
                   </div>
                   <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-serif">
                     Macro-Fiscal &amp; External Aid Observatory
@@ -1752,17 +2326,17 @@
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <!-- 7-Country Aid Allocation Proportional Ratio Bar (Non-overlapping) -->
                   <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs">
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
-                      <span>8-Yr Harmonized Aid Split:</span>
-                      <span class="font-mono text-slate-900">$8,066.3M Total</span>
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1 gap-2">
+                      <span id="macro-aid-split-label">8-Yr Harmonized Aid Split:</span>
+                      <span id="macro-aid-total" class="font-mono text-slate-900">$8,066.3M Total</span>
                     </div>
                     <div class="w-48 sm:w-56 h-2.5 bg-slate-200 rounded-full flex overflow-hidden border border-slate-300/60">
-                      <div class="bg-blue-600 h-full" style="width: 89.1%" title="Education Aid: $7,187.2M (89.1%)"></div>
-                      <div class="bg-purple-600 h-full" style="width: 10.9%" title="Central ICT Aid: $879.1M (10.9%)"></div>
+                      <div id="macro-aid-edu-bar" class="bg-blue-600 h-full" style="width: 89.1%" title="Education Aid: $7,187.2M (89.1%)"></div>
+                      <div id="macro-aid-ict-bar" class="bg-purple-600 h-full" style="width: 10.9%" title="Central ICT Aid: $879.1M (10.9%)"></div>
                     </div>
-                    <div class="flex items-center justify-between text-[10px] mt-1 text-slate-600 font-mono">
-                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>Edu: $7,187.2M (89.1%)</span>
-                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-600 inline-block"></span>ICT: $879.1M (10.9%)</span>
+                    <div class="flex items-center justify-between text-[10px] mt-1 text-slate-600 font-mono gap-2">
+                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span><span id="macro-aid-edu-label">Edu: $7,187.2M (89.1%)</span></span>
+                      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-600 inline-block"></span><span id="macro-aid-ict-label">ICT: $879.1M (10.9%)</span></span>
                     </div>
                   </div>
                   <button onclick="toggleMacroFiscalTable()" id="btn-macro-fiscal-toggle" class="landing-toggle" aria-expanded="false" aria-controls="macro-fiscal-table-container">
@@ -1795,7 +2369,7 @@
                   </tbody>
                 </table>
                 <div class="mt-4 p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500">
-                  <div>Source: IMF Government Finance Statistics (GFS) COFOG 2017-2024, IATI Datastore Solr API (35,173 cleaned SSA transactions; 37,753 raw API records), World Bank EdStats.</div>
+                  <div id="macro-fiscal-source-footer">Source: IMF Government Finance Statistics (GFS) COFOG 2017-2024, IATI Datastore Solr API (35,173 cleaned SSA transactions; 37,753 raw API records), World Bank EdStats.</div>
                   <div class="italic text-[11px]">The selected country is highlighted. Click a row to load its 4-Dimension ecosystem deep dive.</div>
                 </div>
               </div>
@@ -1846,7 +2420,7 @@
               </table>
             </div>
             <div class="p-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex flex-wrap justify-between gap-2">
-              <span>Sources: UNESCO UIS API (2015–2026), UNICEF MICS FLS/LG SDMX, Uwezo CLA (KEN/TZA).</span>
+              <span id="pillar6-source-footer">Sources: UNESCO UIS API (2015–2026), UNICEF MICS FLS/LG SDMX, Uwezo CLA (KEN/TZA).</span>
               <span>Note: Labour-market &amp; post-school skills tracking remains absent across open SSA education datasets.</span>
             </div>
           </div>
@@ -1913,7 +2487,7 @@
               <summary class="font-semibold text-cyan-800 cursor-pointer select-none">Data coverage and source notes</summary>
               <div class="mt-3 space-y-1.5 text-slate-600 leading-relaxed font-mono text-[11px]">
                 <p><strong>Real data mode:</strong> Displays <code>--</code> across all seven focus economies until a live GigaMaps API token (<code>GIGA_API_KEY</code>) is supplied.</p>
-                <p><strong>Fallback data mode:</strong> Coverage shares and counts are computed from the full OpenStreetMap (<code>amenity=school</code> via Overpass API) school dataset joined to Speedtest by Ookla Open Data (<code>2026-Q3</code>, CC BY-NC-SA 4.0) ~600 m tiles (<code>data/schools/summary_by_country.csv</code>, 48,903 schools across 7 countries). Percentages reflect the share of OSM-mapped schools located inside an Ookla-tested tile (area-level connectivity proxy), not direct school-router measurements or official UNICEF–ITU Giga statistics.</p>
+                <p><strong>Fallback data mode:</strong> Coverage shares and counts are computed from the full OpenStreetMap (<code>amenity=school</code> via Overpass API) school dataset joined to Speedtest by Ookla Open Data (<code>2026-Q3</code>, CC BY-NC-SA 4.0) ~600 m tiles (<code>data/schools/summary_by_country.csv</code>, <span id="giga-fallback-school-total">48,903 schools across 7 countries</span>). Percentages reflect the share of OSM-mapped schools located inside an Ookla-tested tile (area-level connectivity proxy), not direct school-router measurements or official UNICEF–ITU Giga statistics.</p>
                 <p><strong>Map cross-link:</strong> Clicking a country card opens that country's regional map with the <strong>OSM schools + Ookla proxy</strong> layer enabled (capped at up to 3,000 points per country for rendering). M-Lab Admin-1 speed-test aggregates and OSM+Ookla school proxy points are separate layers and must not be interpreted as one sample.</p>
               </div>
             </details>
@@ -2879,9 +3453,26 @@
           if (!tbody) return;
           tbody.innerHTML = '';
 
+          const activeHeatmapRows = heatmapData.filter(c =>
+            typeof _removedCountries === 'undefined' || !_removedCountries.has(c.iso3)
+          );
+          const countBadge = document.getElementById('heatmap-focus-count-badge');
+          if (countBadge) {
+            countBadge.textContent = `${activeHeatmapRows.length} Focus ${activeHeatmapRows.length === 1 ? 'Economy' : 'Economies'}`;
+          }
+          const tabBtn = document.getElementById('btn-community-view-heatmap');
+          if (tabBtn) {
+            tabBtn.textContent = `🗺️ ${activeHeatmapRows.length}-Country Macro × Citizen Heatmap`;
+          }
+          const abBadge = document.getElementById('heatmap-ab-badge');
+          if (abBadge) {
+            const totalAbN = activeHeatmapRows.reduce((sum, c) => sum + (Number(c.sample_size_ab) || 0), 0);
+            if (totalAbN > 0) abBadge.textContent = `Afrobarometer R10 (N=${totalAbN.toLocaleString()})`;
+          }
+
           const isDemo = surveyDataMode === 'demo';
           const teacherRecords = isDemo ? (SURVEY_BASELINE.teachers.records || []) : [];
-          heatmapData.forEach(country => {
+          activeHeatmapRows.forEach(country => {
             const sample = teacherRecords.filter(record => record.country === country.name);
             const signal = !isDemo ? CURRENT_SURVEY?.countrySignals?.[country.name] : null;
             const reliablePower = sample.filter(record =>
@@ -2913,7 +3504,7 @@
             };
           });
 
-          heatmapData.forEach(c => {
+          activeHeatmapRows.forEach(c => {
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50/80 transition-colors border-b border-slate-100 cursor-pointer';
             tr.setAttribute('data-country-iso', c.iso3);
@@ -2925,18 +3516,18 @@
                 <div class="font-bold text-slate-900 flex items-center gap-1.5">
                   <img src="https://flagcdn.com/w40/${iso2}.png" class="flag-img" alt="${c.iso3}"> ${c.name}
                 </div>
-                <div class="text-[10px] text-slate-400 font-mono">${c.sample_size_ab ? 'N=' + c.sample_size_ab.toLocaleString() + ' (AB R10)' : c.note}</div>
+                <div class="text-[10px] text-slate-600 font-mono">${c.sample_size_ab ? 'N=' + c.sample_size_ab.toLocaleString() + ' (AB R10)' : c.note}</div>
               </td>
             `;
 
             function getCellHTML(dimKey, dim) {
               if (!dim) {
-                return `<td class="py-2.5 px-3 text-center text-slate-300 font-mono text-[11px]">—</td>`;
+                return `<td class="py-2.5 px-3 text-center text-slate-500 font-mono text-[11px]">—</td>`;
               }
               if (dim.gap === null && dim.field_val === null) {
                 return `
                   <td class="py-2.5 px-3 text-center">
-                    <button type="button" onclick="event.stopPropagation(); selectHeatmapCell('${c.iso3}', '${dimKey}')" class="px-2 py-1 rounded border font-mono text-[11px] bg-slate-50 text-slate-400 border-slate-200 hover:ring-2 hover:ring-indigo-400 transition cursor-pointer" title="${(dim.desc || 'Field data unavailable — click for details').replace(/"/g, '&quot;')}">
+                    <button type="button" onclick="event.stopPropagation(); selectHeatmapCell('${c.iso3}', '${dimKey}')" class="px-2 py-1 rounded border font-mono text-[11px] bg-slate-50 text-slate-600 border-slate-300 hover:ring-2 hover:ring-indigo-400 transition cursor-pointer" title="${(dim.desc || 'Field data unavailable — click for details').replace(/"/g, '&quot;')}">
                       —
                     </button>
                   </td>
@@ -2956,7 +3547,7 @@
               }
               if (dimKey === 'economic_precarity') {
                 const val = dim.field_val;
-                const color = val > 80 ? 'bg-rose-100 text-rose-800 border-rose-200' : (val > 60 ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200');
+                const color = val > 80 ? 'bg-rose-100 text-rose-950 border-rose-400 font-bold' : (val > 60 ? 'bg-amber-100 text-amber-950 border-amber-300' : 'bg-sky-100 text-sky-900 border-sky-300');
                 return `
                   <td class="py-2.5 px-3 text-center">
                     <button type="button" onclick="event.stopPropagation(); selectHeatmapCell('${c.iso3}', '${dimKey}')" class="px-2 py-1 rounded border font-mono font-bold text-[11px] ${color} hover:ring-2 hover:ring-indigo-400 transition cursor-pointer" title="Click to inspect derivation &amp; policy impact">
@@ -2988,19 +3579,19 @@
               let bg = 'bg-slate-100 text-slate-700 border-slate-200';
               let sign = gap > 0 ? '+' : '';
               if (dimKey === 'electricity') {
-                if (gap < -15) bg = 'bg-rose-100 text-rose-900 border-rose-300 font-bold';
-                else if (gap < -5) bg = 'bg-amber-100 text-amber-900 border-amber-300';
-                else bg = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                if (gap < -15) bg = 'bg-rose-100 text-rose-950 border-rose-400 font-bold';
+                else if (gap < -5) bg = 'bg-amber-100 text-amber-950 border-amber-300';
+                else bg = 'bg-sky-100 text-sky-900 border-sky-300';
               } else if (dimKey === 'internet') {
                 if (Math.abs(gap) > 20) bg = 'bg-indigo-100 text-indigo-900 border-indigo-300 font-bold';
-                else if (Math.abs(gap) > 10) bg = 'bg-amber-100 text-amber-800 border-amber-200';
-                else bg = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                else if (Math.abs(gap) > 10) bg = 'bg-amber-100 text-amber-950 border-amber-300';
+                else bg = 'bg-sky-100 text-sky-900 border-sky-300';
               } else if (dimKey === 'gov_paradox') {
                 if (gap > 30) bg = 'bg-purple-100 text-purple-900 border-purple-300 font-bold';
                 else if (gap > 15) bg = 'bg-blue-100 text-blue-900 border-blue-200';
                 else bg = 'bg-slate-100 text-slate-700 border-slate-200';
               } else if (dimKey === 'rural_grid') {
-                if (Math.abs(gap) > 20) bg = 'bg-orange-100 text-orange-900 border-orange-300';
+                if (Math.abs(gap) > 20) bg = 'bg-orange-100 text-orange-950 border-orange-300 font-bold';
                 else bg = 'bg-slate-100 text-slate-700 border-slate-200';
               }
 
@@ -3258,12 +3849,12 @@
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 leading-relaxed text-[11px] text-slate-600">
           <div id="citation-item-1" class="rounded px-1.5 py-0.5 transition"><strong>[1] ITU (2024):</strong> <a href="https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">ITU World Telecommunication/ICT Indicators Database ↗</a>. Geneva: International Telecommunication Union.</div>
-          <div id="citation-item-2" class="rounded px-1.5 py-0.5 transition"><strong>[2] UNESCO UIS (2023–2025):</strong> <a href="http://data.uis.unesco.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">UNESCO UIS Global Education Data on Infrastructure &amp; Electricity ↗</a>. Montreal: UIS.</div>
+          <div id="citation-item-2" class="rounded px-1.5 py-0.5 transition"><strong>[2] UNESCO UIS (2015–2026):</strong> <a href="https://data.uis.unesco.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">UNESCO UIS Global Education Data on Infrastructure &amp; Electricity ↗</a>. Montreal: UIS.</div>
           <div id="citation-item-3" class="rounded px-1.5 py-0.5 transition"><strong>[3] World Bank (2024):</strong> <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">World Development Indicators (WDI) &amp; EdStats Database ↗</a>. Washington, DC.</div>
           <div id="citation-item-4" class="rounded px-1.5 py-0.5 transition"><strong>[4] IMF GFS COFOG (2017–2024):</strong> <a href="https://data.imf.org/?sk=a0f68dc3-f672-4e00-8db4-9309228e61b6" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">IMF Government Finance Statistics: Classification of Functions of Government ↗</a>. Washington, DC.</div>
           <div id="citation-item-5" class="rounded px-1.5 py-0.5 transition"><strong>[5] ITU &amp; A4AI (2024):</strong> <a href="https://www.itu.int/en/ITU-D/Statistics/Pages/ict-prices.aspx" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">ITU ICT Price Baskets: Mobile Broadband Pricing &amp; UN 2% Affordability Target ↗</a>.</div>
           <div id="citation-item-6" class="rounded px-1.5 py-0.5 transition"><strong>[6] AfroBench &amp; IrokoBench (2024):</strong> <a href="https://github.com/McGill-NLP/AfroBench" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">AfroBench Multilingual NLP Benchmarks for African Languages ↗</a>. McGill NLP / Masakhane.</div>
-          <div id="citation-item-7" class="rounded px-1.5 py-0.5 transition"><strong>[7] Afrobarometer (2022–2026):</strong> <a href="https://www.afrobarometer.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Afrobarometer Public Service Delivery Survey Rounds 9 &amp; 10 ↗</a>.</div>
+          <div id="citation-item-7" class="rounded px-1.5 py-0.5 transition"><strong>[7] Afrobarometer (2021–2026):</strong> <a href="https://www.afrobarometer.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Afrobarometer Public Service Delivery Survey Rounds 9 &amp; 10 ↗</a>.</div>
           <div id="citation-item-8" class="rounded px-1.5 py-0.5 transition"><strong>[8] UNICEF-ITU Giga (2024):</strong> <a href="https://giga.global/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Giga Global School Connectivity Mapping Intelligence ↗</a>. Geneva / New York.</div>
           <div id="citation-item-9" class="rounded px-1.5 py-0.5 transition"><strong>[9] IATI Datastore (2017–2024):</strong> <a href="https://iatistandard.org/en/using-data/IATI-tools-and-resources/iati-datastore/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">International Aid Transparency Initiative Development Cooperation Registry ↗</a>.</div>
           <div id="citation-item-10" class="rounded px-1.5 py-0.5 transition"><strong>[10] UNESCO GEM Report (2023):</strong> <a href="https://www.unesco.org/gem-report/en/technology" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Global Education Monitoring Report: A tool on whose terms? Technology in education ↗</a>. Paris: UNESCO.</div>
@@ -3271,6 +3862,10 @@
           <div id="citation-item-12" class="rounded px-1.5 py-0.5 transition"><strong>[12] CEGA &amp; Uwezo (2021–2024):</strong> <a href="https://cega.berkeley.edu/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Remote Learning, Mobile Micro-Curricula &amp; Foundational Assessments in East Africa ↗</a>. UC Berkeley / Uwezo.</div>
           <div id="citation-item-13" class="rounded px-1.5 py-0.5 transition"><strong>[13] EdoBEST / World Bank (2023):</strong> <a href="https://projects.worldbank.org/en/projects-operations/project-detail/P169921" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Edo Basic Education Sector &amp; Skills Transformation Operation (P169921) ↗</a>.</div>
           <div id="citation-item-14" class="rounded px-1.5 py-0.5 transition"><strong>[14] Alliance of Alliances (AoA) Survey Instrument:</strong> Pan-African EdTech Ground-Truth &amp; Teacher Working Conditions Survey (137-item KoboToolbox instrument; <em>Demo mode</em> uses a calibrated synthetic baseline of N=800 across 48 SSA nations while live Kobo submissions are awaited).</div>
+          <div id="citation-item-15" class="rounded px-1.5 py-0.5 transition"><strong>[15] UNESCO (2024):</strong> <a href="https://www.unesco.org/en/global-education-coalition/digital-transformation-collaborative" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Six pillars for the digital transformation of education: A common framework ↗</a>. Digital Transformation Collaborative (ED-2024/WS/23Rev, CC-BY-SA 3.0 IGO). Paris: UNESCO.</div>
+          <div id="citation-item-16" class="rounded px-1.5 py-0.5 transition"><strong>[16] Measurement Lab (M-Lab) NDT (2025–2026):</strong> <a href="https://www.measurementlab.net/data/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">M-Lab Network Diagnostic Tool Open Telemetry aggregated by geoBoundaries Admin-1 ↗</a>.</div>
+          <div id="citation-item-17" class="rounded px-1.5 py-0.5 transition"><strong>[17] Speedtest by Ookla &amp; OpenStreetMap (2026 Q3):</strong> <a href="https://www.ookla.com/ookla-for-good/open-data" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ookla Open Data (~600 m tiles, CC BY-NC-SA 4.0) ↗</a> joined with OSM Overpass school locations (<code>amenity=school</code>).</div>
+          <div id="citation-item-18" class="rounded px-1.5 py-0.5 transition"><strong>[18] The DHS Program &amp; UNICEF MICS:</strong> <a href="https://dhsprogram.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Demographic and Health Surveys ↗</a> (household phone, radio, TV &amp; electricity) and <a href="https://mics.unicef.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">UNICEF MICS Foundational Learning Skills ↗</a>.</div>
         </div>
       </div>
     </details>
@@ -4398,6 +4993,12 @@
         if (!kpiEl || !tbody) return;
 
         const s = bundle.summary || {};
+        const focusCount = Array.isArray(bundle.focus_countries) ? bundle.focus_countries.length : 7;
+        const totalCount = s.total_countries ?? (Array.isArray(bundle.countries) ? bundle.countries.length : 0);
+        const btnFocus = document.getElementById('p6-filter-focus');
+        if (btnFocus) btnFocus.textContent = `Focus Countries (${focusCount})`;
+        const btnAll = document.getElementById('p6-filter-all');
+        if (btnAll && totalCount) btnAll.textContent = `All SSA (${totalCount})`;
         kpiEl.innerHTML = [
           { label: 'SSA Countries Audited', val: s.total_countries ?? 0, sub: 'UIS + MICS + Uwezo', cls: 'text-slate-900' },
           { label: 'Survey Completion (CR.1)', val: `${s.countries_with_survey_completion ?? 0}/${s.total_countries ?? 0}`, sub: 'Broadly tracked', cls: 'text-blue-700' },
@@ -4716,26 +5317,38 @@
     function renderHeroMetrics(lens) {
       const grid = document.getElementById('hero-metrics-grid');
       if (lens === 'systemic') {
+        const ssaCountriesCount = (typeof MATRIX_COUNTRIES !== 'undefined' && Array.isArray(MATRIX_COUNTRIES))
+          ? MATRIX_COUNTRIES.filter(c => c.region === 'SSA').length
+          : (window.PILLAR6_DATA_GAPS?.summary?.total_countries || 48);
+        const activeCore = typeof getActiveCoreCountries === 'function'
+          ? getActiveCoreCountries()
+          : ['KEN', 'RWA', 'TZA', 'MUS', 'GHA', 'NGA', 'ZMB'];
+        const vantagesCount = (typeof SURVEY_BASELINE !== 'undefined')
+          ? ['teachers', 'providers', 'experts'].filter(k => Boolean(SURVEY_BASELINE[k])).length || 3
+          : 3;
+        const pillarsCount = (typeof UNESCO_PILLAR_META !== 'undefined' && Array.isArray(UNESCO_PILLAR_META))
+          ? UNESCO_PILLAR_META.length
+          : 6;
         grid.innerHTML = `
           <div class="bg-white/5 backdrop-blur-sm rounded-lg p-3.5 border border-white/10">
-            <div class="text-2xl font-black text-sky-400">48</div>
+            <div class="text-2xl font-black text-sky-400">${ssaCountriesCount}</div>
             <div class="text-xs text-slate-300 font-medium">Nations Monitored</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Sub-Saharan Africa</div>
           </div>
           <div class="bg-white/5 backdrop-blur-sm rounded-lg p-3.5 border border-white/10">
-            <div class="text-2xl font-black text-teal-400">3</div>
+            <div class="text-2xl font-black text-teal-400">${vantagesCount}</div>
             <div class="text-xs text-slate-300 font-medium">Survey Vantages</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Teachers · Providers · Experts</div>
           </div>
           <div class="bg-white/5 backdrop-blur-sm rounded-lg p-3.5 border border-white/10">
-            <div class="text-2xl font-black text-amber-400">6</div>
+            <div class="text-2xl font-black text-amber-400">${pillarsCount}</div>
             <div class="text-xs text-slate-300 font-medium">UNESCO Pillars</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Construct Codebook</div>
           </div>
           <div class="bg-white/5 backdrop-blur-sm rounded-lg p-3.5 border border-white/10">
-            <div class="text-2xl font-black text-rose-400">7</div>
+            <div class="text-2xl font-black text-rose-400">${activeCore.length}</div>
             <div class="text-xs text-slate-300 font-medium">Focus Economies</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">KEN · RWA · TZA · MUS · GHA · NGA · ZMB</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${activeCore.join(' · ')}</div>
           </div>
         `;
       } else {
@@ -6177,6 +6790,7 @@
       }
 
       renderAddCountryDropdown();
+      if (typeof renderInteractiveHeatmap === 'function') renderInteractiveHeatmap();
     }
 
     function removeCountryFromDashboard(iso) {
@@ -6258,7 +6872,7 @@
         gap2Score: 'Score: 8 / 15',
         gap3Score: 'Score: 10 / 15',
         net: '35.0%', elec: '67.1%', bb: '3.0',
-        gdp: '$6,650', edbudget: '18.4%', data: '4.3% GDP',
+        gdp: '$6,650', edbudget: '18.4%', data: '4.3% GNI',
         lang: 'Kiswahili', aiscore: '62%', ptr: '30.7',
         desc1: 'Above SSA median internet access (35%), but rural grid cuts force teachers to pay for mobile data out of pocket.',
         desc2: 'Strong national budgetary commitment (18.4% of budget per IMF COFOG; 27.9% WB), but provider monetization remains heavily direct-to-consumer.',
@@ -6314,7 +6928,7 @@
             desc: 'Ministries borrow heavily for initial hardware imports ($150M+ DLP tablets) while 92.5% of education budget is locked in recurrent salaries, leaving 0% for maintenance.',
             speedMobile: '70.7', speedMedian: '23.6', latency: '42.2ms',
             speedNote: '⚠ Ookla tiles skew urban (Speedtest app users). Median tile (23.6 Mbps) better proxies non-urban reachability. Fixed broadband median: 19.2 Mbps across 12,414 tiles.',
-            learningPoverty: '79.3%', schoolPower: '82.6%', recurrentLock: '92.5%', outreachRate: '18.8% (World Bank 2023)'
+            learningPoverty: '79.3% (WB 2023)', schoolPower: '69.6% (UIS 2023)', recurrentLock: '92.5% (UIS 2015)', outreachRate: '18.8% (WB LPV.SD 2023)'
           }
         }
       },
@@ -6327,7 +6941,7 @@
         gap2Score: 'Score: 10 / 15',
         gap3Score: 'Score: 11 / 15',
         net: '31.7%', elec: '65.2%', bb: '0.6',
-        gdp: '$3,785', edbudget: '14.6%', data: '7.6% GDP',
+        gdp: '$3,785', edbudget: '14.6%', data: '7.6% GNI',
         lang: 'Kinyarwanda', aiscore: '38%', ptr: '59.5',
         desc1: 'Fixed broadband is near-zero (0.6/100). Rural schools rely exclusively on intermittent mobile connections.',
         desc2: 'Data cost burden is severe (7.6% of per capita monthly income). High structural dependence on donor pilot grants.',
@@ -6383,7 +6997,7 @@
             desc: 'World Bank Quality Basic Education loans inject $329M+, constructing thousands of classrooms. Yet maintenance CapEx is vulnerable once donor project cycles conclude.',
             speedMobile: '32.7', speedMedian: '17.8', latency: '38.9ms',
             speedNote: 'Kigali 4G speed reaches ~32.7 Mbps, but hilly rural sectors experience frequent packet drops and 3G throttle fallbacks (median 17.8 Mbps).',
-            learningPoverty: '86.5%', schoolPower: '60.8%', recurrentLock: '79.0%', outreachRate: '12.3% (Primary Net Out-of-School)'
+            learningPoverty: 'Unreported', schoolPower: '86.4% (UIS 2025)', recurrentLock: '77.0% (UIS 2025)', outreachRate: '0.2% (UIS 2025)'
           }
         }
       },
@@ -6396,7 +7010,7 @@
         gap2Score: 'Score: 10 / 15',
         gap3Score: 'Score: 12 / 15',
         net: '31.2%', elec: '33.7%', bb: '0.2',
-        gdp: '$4,227', edbudget: '13.4%', data: '6.2% GDP',
+        gdp: '$4,227', edbudget: '13.4%', data: '6.2% GNI',
         lang: 'Kiswahili', aiscore: '58%', ptr: '50.6',
         desc1: 'Fixed broadband is virtually non-existent (0.25/100). Rural school power is 37.3%, making battery/solar mandatory.',
         desc2: 'Data burden reaches 6.2% of average income. Education commands only 13.4% of total government budget.',
@@ -6452,7 +7066,7 @@
             desc: 'World Bank BOOST project injects $588M to expand primary learning. Yet with only 37.3% primary school electrification, offline solar microservers are non-negotiable.',
             speedMobile: '59.5', speedMedian: '23.4', latency: '45.9ms',
             speedNote: 'Fixed broadband is 0.25 per 100. Cell tower coverage along rural highways drops to 2G/EDGE in interior farming wards.',
-            learningPoverty: '82.0%', schoolPower: '37.3%', recurrentLock: '91.2%', outreachRate: '16.4% (Primary Out-of-School Proxy)'
+            learningPoverty: 'Unreported', schoolPower: '68.0% (UIS 2024)', recurrentLock: 'Unreported', outreachRate: '16.4% (UIS 2024)'
           }
         }
       },
@@ -6465,7 +7079,7 @@
         gap2Score: 'Score: 9 / 15',
         gap3Score: 'Score: 10 / 15',
         net: '72.2%', elec: '82.6%', bb: '0.7',
-        gdp: '$8,051', edbudget: '13.2%', data: '3.8% GDP',
+        gdp: '$8,051', edbudget: '13.2%', data: '3.8% GNI',
         lang: 'English/Akan', aiscore: '28%', ptr: '27.0',
         desc1: 'High national power (91.9%) and internet usage (72.2%), yet school electrification registry reports only 25.0%.',
         desc2: 'Relatively affordable data (3.8% income), but education receives only 13.2% of the national budget.',
@@ -6521,7 +7135,7 @@
             desc: 'The Ghana Accountability for Learning Outcomes Project (GALOP) equips low-performing schools. Still, only 13.2% of government expenditure goes to education.',
             speedMobile: '30.5', speedMedian: '21.1', latency: '36.6ms',
             speedNote: 'Fixed broadband is low (0.66/100). Mobile speeds in Greater Accra average ~30.5 Mbps, while northern regions suffer higher latency.',
-            learningPoverty: '74.2%', schoolPower: '25.0%', recurrentLock: '89.0%', outreachRate: '11.8% (Primary Net Out-of-School)'
+            learningPoverty: 'Unreported', schoolPower: '38.8% (UIS 2021)', recurrentLock: 'Unreported', outreachRate: '4.8% (UIS 2024)'
           }
         }
       },
@@ -6534,7 +7148,7 @@
         gap2Score: 'Score: 11 / 15',
         gap3Score: 'Score: 13 / 15',
         net: '41.2%', elec: '23.5%', bb: '0.1',
-        gdp: '$9,100', edbudget: '3.0%', data: '4.8% GDP',
+        gdp: '$9,100', edbudget: '3.0%', data: '4.8% GNI',
         lang: 'Hausa/Yoruba/Igbo', aiscore: '32%', ptr: '45.0',
         desc1: 'Fixed broadband is 0.08 per 100. Rural electricity is 23.5%, forcing entire schools onto private generator fuel.',
         desc2: 'Shockingly low federal education allocation (2.98% of government budget), leaving digital infrastructure completely dependent on private EdTech startups.',
@@ -6590,7 +7204,7 @@
             desc: 'Nigeria’s federal education budget is just 2.98% of spending. World Bank AGILE ($500M) and EdoBEST ($75M) sustain digital pedagogy in targeted states.',
             speedMobile: '39.3', speedMedian: '19.5', latency: '56.1ms',
             speedNote: 'Fixed broadband is virtually zero (0.08/100). Urban mobile networks in Lagos/Abuja lift the mean (39.3 Mbps), while median tiles (19.5 Mbps) and rural northern zones lag.',
-            learningPoverty: '70.0%', schoolPower: '28.0%', recurrentLock: '94.2%', outreachRate: '22.0% (Largest Out-of-School Population in SSA)'
+            learningPoverty: 'Unreported', schoolPower: 'Unreported', recurrentLock: 'Unreported', outreachRate: '24.3% (UIS 2023)'
           }
         }
       },
@@ -6603,7 +7217,7 @@
         gap2Score: 'Score: 10 / 15',
         gap3Score: 'Score: 14 / 15',
         net: '17.1%', elec: '31.3%', bb: '0.8',
-        gdp: '$4,221', edbudget: '14.6%', data: '6.8% GDP',
+        gdp: '$4,221', edbudget: '14.6%', data: '6.8% GNI',
         lang: 'Bemba/Nyanja', aiscore: '18%', ptr: '42.1',
         desc1: 'Critical energy constraint: only 31.3% of rural schools have electricity. Fixed broadband is 0.8/100.',
         desc2: '1GB of monthly EdTech data costs ~6.8% of average monthly income. Schools have minimal IT maintenance budget.',
@@ -6659,7 +7273,7 @@
             desc: 'With macroeconomic debt restructuring consuming fiscal space, capital spending on school technology is almost entirely dependent on international donor grants.',
             speedMobile: '48.3', speedMedian: '22.1', latency: '50.6ms',
             speedNote: 'Fixed broadband is 0.79 per 100. Rural mobile towers experience chronic load-shedding and battery theft.',
-            learningPoverty: '98.5%', schoolPower: '36.4%', recurrentLock: '92.2%', outreachRate: '19.2% (Primary Net Out-of-School)'
+            learningPoverty: '98.5% (WB 2019)', schoolPower: '57.8% (UIS 2024)', recurrentLock: '92.2% (UIS 2016)', outreachRate: '3.5% (UIS 2024)'
           }
         }
       },
@@ -6672,7 +7286,7 @@
         gap2Score: 'Score: 4 / 15',
         gap3Score: 'Score: 10 / 15',
         net: '73.3%', elec: '100.0%', bb: '28.0',
-        gdp: '$31,697', edbudget: '10.3%', data: '0.9% GDP',
+        gdp: '$31,697', edbudget: '10.3%', data: '0.9% GNI',
         lang: 'English/Creole', aiscore: '28%', ptr: '16.2',
         desc1: 'Complete 100% rural power and 28/100 fixed broadband. Infrastructure assumptions of global EdTech tools are fully satisfied.',
         desc2: 'High per capita income ($31,697 PPP) reduces data costs to negligible levels (<1% of monthly income).',
@@ -6728,7 +7342,7 @@
             desc: 'With GDP per capita at $31,697 PPP, Mauritius finances technology renewal from domestic revenue, demonstrating complete resilience against donor withdrawal.',
             speedMobile: '180.5', speedMedian: '120.8', latency: '28.5ms',
             speedNote: 'Island-wide 4G/5G and dense fiber backhaul deliver consistent high-speed connectivity across both urban and rural districts.',
-            learningPoverty: '18.0%', schoolPower: '100.0%', recurrentLock: '82.0%', outreachRate: '1.2% (Universal Primary Completion)'
+            learningPoverty: 'Unreported', schoolPower: '100.0% (UIS 2025)', recurrentLock: 'Unreported', outreachRate: '0.6% (UIS 2025)'
           }
         }
       }
@@ -7062,7 +7676,8 @@
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       });
       const last = coords[coords.length - 1].split(',');
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block align-middle shrink-0" aria-label="10-year trend"><polyline fill="none" stroke="${strokeColor}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" /><circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${strokeColor}" /></svg>`;
+      const spanLbl = `${pts[0].y}–${pts[pts.length - 1].y} trend`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block align-middle shrink-0" aria-label="${spanLbl}"><title>${spanLbl}</title><polyline fill="none" stroke="${strokeColor}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" /><circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${strokeColor}" /></svg>`;
     }
 
     function openTrendModal(iso, sourceType, key, title) {
@@ -7079,6 +7694,8 @@
       }
       const isDhs = sourceType === 'dhs';
       const isOokla = sourceType === 'ookla';
+      const isMlab = sourceType === 'mlab';
+      const isWdi = sourceType === 'wdi';
       const activeComp = (typeof _comparisonIso !== 'undefined' && _comparisonIso && typeof _activeIso !== 'undefined' && _activeIso && _comparisonIso !== _activeIso)
         ? _comparisonIso
         : null;
@@ -7138,7 +7755,11 @@
         ? `DHS Program API (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]}`
         : isOokla
           ? `Ookla Speedtest Open Data (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]}`
-          : `UNESCO UIS Public API (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]}`;
+          : isMlab
+            ? `Measurement Lab (M-Lab) NDT National (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]} (${allYears.length} mo)`
+            : isWdi
+              ? `World Bank WDI / 6-Pillars (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]}`
+              : `UNESCO UIS Public API (${key}) · ${allYears[0]}–${allYears[allYears.length - 1]}`;
 
       const swatch = (color, dash = '') => `<svg width="22" height="10" viewBox="0 0 22 10" class="inline-block shrink-0" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="${color}" stroke-width="2.4" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''} /><circle cx="11" cy="5" r="2.6" fill="${color}" /></svg>`;
 
@@ -7207,6 +7828,76 @@
         })
         .catch(() => {});
     }
+
+    // Hydrate dynamic date-range labels and aggregate KPIs from loaded data bundles
+    (function hydrateDynamicYearLabels() {
+      const apply = () => {
+        const mfMeta = window.MACRO_FISCAL_DATA?.metadata || (typeof MACRO_FISCAL_DATA !== 'undefined' ? MACRO_FISCAL_DATA?.metadata : null);
+        const mfWin = mfMeta?.coverage_window;
+        if (mfWin) {
+          const pretty = String(mfWin).replace('-', '–');
+          const badge = document.getElementById('macro-fiscal-window-badge');
+          if (badge) badge.textContent = `${pretty} Harmonized Window`;
+          const years = String(mfWin).split(/[-–]/).map(Number);
+          const span = (years.length === 2 && Number.isFinite(years[0]) && Number.isFinite(years[1])) ? (years[1] - years[0] + 1) : 8;
+          const splitLbl = document.getElementById('macro-aid-split-label');
+          if (splitLbl) splitLbl.textContent = `${span}-Yr Harmonized Aid Split:`;
+          const footer = document.getElementById('macro-fiscal-source-footer');
+          if (footer) {
+            let txt = footer.textContent.replace(/COFOG\s+\d{4}[–-]\d{4}/, `COFOG ${pretty}`);
+            if (mfMeta.iati_cleaned_transactions != null && mfMeta.iati_raw_records != null) {
+              txt = txt.replace(
+                /\([\d,]+\s+cleaned SSA transactions;\s+[\d,]+\s+raw API records\)/,
+                `(${Number(mfMeta.iati_cleaned_transactions).toLocaleString()} cleaned SSA transactions; ${Number(mfMeta.iati_raw_records).toLocaleString()} raw API records)`
+              );
+            }
+            footer.textContent = txt;
+          }
+        }
+        if (mfMeta && mfMeta.total_education_aid_usd_m != null && mfMeta.total_ict_aid_usd_m != null) {
+          const eduM = Number(mfMeta.total_education_aid_usd_m);
+          const ictM = Number(mfMeta.total_ict_aid_usd_m);
+          const totalM = eduM + ictM;
+          if (totalM > 0) {
+            const eduPct = ((eduM / totalM) * 100).toFixed(1);
+            const ictPct = (100 - parseFloat(eduPct)).toFixed(1);
+            const fmtM = (v) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
+            const elTot = document.getElementById('macro-aid-total');
+            if (elTot) elTot.textContent = `${fmtM(totalM)} Total`;
+            const elEduBar = document.getElementById('macro-aid-edu-bar');
+            if (elEduBar) { elEduBar.style.width = `${eduPct}%`; elEduBar.title = `Education Aid: ${fmtM(eduM)} (${eduPct}%)`; }
+            const elIctBar = document.getElementById('macro-aid-ict-bar');
+            if (elIctBar) { elIctBar.style.width = `${ictPct}%`; elIctBar.title = `Central ICT Aid: ${fmtM(ictM)} (${ictPct}%)`; }
+            const elEduLbl = document.getElementById('macro-aid-edu-label');
+            if (elEduLbl) elEduLbl.textContent = `Edu: ${fmtM(eduM)} (${eduPct}%)`;
+            const elIctLbl = document.getElementById('macro-aid-ict-label');
+            if (elIctLbl) elIctLbl.textContent = `ICT: ${fmtM(ictM)} (${ictPct}%)`;
+          }
+        }
+        const heroNations = document.getElementById('hero-landing-nations-val');
+        if (heroNations) {
+          const ssaCount = (typeof MATRIX_COUNTRIES !== 'undefined' && Array.isArray(MATRIX_COUNTRIES))
+            ? MATRIX_COUNTRIES.filter(c => c.region === 'SSA').length
+            : (window.PILLAR6_DATA_GAPS?.summary?.total_countries || null);
+          if (ssaCount) heroNations.textContent = `${ssaCount} SSA Nations`;
+        }
+        const mlabPeriods = window.TRENDS_DATA?.countries?.KEN?.mlab?.download_p50?.series;
+        if (Array.isArray(mlabPeriods) && mlabPeriods.length > 1) {
+          const mlabWinEl = document.getElementById('mlab-digest-window');
+          if (mlabWinEl) mlabWinEl.textContent = `${mlabPeriods[0].y} to ${mlabPeriods[mlabPeriods.length - 1].y}`;
+        }
+        const uisR = window.TRENDS_DATA?.metadata?.ranges?.uis;
+        if (uisR && uisR.min && uisR.max) {
+          const p6 = document.getElementById('pillar6-source-footer');
+          if (p6) p6.textContent = `Sources: UNESCO UIS API (${uisR.min}–${uisR.max}), UNICEF MICS FLS/LG SDMX, Uwezo CLA (KEN/TZA).`;
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', apply);
+      } else {
+        apply();
+      }
+    })();
 
     let _activeVoiceQuoteIndex = 0;
 
@@ -7549,7 +8240,7 @@
       const cEl = document.getElementById('profile-voice-citation');
       const bEl = document.getElementById('profile-voice-count-badge');
       if (qEl) qEl.textContent = selected.quote.replace(/^[“"]|[”"]$/g, '');
-      if (cEl) cEl.textContent = selected.cite.replace(/:$/, '');
+      if (cEl) cEl.innerHTML = formatCitationLinks(selected.cite.replace(/:$/, ''));
       if (bEl) bEl.textContent = `${idx + 1} / ${quotes.length}`;
     }
 
@@ -7935,7 +8626,42 @@
       return { text: 'text-rose-700', barColor: 'bg-rose-500', badgeClass: 'bg-rose-100 text-rose-800 border border-rose-200', badgeText: 'Severe Power Void (<45%)' };
     }
 
+    function jumpToCitation(num) {
+      const details = document.getElementById('appendix-citations-details');
+      if (details) details.open = true;
+      const el = document.getElementById(`citation-item-${num}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('bg-amber-100', 'ring-2', 'ring-amber-300');
+        setTimeout(() => el.classList.remove('bg-amber-100', 'ring-2', 'ring-amber-300'), 2200);
+      }
+    }
+
+    function escapeBasicHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatCitationLinks(text) {
+      return escapeBasicHtml(text).replace(/\[Citation\s+([\d,\s]+)\]/g, (_, nums) => {
+        const links = nums.split(',').map(s => s.trim()).filter(Boolean).map(n =>
+          `<a href="#citation-item-${n}" onclick="jumpToCitation(${n}); return false;" class="text-blue-600 hover:text-blue-800 hover:underline font-mono">[${n}]</a>`
+        ).join(',');
+        return `<sup class="ml-0.5 text-[9px] font-semibold align-super">${links}</sup>`;
+      });
+    }
+
+    function formatYmLabel(ym) {
+      const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+      if (!m) return String(ym || '');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const idx = parseInt(m[2], 10) - 1;
+      return `${months[idx] || m[2]} ${m[1]}`;
+    }
+
     function getRecurrentSemantics(num) {
+      if (!Number.isFinite(num)) {
+        return { text: 'text-slate-500', badgeClass: 'bg-slate-100 text-slate-600 border border-slate-200', badgeText: 'Unreported in UIS/WB API' };
+      }
       if (num < 85) {
         return { text: 'text-emerald-700', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', badgeText: 'Healthy OpEx Margin (>15%)' };
       } else if (num <= 90) {
@@ -7945,6 +8671,9 @@
     }
 
     function getPovSemantics(num) {
+      if (!Number.isFinite(num)) {
+        return { text: 'text-slate-500', badgeClass: 'bg-slate-100 text-slate-600 border border-slate-200', badgeText: 'Unreported in WB/UIS API' };
+      }
       if (num <= 35) {
         return { text: 'text-emerald-700', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', badgeText: 'Benchmark Low Poverty' };
       } else if (num <= 75) {
@@ -8227,17 +8956,17 @@
                 </div>
                 <span class="text-[9px] text-slate-400 group-hover:text-blue-600 block font-mono">Urb vs Rur · Dim 1 ↗</span>
               </button>
-              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group" title="Jump to Dimension 1: Citizen Demand & Deficits">
+              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0 overflow-hidden" title="Jump to Dimension 1: Citizen Demand & Deficits">
                 <span class="text-[10px] text-slate-500 block metric-tip" data-tip="Citizens rating govt education handling 'fairly/very badly'.\nSource: Afrobarometer ${round.toUpperCase()}">Citizen Dissatisfaction</span>
-                <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono">
-                  <span class="text-blue-700">${urb.citDissat}</span> · <span class="text-rose-700">${rur.citDissat}</span>
+                <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono break-words">
+                  <span class="text-blue-700">${String(urb.citDissat || 'N/A').replace(/\s*\([^)]+\)/, '')}</span> · <span class="text-rose-700">${String(rur.citDissat || 'N/A').replace(/\s*\([^)]+\)/, '')}</span>
                 </div>
                 <span class="text-[9px] text-slate-400 group-hover:text-blue-600 block font-mono">Urb vs Rur · Dim 1 ↗</span>
               </button>
-              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group" title="Jump to Dimension 1: Citizen Demand & Deficits">
+              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0 overflow-hidden" title="Jump to Dimension 1: Citizen Demand & Deficits">
                 <span class="text-[10px] text-slate-500 block metric-tip" data-tip="Citizens ranking education in top 3 national priorities.\nSource: Afrobarometer ${round.toUpperCase()}">Citizen Edu Priority</span>
-                <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono">
-                  <span class="text-blue-700">${urb.citPriority}</span> · <span class="text-rose-700">${rur.citPriority}</span>
+                <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono break-words">
+                  <span class="text-blue-700">${String(urb.citPriority || 'N/A').replace(/\s*\([^)]+\)/, '')}</span> · <span class="text-rose-700">${String(rur.citPriority || 'N/A').replace(/\s*\([^)]+\)/, '')}</span>
                 </div>
                 <span class="text-[9px] text-slate-400 group-hover:text-blue-600 block font-mono">Urb vs Rur · Dim 1 ↗</span>
               </button>
@@ -8303,21 +9032,32 @@
       const litLabel = litSources[iso] || 'Standardized Assessment';
 
       const assessSource = (iso === 'KEN' || iso === 'TZA') ? 'Uwezo' : (iso === 'GHA' || iso === 'NGA' ? 'PAL Network / SDI' : (iso === 'ZMB' ? 'NAS / SACMEQ' : (iso === 'MUS' ? 'SACMEQ' : 'SDI')));
-      const lens1Source = iso === 'RWA' ? 'RGB Citizen Report Card · World Bank SDI' : `Afrobarometer R9 (2021-23) & R10 (2024-25) · ${assessSource}`;
+      const lens1Source = iso === 'RWA' ? 'RGB Citizen Report Card · World Bank SDI' : `Afrobarometer R9 (2021-23) & R10 (2024-26) · ${assessSource}`;
 
       const dissatSem = getDissatSemantics(dDem.citDissat);
       const litSem = getLitSemantics(dDem.citLit);
+      const formatRoundMetric = (rawVal, baseClass) => {
+        const text = String(rawVal || 'N/A').trim();
+        const parenMatch = text.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (parenMatch) {
+          const main = parenMatch[1].trim();
+          const note = parenMatch[2].trim();
+          return `<div class="${baseClass} leading-tight break-words">${main}</div><div class="text-[9px] leading-tight text-slate-400 font-normal break-words mt-0.5">(${note})</div>`;
+        }
+        const sizeAdjusted = text.length > 7 ? baseClass.replace(/text-(?:xl|base)/, 'text-xs leading-tight') : baseClass;
+        return `<div class="${sizeAdjusted} break-words">${text}</div>`;
+      };
       const renderRoundComparison = (r9Value, r10Value, r10Class, r10Badge) => `
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1 my-1.5 text-center">
-          <div>
+        <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 my-1.5 text-center">
+          <div class="min-w-0">
             <div class="text-[9px] text-slate-400 font-mono font-bold">R9 · 2021-23</div>
-            <div class="text-base font-bold text-slate-400 tracking-tight">${r9Value || 'N/A'}</div>
+            ${formatRoundMetric(r9Value, 'text-sm sm:text-base font-bold text-slate-400 tracking-tight')}
           </div>
-          <span class="text-slate-400 text-sm font-bold" aria-hidden="true">→</span>
-          <div>
-            <div class="text-[9px] text-indigo-600 font-mono font-bold">R10 · 2024-25</div>
-            <div class="text-xl font-black ${r10Class} tracking-tight">${r10Value || 'N/A'}</div>
-            ${r10Badge}
+          <span class="text-slate-400 text-sm font-bold shrink-0" aria-hidden="true">→</span>
+          <div class="min-w-0">
+            <div class="text-[9px] text-indigo-600 font-mono font-bold">R10 · 2024-26</div>
+            ${formatRoundMetric(r10Value, `text-lg sm:text-xl font-black ${r10Class} tracking-tight`)}
+            <div class="mt-1">${r10Badge}</div>
           </div>
         </div>`;
 
@@ -8333,7 +9073,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
           <!-- Citizen Priority -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of surveyed citizens who rank education among their top 3 national development priorities (Afrobarometer).">Citizen Priority</span>
@@ -8351,7 +9091,7 @@
           </div>
 
           <!-- Dissatisfaction -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of citizens reporting that government is handling public education 'fairly badly' or 'very badly' (Afrobarometer).">Dissatisfaction</span>
@@ -8369,7 +9109,7 @@
           </div>
 
           <!-- Foundational Literacy -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of Grade 3-5 primary pupils able to read and comprehend a simple paragraph in national assessments (${litLabel}).">Basic Literacy</span>
@@ -9146,24 +9886,41 @@
       const hasComp = Boolean(isComparison || (_comparisonIso && _comparisonIso !== _activeIso && countryData[_comparisonIso]));
       const aidKey = (isComparison ? 'comp_' : 'main_') + iso;
       const aidMode = _aidChartMode[aidKey] || 'both';
+      const aidYears = Array.isArray(ext.annual_timeseries) ? ext.annual_timeseries.map(r => r.year).filter(Boolean).sort((a, b) => a - b) : [];
+      const aidStart = aidYears.length ? aidYears[0] : 2017;
+      const aidEnd = aidYears.length ? aidYears[aidYears.length - 1] : 2024;
+      const aidSpan = aidYears.length ? aidYears.length : (aidEnd - aidStart + 1);
+      const aidWindow = `${aidStart}–${aidEnd}`;
       const aidTitle = aidMode === 'ict'
-        ? 'ICT / Telecom Aid Disbursements (2017–2024)'
-        : (aidMode === 'edu' ? 'Education Aid Disbursements (2017–2024)' : 'Education vs. ICT Aid Disbursements (2017–2024)');
+        ? `ICT / Telecom Aid Disbursements (${aidWindow})`
+        : (aidMode === 'edu' ? `Education Aid Disbursements (${aidWindow})` : `Education vs. ICT Aid Disbursements (${aidWindow})`);
       const aidTotalNum = aidMode === 'ict'
         ? (ext.ict_disbursed_8yr_usd_m || 0)
         : (aidMode === 'edu' ? (ext.education_disbursed_8yr_usd_m || 0) : ((ext.education_disbursed_8yr_usd_m || 0) + (ext.ict_disbursed_8yr_usd_m || 0)));
-      const aidTotalLabel = aidMode === 'ict' ? 'ICT 8-Yr' : (aidMode === 'edu' ? 'Edu 8-Yr' : 'Combined 8-Yr');
+      const aidTotalLabel = aidMode === 'ict' ? `ICT ${aidSpan}-Yr` : (aidMode === 'edu' ? `Edu ${aidSpan}-Yr` : `Combined ${aidSpan}-Yr`);
+      const ooklaObj = window.TRENDS_DATA?.countries?.[iso]?.ookla || {};
+      const ooklaTrendKey = ooklaObj.school_mobile_dl?.series?.length > 1 ? 'school_mobile_dl' : 'mobile_dl';
+      const ooklaSeries = ooklaObj[ooklaTrendKey]?.series || [];
+      const ooklaFirstQtr = ooklaSeries.length ? ooklaSeries[0].y : '';
+      const ooklaLatestQtr = ooklaObj[ooklaTrendKey]?.latest_quarter || ooklaObj.mobile_dl?.latest_quarter || 'latest';
+      const ooklaRangeLabel = (ooklaFirstQtr && ooklaFirstQtr !== ooklaLatestQtr) ? `${ooklaFirstQtr}–${ooklaLatestQtr}` : ooklaLatestQtr;
+      const mlabObj = window.TRENDS_DATA?.countries?.[iso]?.mlab?.download_p50 || null;
+      const mlabSeries = mlabObj?.series || [];
+      const mlabRange = mlabSeries.length > 1 ? `${formatYmLabel(mlabSeries[0].y)} – ${formatYmLabel(mlabSeries[mlabSeries.length - 1].y)}` : '';
+      const mlabFirst = mlabSeries.length ? mlabSeries[0].v : null;
+      const mlabLast = mlabSeries.length ? mlabSeries[mlabSeries.length - 1].v : null;
+      const mlabDeltaPct = (mlabFirst && mlabFirst > 0 && Number.isFinite(mlabLast)) ? Math.round(((mlabLast - mlabFirst) / mlabFirst) * 100) : null;
 
-      const recurNum = parseFloat(dd.lens4?.recurrentLock || '90') || 0;
+      const recurNum = parseFloat(dd.lens4?.recurrentLock);
       const recurSem = getRecurrentSemantics(recurNum);
 
-      const povNum = parseFloat(dd.lens4?.learningPoverty || '80') || 0;
+      const povNum = parseFloat(dd.lens4?.learningPoverty);
       const povSem = getPovSemantics(povNum);
 
       return `
         <div class="mb-5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
-            <span class="font-mono text-[11px] font-bold text-slate-700">${dom.source || 'IMF COFOG'} · ${ext.source || 'IATI Datastore'} · Ookla Q3 2026</span>
+            <span class="font-mono text-[11px] font-bold text-slate-700">${dom.source || 'IMF COFOG'} · ${ext.source || 'IATI Datastore'} · Ookla ${ooklaLatestQtr}${mlabRange ? ` · M-Lab ${mlabRange}` : ''}</span>
             <span class="badge-pill ${cliffBadgeClass} text-[10px] font-bold metric-tip" data-tip="${cliffTierTip}">${cliff.cliff_risk_tier || 'Fiscal Vulnerability — tap for details'} ⓘ</span>
           </div>
           <h4 class="text-base sm:text-lg font-bold text-slate-900 font-serif mb-1">The CapEx Trap &amp; Recurrent Budget Cliff</h4>
@@ -9180,7 +9937,7 @@
                   <span>${aidTitle}</span>
                   <span class="text-[10px] font-normal text-slate-500 font-mono">IATI ($M USD)</span>
                 </div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Annual development assistance timeline · Click KPI cards to filter [Citation 9]</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Annual development assistance timeline · Click KPI cards to filter<sup class="ml-0.5 text-[9px] font-semibold align-super"><a href="#citation-item-9" onclick="jumpToCitation(9); return false;" class="text-blue-600 hover:text-blue-800 hover:underline font-mono">[9]</a></sup></div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">${aidTotalLabel}: $${aidTotalNum.toLocaleString()}M</span>
@@ -9193,9 +9950,9 @@
               ${renderAidBars(ext.annual_timeseries, aidMode)}
             </div>
             <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] text-slate-500 font-mono mt-1.5 px-1">
-              <span>2017 Baseline</span>
-              <span class="font-bold text-amber-700">2020 COVID Surge</span>
-              <span>2024 Close</span>
+              <span>${aidStart} Baseline</span>
+              ${aidYears.includes(2020) ? '<span class="font-bold text-amber-700">2020 COVID Surge</span>' : ''}
+              <span>${aidEnd} Close</span>
             </div>
           </div>
 
@@ -9206,13 +9963,13 @@
                 <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Aid Allocation Split</span>
                 <span class="badge-pill bg-purple-100 text-purple-800 text-[9px] font-bold">Aid Allocation Ratio</span>
               </div>
-              <div class="text-[11px] text-slate-500 mb-2">Education Aid vs. Central ICT Infrastructure [Citation 9]</div>
+              <div class="text-[11px] text-slate-500 mb-2">Education Aid vs. Central ICT Infrastructure<sup class="ml-0.5 text-[9px] font-semibold align-super"><a href="#citation-item-9" onclick="jumpToCitation(9); return false;" class="text-blue-600 hover:text-blue-800 hover:underline font-mono">[9]</a></sup></div>
             </div>
             <div>
               ${renderAidDonutChart(ext.education_disbursed_8yr_usd_m, ext.ict_disbursed_8yr_usd_m, iso, aidKey, aidMode)}
             </div>
             <div class="mt-2 text-[10px] text-slate-500 italic leading-snug">
-              IATI Datastore cumulative (2017–24). Over 95% of aid flows into curriculum/devices, while under 5% funds the underlying ICT infrastructure.
+              IATI Datastore cumulative (${aidWindow}). Over 95% of aid flows into curriculum/devices, while under 5% funds the underlying ICT infrastructure.
             </div>
           </div>
         </div>
@@ -9251,16 +10008,21 @@
           </div>`;
           })()}
 
-          <!-- Ookla Q3 2026 Network Performance -->
+          <!-- Ookla Network Performance & M-Lab 3-Yr National Trend -->
           ${(() => {
-            const ooklaSpark = typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'ookla', 'mobile_dl', '#0284c7') : '';
+            const ooklaSpark = typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'ookla', ooklaTrendKey, '#0284c7') : '';
             const hasOoklaTrend = Boolean(ooklaSpark);
+            const ooklaModalTitle = ooklaTrendKey === 'school_mobile_dl'
+              ? 'Ookla School-Area Mobile Download Speed (National, Test-Weighted Mbps)'
+              : 'Ookla Mobile Download Speed (Mbps)';
+            const mlabSpark = typeof renderMicroSparkline === 'function' ? renderMicroSparkline(iso, 'mlab', 'download_p50', '#4f46e5') : '';
+            const hasMlabTrend = Boolean(mlabSpark);
             return `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between ${hasOoklaTrend ? 'cursor-pointer hover:border-blue-300 transition' : ''}" ${hasOoklaTrend ? `onclick="openTrendModal('${iso}', 'ookla', 'mobile_dl', 'Ookla Mobile Download Speed (Mbps)')"` : ''}>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Ookla Speedtest Q3 2026 actual performance metrics. High urban speeds mask severe rural non-urban throttling and latency spikes. Click to view quarterly trend.">Ookla Network Reality (Q3 2026)</span>
-                ${ooklaSpark}
+              <div class="flex items-center justify-between mb-1 ${hasOoklaTrend ? 'cursor-pointer hover:opacity-80' : ''}" ${hasOoklaTrend ? `onclick="openTrendModal('${iso}', 'ookla', '${ooklaTrendKey}', '${ooklaModalTitle}')"` : ''}>
+                <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Ookla Speedtest (${ooklaRangeLabel}) performance metrics around schools. High urban speeds mask rural throttling and latency spikes. Click to view quarterly trend.">Ookla School-Area Speed (${ooklaRangeLabel})</span>
+                <span class="inline-flex items-center gap-1">${ooklaSpark}${hasOoklaTrend ? '<span class="text-[9px] font-mono text-blue-600 font-semibold">↗</span>' : ''}</span>
               </div>
               <div class="grid grid-cols-3 gap-2 my-2 text-center">
                 <div class="bg-white p-2 rounded-lg border border-slate-200">
@@ -9276,10 +10038,18 @@
                   <div class="text-sm sm:text-base font-black text-slate-800">${dd.lens4?.latency || '-'}</div>
                 </div>
               </div>
+              ${hasMlabTrend ? `
+              <div class="mt-1.5 mb-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2 cursor-pointer hover:border-indigo-300 transition" onclick="openTrendModal('${iso}', 'mlab', 'download_p50', 'M-Lab National Median Download Speed (${mlabRange}, Mbps)')">
+                <div class="text-[10px] text-slate-600 font-mono">
+                  <span class="font-bold text-indigo-700">M-Lab National</span> (${mlabRange}):
+                  <strong class="text-slate-800">${mlabFirst?.toFixed(1)} → ${mlabLast?.toFixed(1)} Mbps</strong>
+                  ${mlabDeltaPct !== null ? `<span class="ml-1 font-bold ${mlabDeltaPct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">(${mlabDeltaPct >= 0 ? '+' : ''}${mlabDeltaPct}%)</span>` : ''}
+                </div>
+                <span class="inline-flex items-center gap-1 shrink-0">${mlabSpark}<span class="text-[9px] font-mono text-indigo-600 font-semibold">↗</span></span>
+              </div>` : ''}
             </div>
-            <div class="text-[10px] text-slate-500 italic leading-snug pt-1 flex items-center justify-between gap-2">
+            <div class="text-[10px] text-slate-500 italic leading-snug pt-1">
               <span>${dd.lens4?.speedNote || 'Speeds reflect Speedtest client submissions.'}</span>
-              ${hasOoklaTrend ? '<span class="not-italic font-mono text-blue-600 font-semibold shrink-0">Trend ↗</span>' : ''}
             </div>
           </div>`;
           })()}
@@ -9358,7 +10128,7 @@
         <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-1.5 text-slate-700 font-semibold">
             <span class="font-bold text-slate-900">WB Lending Portfolio:</span>
-            <span class="text-[10px] text-slate-500">(237 SSA matched · click to inspect)</span>
+            <span class="text-[10px] text-slate-500">(${(Array.isArray(window.WB_DIGITAL_ED_PROJECTS) ? window.WB_DIGITAL_ED_PROJECTS.length : 0).toLocaleString()} SSA matched · click to inspect)</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="openWbProjectsModal('${iso}', 'active')" class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono font-bold transition cursor-pointer">Active: ${active}</button>
@@ -10716,6 +11486,11 @@
             || 'OpenStreetMap (Overpass API, amenity=school) + Speedtest by Ookla Open Data (~600 m tiles, CC BY-NC-SA 4.0)';
           const fallbackValues = Object.fromEntries(entries);
           renderGigaCountryCards(fallbackValues, true, { period, sourceLabel });
+          const gigaSchoolTotalEl = document.getElementById('giga-fallback-school-total');
+          if (gigaSchoolTotalEl) {
+            const totalSchools = entries.reduce((sum, [, val]) => sum + (Number(val.sampleN) || 0), 0);
+            gigaSchoolTotalEl.textContent = `${totalSchools.toLocaleString()} schools across ${entries.length} countries`;
+          }
           if (pill) {
             pill.textContent = `Fallback · OSM + Ookla (${period}) · ${entries.length}/${countries.length} countries`;
             pill.title = `Source: ${sourceLabel}`;
@@ -12634,6 +13409,17 @@ const MATRIX_PLAYERS = [
       // 2. Filter countries
       let activeCountries = (typeof MATRIX_COUNTRIES !== 'undefined' ? MATRIX_COUNTRIES : []).filter(c => c.region === 'SSA');
 
+      const allEligiblePlayers = (typeof MATRIX_PLAYERS !== 'undefined' ? MATRIX_PLAYERS : []).filter(p => !p.qa_flag && !p.is_mena);
+      const coreCount = allEligiblePlayers.filter(p => p.is_core_25).length;
+      const btnScopeCore = document.getElementById('btn-scope-core');
+      if (btnScopeCore) btnScopeCore.textContent = `Core ${coreCount} Cohort`;
+      const btnScopeSsa = document.getElementById('btn-scope-ssa');
+      if (btnScopeSsa) btnScopeSsa.textContent = `All ${allEligiblePlayers.length} SSA Players`;
+      const demandBadge = document.getElementById('supply-matrix-demand-badge');
+      if (demandBadge) demandBadge.textContent = `${activeCountries.length} SSA Demand Profiles`;
+      const subtitleCount = document.getElementById('supply-matrix-subtitle-count');
+      if (subtitleCount) subtitleCount.textContent = String(activeCountries.length);
+
       if (searchTerm) {
         activeCountries = activeCountries.filter(c => {
           const matchCountry = c.country.toLowerCase().includes(searchTerm) || c.iso3.toLowerCase().includes(searchTerm);
@@ -14422,10 +15208,10 @@ const MATRIX_PLAYERS = [
         "donor_risk_pct": null
       },
       "_BENCHMARK": {
-        "rural_outage_pct": 88.8,
+        "rural_outage_pct": 92.5,
         "rural_outage_count": 260,
         "rural_n": 281,
-        "personal_data_pct": 29.1,
+        "personal_data_pct": 31.0,
         "personal_data_count": 186,
         "teachers_n": 600,
         "phone_pct": 57.5,
@@ -14443,7 +15229,7 @@ const MATRIX_PLAYERS = [
       "metadata": {
         "studyTitle": "Sub-Saharan Africa EdTech Landscape Review (Kobo-Schema Synthetic Baseline · N=800)",
         "initiative": "Global EdTech Alliance of Alliances · UNESCO Global Education Coalition",
-        "lastUpdated": "2026-12-12T21:45:20.934702+00:00",
+        "lastUpdated": "2026-12-21T16:56:44.717092+00:00",
         "calibrationStatus": "Generated from latest SSA AoA XLSForm instruments v1; calibrated against WDI 2024, GEM 2023, AfroBench, Briter, and HolonIQ",
         "totalCountries": 46,
         "allCountries": [
@@ -29711,9 +30497,39 @@ const SURVEY_CODEBOOK = [
         isCount(value.powerN) &&
         (value.pct === undefined || isPercentage(value.pct)) &&
         (value.reliablePowerPct === undefined || isPercentage(value.reliablePowerPct));
+      const isStreamBlock = block =>
+        block &&
+        isCount(block.teachers?.total) &&
+        Array.isArray(block.teachers?.elecByLocation) &&
+        block.teachers.elecByLocation.every(isElectricityRow) &&
+        isDistribution(block.teachers?.internetDist) &&
+        isDistribution(block.teachers?.workloadDist) &&
+        Array.isArray(block.teachers?.quotes) &&
+        block.teachers.quotes.length === 0 &&
+        isCount(block.providers?.total) &&
+        isDistribution(block.providers?.offlineDist) &&
+        isDistribution(block.providers?.deviceDist) &&
+        isPercentage(block.providers?.handsetPercentage) &&
+        isDistribution(block.providers?.dataPaymentDist) &&
+        isDistribution(block.providers?.evidenceDist) &&
+        isCount(block.experts?.total) &&
+        isDistribution(block.experts?.decisionDriverDist) &&
+        isDistribution(block.experts?.donorExitDist) &&
+        isDistribution(block.experts?.systemConstraintDist) &&
+        isCount(block.experts?.postGrantRiskCount);
+      const isByCountryEntry = entry =>
+        entry &&
+        (entry.iso === null || entry.iso === undefined || (typeof entry.iso === 'string' && /^[A-Z]{3}$/.test(entry.iso))) &&
+        typeof entry.country === 'string' &&
+        entry.country.length <= 100 &&
+        isStreamBlock(entry);
+      const isValidSchemaVersion = payload?.schemaVersion === 1 || payload?.schemaVersion === 2;
+      const isValidByCountry = payload?.schemaVersion === 1
+        ? (payload.byCountry === undefined || (payload.byCountry && typeof payload.byCountry === 'object' && Object.values(payload.byCountry).every(isByCountryEntry)))
+        : (payload?.byCountry && typeof payload.byCountry === 'object' && Object.values(payload.byCountry).every(isByCountryEntry));
       return Boolean(
         payload &&
-        payload.schemaVersion === 1 &&
+        isValidSchemaVersion &&
         payload.mode === 'real' &&
         ['available', 'insufficient', 'no_data'].includes(payload.status) &&
         Number.isInteger(payload.suppressionThreshold) &&
@@ -29722,24 +30538,8 @@ const SURVEY_CODEBOOK = [
         payload.generatedAt.length <= 40 &&
         payload.metadata?.source === 'KoboToolbox' &&
         isSummaryStats(payload.metadata?.summaryStats) &&
-        isCount(payload.teachers?.total) &&
-        Array.isArray(payload.teachers?.elecByLocation) &&
-        payload.teachers.elecByLocation.every(isElectricityRow) &&
-        isDistribution(payload.teachers?.internetDist) &&
-        isDistribution(payload.teachers?.workloadDist) &&
-        Array.isArray(payload.teachers?.quotes) &&
-        payload.teachers.quotes.length === 0 &&
-        isCount(payload.providers?.total) &&
-        isDistribution(payload.providers?.offlineDist) &&
-        isDistribution(payload.providers?.deviceDist) &&
-        isPercentage(payload.providers?.handsetPercentage) &&
-        isDistribution(payload.providers?.dataPaymentDist) &&
-        isDistribution(payload.providers?.evidenceDist) &&
-        isCount(payload.experts?.total) &&
-        isDistribution(payload.experts?.decisionDriverDist) &&
-        isDistribution(payload.experts?.donorExitDist) &&
-        isDistribution(payload.experts?.systemConstraintDist) &&
-        isCount(payload.experts?.postGrantRiskCount) &&
+        isStreamBlock(payload) &&
+        isValidByCountry &&
         payload.countrySignals &&
         typeof payload.countrySignals === 'object' &&
         Object.values(payload.countrySignals).every(isCountrySignal) &&
@@ -29776,13 +30576,13 @@ const SURVEY_CODEBOOK = [
       })[character]);
     }
 
-    // Unified semantic palette for Survey Streams A / B / C (inline hex so no utility class can go missing)
+    // Unified Okabe-Ito CVD-safe palette for Survey Streams A / B / C (inline hex so no utility class can go missing)
     const SURVEY_COLORS = {
-      good: '#059669',    // Emerald: reliable / institutional / offline-capable / reduces workload / sustained / RCT
-      mostly: '#0284c7',  // Sky blue: mostly reliable (distinct from emerald!)
-      warn: '#d97706',    // Amber: unreliable / personal or user-pays cost / partial / caution
-      bad: '#e11d48',     // Rose red: no access / none / adds workload / stops or collapses
-      neutral: '#64748b', // Slate: other / neutral / non-classified
+      good: '#0072B2',    // Strong blue: reliable / institutional / offline-capable / reduces workload / sustained / RCT
+      mostly: '#56B4E9',  // Sky blue: mostly reliable (distinct luminance from strong blue)
+      warn: '#E69F00',    // Amber-orange: unreliable / personal or user-pays cost / partial / caution
+      bad: '#B91C1C',     // Deep crimson: no access / none / adds workload / stops or collapses
+      neutral: '#475569', // Slate-600: other / neutral / non-classified (WCAG AA on white)
     };
     const SURVEY_SUPPRESSION_THRESHOLD = 6;
     let surveyCountryFilter = 'ALL';
@@ -29978,6 +30778,71 @@ const SURVEY_CODEBOOK = [
       }).join('') + (legendEntries ? renderSurveyLegend(legendEntries) : '');
     }
 
+    function renderScorecardDigits(elId, rawVal, labelSuffix) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = (rawVal === null || rawVal === undefined || rawVal === '') ? '—' : String(rawVal);
+      el.innerHTML = Array.from(text).map(ch =>
+        `<span class="scorecard-digit">${ch === ' ' ? '&nbsp;' : ch.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}</span>`
+      ).join('');
+      el.setAttribute('aria-label', `${text} ${labelSuffix}`);
+    }
+
+    function updateHeroScorecardKPIs({ responses, countries, isSynthetic }) {
+      renderScorecardDigits('hero-kpi-responses-val', responses, 'Submissions Logged');
+      renderScorecardDigits('hero-kpi-countries-val', countries, 'Countries Represented');
+      const showStar = Boolean(isSynthetic);
+      ['hero-kpi-responses-star', 'hero-kpi-countries-star'].forEach(id => {
+        const star = document.getElementById(id);
+        if (star) star.hidden = !showStar;
+      });
+      const note = document.getElementById('hero-kpi-synthetic-note');
+      if (note) note.hidden = !showStar;
+      if (typeof window.refreshSurveyCountriesModalIfOpen === 'function') {
+        window.refreshSurveyCountriesModalIfOpen();
+      }
+    }
+
+    function getDemoHeroFallbackCounts() {
+      const teachersN = (typeof SURVEY_BASELINE !== 'undefined' && SURVEY_BASELINE?.teachers?.total) || 600;
+      const providersN = (typeof SURVEY_BASELINE !== 'undefined' && SURVEY_BASELINE?.providers?.total) || 120;
+      const expertsN = (typeof SURVEY_BASELINE !== 'undefined' && SURVEY_BASELINE?.experts?.total) || 80;
+      const totalN = teachersN + providersN + expertsN;
+      const countrySet = new Set([
+        ...(((typeof SURVEY_BASELINE !== 'undefined' && SURVEY_BASELINE?.teachers?.records) || []).map(r => r.country)),
+        ...(((typeof _calibratedDemoRecords !== 'undefined' && _calibratedDemoRecords?.providers?.records) || []).map(r => r.hqCountry || r.country)),
+        ...(((typeof _calibratedDemoRecords !== 'undefined' && _calibratedDemoRecords?.experts?.records) || []).map(r => r.country)),
+      ].filter(Boolean));
+      const countriesN = countrySet.size
+        || (typeof SURVEY_BASELINE !== 'undefined' && SURVEY_BASELINE?.metadata?.summaryStats?.countriesRepresented)
+        || 48;
+      return { responses: totalN, countries: countriesN };
+    }
+
+    function toggleHeroPillarsPopover(event, forceState) {
+      if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+      const pop = document.getElementById('hero-pillars-popover');
+      const btn = document.getElementById('btn-hero-pillars-info');
+      if (!pop || !btn) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : pop.hidden;
+      pop.hidden = !shouldOpen;
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('hero-pillars-popover');
+      if (!pop || pop.hidden) return;
+      if (!e.target.closest('.pillars-card-wrap')) {
+        toggleHeroPillarsPopover(null, false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const pop = document.getElementById('hero-pillars-popover');
+        if (pop && !pop.hidden) toggleHeroPillarsPopover(null, false);
+      }
+    });
+
     function renderRealSurveyDashboard() {
       const modeBadge = document.getElementById('community-evidence-mode-badge');
       if (modeBadge) modeBadge.classList.add('hidden');
@@ -30005,11 +30870,18 @@ const SURVEY_CODEBOOK = [
 
       if (!data) {
         setSurveyDataStatus(surveyIsLoading ? 'loading' : 'error', emptyMessage);
-        setText('hero-kpi-responses-val', '800* Submissions Logged');
-        setText('hero-kpi-countries-val', '8* Countries Represented');
+        const demoFallback = getDemoHeroFallbackCounts();
+        updateHeroScorecardKPIs({
+          responses: demoFallback.responses,
+          countries: demoFallback.countries,
+          isSynthetic: true
+        });
         setText('tab-n-teachers', 'N=—');
         setText('tab-n-providers', 'N=—');
         setText('tab-n-experts', 'N=—');
+        setText('discrepancy-active-country-badge', 'Live Kobo Aggregate (Awaiting Submissions)');
+        setText('discrepancy-n-pill', 'N=0 published (N>5 threshold)');
+        setText('discrepancy-freshness', 'Live Kobo feed · awaiting publishable sample');
         setText('metric-power-gap', '—');
         setText('badge-power-gap', 'Teacher Survey');
         setText('desc-power-gap', 'No published Kobo survey aggregate is available.');
@@ -30177,14 +31049,20 @@ const SURVEY_CODEBOOK = [
         });
       }
 
-      const totalRespondents = stats.totalRespondents != null
-        ? stats.totalRespondents + ' Submissions Logged'
-        : (data.status === 'no_data' ? '0 Submissions Logged' : 'Awaiting Submissions');
-      const countriesCount = stats.countriesRepresented != null
-        ? stats.countriesRepresented + ' Countries Represented'
-        : '— Countries Represented';
-      setText('hero-kpi-responses-val', totalRespondents);
-      setText('hero-kpi-countries-val', countriesCount);
+      const isLiveSynthetic = data.mode === 'demo';
+      const liveResponsesVal = stats.totalRespondents != null
+        ? stats.totalRespondents
+        : (data.status === 'no_data' ? 0 : '—');
+      const liveCountriesVal = stats.countriesRepresented != null
+        ? stats.countriesRepresented
+        : (data.status === 'no_data' ? 0 : '—');
+      if (typeof updateHeroScorecardKPIs === 'function') {
+        updateHeroScorecardKPIs({
+          responses: liveResponsesVal,
+          countries: liveCountriesVal,
+          isSynthetic: isLiveSynthetic
+        });
+      }
 
       setText('survey-n-badge', stats.totalRespondents === null
         ? 'Total sample size suppressed'
@@ -30376,22 +31254,35 @@ const SURVEY_CODEBOOK = [
       // 1. Electricity Gap
       const macroElec = cData.elec || `${bench.macro_rural_elec_pct}%`;
       const elMacroTitlePower = document.getElementById('macro-title-power-gap');
-      if (elMacroTitlePower) elMacroTitlePower.textContent = `Verified Macro Baseline (WB Rural · ${countryName})`;
+      if (elMacroTitlePower) {
+        elMacroTitlePower.textContent = cData.elec
+          ? `Verified Macro Baseline (${cData.elecIsProxy ? 'DHS HH Proxy*' : 'UNESCO UIS'} · ${countryName})`
+          : `Verified Macro Baseline (WB Rural · ${countryName})`;
+      }
       const elMacroValPower = document.getElementById('macro-val-power-gap');
       if (elMacroValPower) elMacroValPower.textContent = macroElec;
       const elMacroDescPower = document.getElementById('macro-desc-power-gap');
-      if (elMacroDescPower) elMacroDescPower.textContent = `Rural electrification rate (SSA rural avg: ${bench.macro_rural_elec_pct}%)`;
+      if (elMacroDescPower) {
+        elMacroDescPower.textContent = cData.elec
+          ? (cData.elecIsProxy
+            ? `Household electricity proxy (${cData.elecYear || 'latest'}; UIS school data unavailable)`
+            : `Primary school electricity (${cData.elecYear || 'latest'}; SSA rural avg: ${bench.macro_rural_elec_pct}%)`)
+          : `Rural electrification rate (SSA rural avg: ${bench.macro_rural_elec_pct}%)`;
+      }
 
       const ruralOutagePct = sig && sig.rural_outage_pct !== null && sig.rural_outage_pct !== undefined ? sig.rural_outage_pct : bench.rural_outage_pct;
-      const ruralOutageCount = sig && sig.rural_outage_count !== undefined ? sig.rural_outage_count : 13;
-      const ruralN = sig && sig.rural_n ? sig.rural_n : 17;
-      const teacherN = sig && sig.teachers_n ? sig.teachers_n : 47;
+      const ruralOutageCount = sig && sig.rural_outage_count !== null && sig.rural_outage_count !== undefined ? sig.rural_outage_count : bench.rural_outage_count;
+      const ruralN = sig && sig.rural_n ? sig.rural_n : bench.rural_n;
+      const teacherN = sig && sig.teachers_n ? sig.teachers_n : bench.teachers_n;
 
       const elMetricPower = document.getElementById('metric-power-gap');
       if (elMetricPower) elMetricPower.textContent = `${Math.round(ruralOutagePct)}%`;
       const elDescPower = document.getElementById('desc-power-gap');
       if (elDescPower) {
-        elDescPower.innerHTML = `${ruralOutageCount} of ${ruralN} rural teachers report power deficits · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.rural_outage_pct}%</span>`;
+        const countPrefix = (ruralOutageCount !== null && ruralOutageCount !== undefined)
+          ? `${ruralOutageCount} of ${ruralN} rural teachers report power deficits`
+          : `Across ${ruralN} rural teacher responses`;
+        elDescPower.innerHTML = `${countPrefix} · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.rural_outage_pct}%</span>`;
       }
       const elTakeawayPower = document.getElementById('takeaway-power-gap');
       if (elTakeawayPower) {
@@ -30406,10 +31297,10 @@ const SURVEY_CODEBOOK = [
       const elMacroValData = document.getElementById('macro-val-data-tax');
       if (elMacroValData) elMacroValData.textContent = macroBb;
       const elMacroDescData = document.getElementById('macro-desc-data-tax');
-      if (elMacroDescData) elMacroDescData.textContent = `Fixed broadband per 100 people (SSA avg: < 1.2)`;
+      if (elMacroDescData) elMacroDescData.textContent = `Fixed broadband per 100 people (SSA avg: ${bench.macro_fixed_bb || '< 1.2'})`;
 
       const personalDataPct = sig && sig.personal_data_pct !== null && sig.personal_data_pct !== undefined ? sig.personal_data_pct : bench.personal_data_pct;
-      const personalDataCount = sig && sig.personal_data_count !== undefined ? sig.personal_data_count : 23;
+      const personalDataCount = sig && sig.personal_data_count !== null && sig.personal_data_count !== undefined ? sig.personal_data_count : bench.personal_data_count;
 
       const elMetricData = document.getElementById('metric-data-tax');
       if (elMetricData) elMetricData.textContent = `${personalDataPct}%`;
@@ -30425,7 +31316,7 @@ const SURVEY_CODEBOOK = [
       // 3. Tech Architecture Mismatch
       const provPhonePct = sig && sig.phone_pct !== null && sig.phone_pct !== undefined ? sig.phone_pct : bench.phone_pct;
       const provOfflinePct = sig && sig.offline_pct !== null && sig.offline_pct !== undefined ? sig.offline_pct : bench.offline_pct;
-      const provN = sig && sig.providers_n ? sig.providers_n : 9;
+      const provN = sig && sig.providers_n ? sig.providers_n : bench.providers_n;
 
       const elMetricOffline = document.getElementById('metric-offline-share');
       if (elMetricOffline) {
@@ -30529,8 +31420,13 @@ const SURVEY_CODEBOOK = [
 
       const totalDemoN = (SURVEY_BASELINE.teachers?.total || 600) + (SURVEY_BASELINE.providers?.total || 120) + (SURVEY_BASELINE.experts?.total || 80);
       const demoCountriesCount = demoAllCountries.length || SURVEY_BASELINE?.metadata?.summaryStats?.countriesRepresented || 48;
-      setText('hero-kpi-responses-val', `${totalDemoN}* Submissions Logged`);
-      setText('hero-kpi-countries-val', `${demoCountriesCount}* Countries Represented`);
+      if (typeof updateHeroScorecardKPIs === 'function') {
+        updateHeroScorecardKPIs({
+          responses: totalDemoN,
+          countries: demoCountriesCount,
+          isSynthetic: true
+        });
+      }
 
       // 1. Update Discrepancy Matrix Top Cards (Country-Aware Dynamic KPIs)
       updateSurveyDiscrepancyCards(_activeIso || 'KEN');
@@ -30551,9 +31447,9 @@ const SURVEY_CODEBOOK = [
             htmlElec += '<div class="mb-2">';
             htmlElec += '  <div class="flex justify-between text-[11px] font-semibold text-stone-700 mb-0.5"><span>' + escapeSurveyHtml(row.location) + '</span><span class="text-stone-500 font-mono">None: ' + row.none + '% | Unreliable: ' + row.unreliable + '%</span></div>';
             htmlElec += '  <div class="w-full bg-stone-200 rounded-full h-2.5 flex overflow-hidden">';
-            htmlElec += '    <div style="width:' + row.always + '%;background-color:' + SURVEY_COLORS.good + '" title="Always reliable: ' + row.always + '%"></div>';
-            htmlElec += '    <div style="width:' + row.mostly + '%;background-color:' + SURVEY_COLORS.mostly + '" title="Mostly reliable: ' + row.mostly + '%"></div>';
-            htmlElec += '    <div style="width:' + row.unreliable + '%;background-color:' + SURVEY_COLORS.warn + '" title="Unreliable: ' + row.unreliable + '%"></div>';
+            htmlElec += '    <div style="width:' + row.always + '%;background-color:' + SURVEY_COLORS.good + ';border-right:1px solid #fff" title="Always reliable: ' + row.always + '%"></div>';
+            htmlElec += '    <div style="width:' + row.mostly + '%;background-color:' + SURVEY_COLORS.mostly + ';border-right:1px solid #fff" title="Mostly reliable: ' + row.mostly + '%"></div>';
+            htmlElec += '    <div style="width:' + row.unreliable + '%;background-color:' + SURVEY_COLORS.warn + ';border-right:1px solid #fff" title="Unreliable: ' + row.unreliable + '%"></div>';
             htmlElec += '    <div style="width:' + row.none + '%;background-color:' + SURVEY_COLORS.bad + '" title="No electricity: ' + row.none + '%"></div>';
             htmlElec += '  </div>';
             htmlElec += '</div>';
@@ -32585,6 +33481,531 @@ const SURVEY_CODEBOOK = [
             lbl.textContent = res.style.tierLabel;
             lbl.className = res.style.labelClass;
           }
+        }
+      });
+    })();
+  </script>
+
+  <!-- Countries Represented Survey Breakdown Modal -->
+  <div id="survey-countries-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sc-modal-title" onclick="if (event.target === this && typeof closeSurveyCountriesModal === 'function') closeSurveyCountriesModal();">
+    <div class="sc-modal-dialog">
+      <div class="sc-modal-header">
+        <div style="min-width:0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+            <h3 id="sc-modal-title" style="margin:0;font-size:15px;font-weight:800;color:#ffffff;font-family:'Merriweather',Georgia,serif;">Countries Represented</h3>
+            <span id="sc-modal-mode-pill" class="sc-mode-pill sc-mode-demo">Demo baseline</span>
+          </div>
+          <p id="sc-modal-subtitle" style="margin:0.2rem 0 0;font-size:11.5px;color:#cbd5e1;">Loading country response breakdown...</p>
+        </div>
+        <button type="button" class="sc-modal-close" onclick="closeSurveyCountriesModal()" aria-label="Close countries breakdown">&times;</button>
+      </div>
+      <div class="sc-privacy-banner">
+        <span aria-hidden="true" style="font-size:13px;line-height:1.2;">&#9888;&#65039;</span>
+        <span id="sc-privacy-banner-text">
+          <strong>Privacy threshold (N &lt; 6):</strong> Countries or individual survey streams with fewer than 6 responses are flagged and are not displayed on the public dashboard for privacy reasons.
+        </span>
+      </div>
+      <div id="sc-modal-body" class="sc-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SC_SURVEYS = [
+        { key: 'teachers', label: 'Teacher survey', shortLabel: 'Teachers', fillClass: 'sc-fill-teachers' },
+        { key: 'providers', label: 'EdTech Provider survey', shortLabel: 'Providers', fillClass: 'sc-fill-providers' },
+        { key: 'experts', label: 'Expert consultation', shortLabel: 'Experts', fillClass: 'sc-fill-experts' }
+      ];
+
+      const SC_NAME_ALIASES = {
+        "cote d'ivoire": 'CIV',
+        "ivory coast": 'CIV',
+        "congo, dem. rep.": 'COD',
+        "democratic republic of the congo": 'COD',
+        "dr congo": 'COD',
+        "congo, rep.": 'COG',
+        "republic of the congo": 'COG',
+        "gambia, the": 'GMB',
+        "the gambia": 'GMB',
+        "somalia, fed. rep.": 'SOM',
+        "somalia": 'SOM',
+        "sao tome and principe": 'STP',
+        "são tomé and príncipe": 'STP',
+        "cabo verde": 'CPV',
+        "cape verde": 'CPV',
+        "eswatini": 'SWZ',
+        "swaziland": 'SWZ',
+        "guinea-bissau": 'GNB',
+        "tanzania": 'TZA',
+        "central african republic": 'CAF',
+        "equatorial guinea": 'GNQ',
+        "south sudan": 'SSD',
+        "south africa": 'ZAF',
+        "sierra leone": 'SLE',
+        "burkina faso": 'BFA'
+      };
+
+      let _scSelectedKey = null;
+      let _scSearchQuery = '';
+      let _scCalibratedPromise = null;
+
+      function normalizeCountryKey(name) {
+        return String(name || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/’/g, "'")
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function resolveCountryIso3(countryName, explicitIso3) {
+        if (explicitIso3 && /^[A-Za-z]{3}$/.test(explicitIso3)) {
+          return explicitIso3.toUpperCase();
+        }
+        const norm = normalizeCountryKey(countryName);
+        if (SC_NAME_ALIASES[norm]) return SC_NAME_ALIASES[norm];
+        if (typeof SURVEY_COUNTRY_SIGNALS !== 'undefined') {
+          const direct = SURVEY_COUNTRY_SIGNALS[countryName];
+          if (direct?.iso) return String(direct.iso).toUpperCase();
+          for (const [k, v] of Object.entries(SURVEY_COUNTRY_SIGNALS)) {
+            if (k === '_BENCHMARK' || !v || typeof v !== 'object') continue;
+            if (normalizeCountryKey(v.country) === norm && v.iso) {
+              return String(v.iso).toUpperCase();
+            }
+          }
+        }
+        const macro = window.AFRICA_MAP_DATA?.macro || {};
+        for (const [iso, d] of Object.entries(macro)) {
+          if (normalizeCountryKey(d?.name) === norm) return iso.toUpperCase();
+        }
+        if (typeof countryData !== 'undefined') {
+          for (const [iso, d] of Object.entries(countryData)) {
+            const cleaned = String(d?.name || '').replace(/^[^\w\s]+\s*/, '').replace(/\s*\([A-Z]{3}\)$/, '');
+            if (normalizeCountryKey(cleaned) === norm) return iso.toUpperCase();
+          }
+        }
+        return '';
+      }
+
+      function resolveFlagIso2(iso3) {
+        if (!iso3) return '';
+        if (typeof getCountryFlagCode === 'function') {
+          const code = getCountryFlagCode(iso3);
+          if (code) return code;
+        }
+        if (typeof AFRICA_ISO3_TO_ISO2 !== 'undefined' && AFRICA_ISO3_TO_ISO2[iso3]) {
+          return AFRICA_ISO3_TO_ISO2[iso3];
+        }
+        return '';
+      }
+
+      function renderFlagHtml(iso3, countryName) {
+        const iso2 = resolveFlagIso2(iso3);
+        const safeAlt = esc(countryName || iso3 || 'Country');
+        const fallbackText = esc((iso3 || countryName || '?').slice(0, 2).toUpperCase());
+        if (!iso2) {
+          return `<span class="sc-flag-fallback" aria-hidden="true">${fallbackText}</span>`;
+        }
+        return `<img class="sc-flag" src="https://flagcdn.com/w40/${iso2}.png" alt="${safeAlt} flag" loading="lazy" onerror="this.outerHTML='<span class=\\'sc-flag-fallback\\' aria-hidden=\\'true\\'>${fallbackText}</span>'">`;
+      }
+
+      function esc(val) {
+        return String(val ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function getThreshold() {
+        if (typeof CURRENT_SURVEY !== 'undefined' && Number.isInteger(CURRENT_SURVEY?.suppressionThreshold)) {
+          return CURRENT_SURVEY.suppressionThreshold;
+        }
+        return (typeof SURVEY_SUPPRESSION_THRESHOLD === 'number') ? SURVEY_SUPPRESSION_THRESHOLD : 6;
+      }
+
+      function ensureDemoRecordsLoaded() {
+        if (typeof _calibratedDemoRecords !== 'undefined' && _calibratedDemoRecords) {
+          return Promise.resolve(_calibratedDemoRecords);
+        }
+        if (_scCalibratedPromise) return _scCalibratedPromise;
+        _scCalibratedPromise = fetch('./data/processed/survey_data_calibrated.json')
+          .then(res => (res.ok ? res.json() : null))
+          .then(json => {
+            if (json && typeof _calibratedDemoRecords !== 'undefined') {
+              _calibratedDemoRecords = json;
+            }
+            return json;
+          })
+          .catch(() => null);
+        return _scCalibratedPromise;
+      }
+
+      function getSurveyCountryDataset() {
+        const th = getThreshold();
+        const isLiveLoaded = (
+          typeof surveyDataMode !== 'undefined' &&
+          surveyDataMode === 'real' &&
+          typeof CURRENT_SURVEY !== 'undefined' &&
+          CURRENT_SURVEY &&
+          CURRENT_SURVEY.mode === 'real'
+        );
+
+        const rowsByName = new Map();
+        const ensureRow = (name, isoHint) => {
+          const cleanName = String(name || '').trim();
+          if (!cleanName) return null;
+          if (!rowsByName.has(cleanName)) {
+            rowsByName.set(cleanName, {
+              key: cleanName,
+              country: cleanName,
+              iso3: resolveCountryIso3(cleanName, isoHint),
+              teachers: 0,
+              providers: 0,
+              experts: 0
+            });
+          } else if (isoHint && !rowsByName.get(cleanName).iso3) {
+            rowsByName.get(cleanName).iso3 = resolveCountryIso3(cleanName, isoHint);
+          }
+          return rowsByName.get(cleanName);
+        };
+
+        if (isLiveLoaded) {
+          const byCountry = CURRENT_SURVEY.byCountry || {};
+          const byCountryKeys = Object.keys(byCountry);
+          if (byCountryKeys.length > 0) {
+            byCountryKeys.forEach(name => {
+              const entry = byCountry[name];
+              if (!entry) return;
+              const row = ensureRow(entry.country || name, entry.iso);
+              if (!row) return;
+              row.teachers = entry.teachers?.total;
+              row.providers = entry.providers?.total;
+              row.experts = entry.experts?.total;
+            });
+          } else if (CURRENT_SURVEY.countrySignals) {
+            Object.entries(CURRENT_SURVEY.countrySignals).forEach(([name, sig]) => {
+              const row = ensureRow(name, sig?.iso);
+              if (!row) return;
+              row.teachers = (sig && Number.isInteger(sig.n)) ? sig.n : null;
+              row.providers = 0;
+              row.experts = 0;
+            });
+          }
+          return { mode: 'real', isSynthetic: false, threshold: th, rows: finalizeRows(rowsByName, th) };
+        }
+
+        // Demo mode (or fallback while live Kobo feed is unavailable)
+        const cal = (typeof _calibratedDemoRecords !== 'undefined') ? _calibratedDemoRecords : null;
+        if (cal && (cal.teachers?.records?.length || cal.providers?.records?.length || cal.experts?.records?.length)) {
+          (cal.teachers?.records || []).forEach(r => {
+            const row = ensureRow(r.country);
+            if (row) row.teachers += 1;
+          });
+          (cal.providers?.records || []).forEach(r => {
+            const row = ensureRow(r.hqCountry || r.country);
+            if (row) row.providers += 1;
+          });
+          (cal.experts?.records || []).forEach(r => {
+            const row = ensureRow(r.country);
+            if (row) row.experts += 1;
+          });
+        } else {
+          if (typeof SURVEY_COUNTRY_SIGNALS !== 'undefined') {
+            Object.entries(SURVEY_COUNTRY_SIGNALS).forEach(([k, v]) => {
+              if (k === '_BENCHMARK' || !v || typeof v !== 'object') return;
+              if (!/^[A-Z]{3}$/.test(k)) return;
+              const row = ensureRow(v.country || k, k);
+              if (!row) return;
+              row.teachers = Number.isFinite(v.teachers_n) ? v.teachers_n : (Number.isFinite(v.n) ? v.n : 0);
+              row.providers = Number.isFinite(v.providers_n) ? v.providers_n : 0;
+              row.experts = Number.isFinite(v.experts_n) ? v.experts_n : 0;
+            });
+          }
+          // Ensure countries present in SURVEY_BASELINE.teachers.records (e.g. GNB, STP) are included
+          if (typeof SURVEY_BASELINE !== 'undefined' && Array.isArray(SURVEY_BASELINE?.teachers?.records)) {
+            const baselineTeacherCounts = {};
+            SURVEY_BASELINE.teachers.records.forEach(r => {
+              if (!r?.country) return;
+              baselineTeacherCounts[r.country] = (baselineTeacherCounts[r.country] || 0) + 1;
+            });
+            Object.entries(baselineTeacherCounts).forEach(([name, count]) => {
+              if (!rowsByName.has(name)) {
+                const row = ensureRow(name);
+                if (row) row.teachers = count;
+              }
+            });
+          }
+        }
+
+        return { mode: 'demo', isSynthetic: true, threshold: th, rows: finalizeRows(rowsByName, th) };
+      }
+
+      function finalizeRows(rowsByName, th) {
+        const list = Array.from(rowsByName.values()).map(row => {
+          const vals = [row.teachers, row.providers, row.experts];
+          const hasSuppressedStream = vals.some(v => v === null || v === undefined);
+          const knownSum = vals.reduce((acc, v) => acc + (Number.isInteger(v) ? v : 0), 0);
+          const lowStreams = vals.some(v => (v === null || v === undefined) || (v > 0 && v < th));
+          const total = hasSuppressedStream ? null : knownSum;
+          const isTotalLow = hasSuppressedStream || knownSum < th;
+          return { ...row, knownSum, total, isTotalLow, hasSuppressedStream, lowStreams };
+        });
+        list.sort((a, b) => {
+          const aScore = a.total === null ? -1 : a.total;
+          const bScore = b.total === null ? -1 : b.total;
+          if (bScore !== aScore) return bScore - aScore;
+          return a.country.localeCompare(b.country);
+        });
+        return list;
+      }
+
+      function formatTotalBadge(row, th) {
+        if (row.total === null) {
+          return row.knownSum > 0
+            ? `${row.knownSum}+ responses`
+            : `<${th} · hidden`;
+        }
+        return `${row.total} ${row.total === 1 ? 'response' : 'responses'}`;
+      }
+
+      function renderCountriesModal() {
+        const modal = document.getElementById('survey-countries-modal');
+        const body = document.getElementById('sc-modal-body');
+        const subtitle = document.getElementById('sc-modal-subtitle');
+        const pill = document.getElementById('sc-modal-mode-pill');
+        const banner = document.getElementById('sc-privacy-banner-text');
+        if (!modal || !body) return;
+
+        const dataset = getSurveyCountryDataset();
+        const th = dataset.threshold;
+        const rows = dataset.rows;
+        const flaggedCount = rows.filter(r => r.isTotalLow).length;
+        const knownTotal = rows.reduce((sum, r) => sum + (r.total || 0), 0);
+        const hasAnySuppressed = rows.some(r => r.total === null);
+
+        if (pill) {
+          pill.textContent = dataset.isSynthetic ? 'Demo baseline' : 'Live Kobo';
+          pill.className = `sc-mode-pill ${dataset.isSynthetic ? 'sc-mode-demo' : 'sc-mode-live'}`;
+        }
+        if (subtitle) {
+          const respSummary = hasAnySuppressed
+            ? `${knownTotal}+ published responses`
+            : `${knownTotal.toLocaleString()} total responses`;
+          subtitle.textContent = `${rows.length} ${rows.length === 1 ? 'country' : 'countries'} · ${respSummary} across 3 surveys`;
+        }
+        if (banner) {
+          banner.innerHTML = dataset.isSynthetic
+            ? `<strong>Privacy threshold (N &lt; ${th}):</strong> Countries or individual survey streams with fewer than ${th} responses are flagged below and are not displayed on the public dashboard for privacy reasons. <em>Demo mode shows synthetic counts so you can preview the threshold flags.</em>`
+            : `<strong>Privacy threshold (N &lt; ${th}):</strong> Countries or individual survey streams with fewer than ${th} responses are flagged and suppressed from the public dashboard for privacy reasons.`;
+        }
+
+        if (_scSelectedKey) {
+          const selected = rows.find(r => r.key === _scSelectedKey);
+          if (selected) {
+            renderDetailView(body, selected, dataset);
+            return;
+          }
+          _scSelectedKey = null;
+        }
+
+        if (rows.length === 0) {
+          body.innerHTML = `
+            <div style="padding:2rem 1rem;text-align:center;color:#64748b;font-size:12.5px;">
+              No country-level survey responses are available to display yet.
+            </div>`;
+          return;
+        }
+
+        const q = normalizeCountryKey(_scSearchQuery);
+        const filtered = q
+          ? rows.filter(r => normalizeCountryKey(r.country).includes(q) || (r.iso3 || '').toLowerCase().includes(q))
+          : rows;
+
+        const tilesHtml = filtered.length > 0
+          ? filtered.map(row => {
+              const lowFlag = row.isTotalLow
+                ? `<span class="sc-low-badge" title="Below N&lt;${th} privacy threshold — not displayed on the public dashboard">&lt;${th}</span>`
+                : '';
+              return `
+                <button type="button" class="sc-country-tile${row.isTotalLow ? ' is-low-n' : ''}" data-sc-country="${esc(row.key)}">
+                  <div class="sc-country-top">
+                    ${renderFlagHtml(row.iso3, row.country)}
+                    <span class="sc-country-name" title="${esc(row.country)}">${esc(row.country)}</span>
+                  </div>
+                  <div class="sc-country-count">
+                    <span>${esc(formatTotalBadge(row, th))}</span>
+                    ${lowFlag}
+                  </div>
+                </button>`;
+            }).join('')
+          : `<div style="grid-column:1/-1;padding:1.5rem 0.5rem;text-align:center;color:#64748b;font-size:12px;">No countries match “${esc(_scSearchQuery)}”.</div>`;
+
+        body.innerHTML = `
+          <div class="sc-toolbar">
+            <input type="search" id="sc-country-search" class="sc-search" placeholder="Filter countries..." value="${esc(_scSearchQuery)}" aria-label="Filter countries">
+            <div style="font-size:11px;color:#475569;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span><strong>${rows.length - flaggedCount}</strong> &ge;${th} responses</span>
+              ${flaggedCount > 0 ? `<span class="sc-low-badge">${flaggedCount} flagged &lt;${th}</span>` : ''}
+            </div>
+          </div>
+          <div class="sc-grid">${tilesHtml}</div>
+        `;
+
+        const searchEl = document.getElementById('sc-country-search');
+        if (searchEl) {
+          searchEl.addEventListener('input', (e) => {
+            _scSearchQuery = e.target.value;
+            const pos = e.target.selectionStart;
+            renderCountriesModal();
+            const next = document.getElementById('sc-country-search');
+            if (next) {
+              next.focus();
+              try { next.setSelectionRange(pos, pos); } catch (_) {}
+            }
+          });
+        }
+        body.querySelectorAll('[data-sc-country]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _scSelectedKey = btn.getAttribute('data-sc-country');
+            renderCountriesModal();
+          });
+        });
+      }
+
+      function renderDetailView(body, row, dataset) {
+        const th = dataset.threshold;
+        const suppressedStreams = SC_SURVEYS.filter(s => row[s.key] === null || row[s.key] === undefined);
+        const denom = row.knownSum + (suppressedStreams.length * Math.max(1, th * 0.4));
+
+        const segmentsHtml = (denom > 0)
+          ? SC_SURVEYS.map(s => {
+              const val = row[s.key];
+              if (val === 0) return '';
+              if (val === null || val === undefined) {
+                const w = ((th * 0.4) / denom) * 100;
+                return `<div class="sc-seg sc-seg-suppressed" style="width:${w.toFixed(2)}%;" title="${esc(s.label)}: suppressed (&lt;${th} responses)">&lt;${th}</div>`;
+              }
+              const w = (val / denom) * 100;
+              const isFlagged = val < th;
+              const label = isFlagged ? '' : String(val);
+              return `<div class="sc-seg ${s.fillClass}${label ? ' has-label' : ''}" style="width:${w.toFixed(2)}%;" title="${esc(s.label)}: ${val} ${val === 1 ? 'response' : 'responses'}${isFlagged ? ` (<${th}, hidden on live dashboard)` : ''}">${esc(label)}</div>`;
+            }).join('')
+          : `<div style="width:100%;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:11px;">No responses recorded</div>`;
+
+        const breakdownRowsHtml = SC_SURVEYS.map(s => {
+          const val = row[s.key];
+          const isSuppressed = val === null || val === undefined;
+          const isLow = !isSuppressed && val > 0 && val < th;
+          const pct = (!isSuppressed && row.total > 0) ? Math.round((val / row.total) * 100) : null;
+          const valueText = isSuppressed
+            ? `Suppressed`
+            : `${val} ${val === 1 ? 'response' : 'responses'}${pct !== null ? ` (${pct}%)` : ''}`;
+          const badge = (isSuppressed || isLow)
+            ? `<span class="sc-low-badge" title="Below N&lt;${th} privacy threshold">&lt;${th}</span>`
+            : '';
+          return `
+            <div class="sc-breakdown-row">
+              <span class="sc-swatch ${s.fillClass}"></span>
+              <span style="color:#0f172a;font-weight:600;">${esc(s.label)}</span>
+              <span class="sc-breakdown-val" style="display:inline-flex;align-items:center;justify-content:flex-end;gap:0.4rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;color:#334155;flex-wrap:wrap;">
+                <span>${esc(valueText)}</span>
+                ${badge}
+              </span>
+            </div>`;
+        }).join('');
+
+        const totalBadge = row.isTotalLow
+          ? `<span class="sc-low-badge">&lt;${th} total</span>`
+          : '';
+        const totalLabel = row.total === null
+          ? (row.knownSum > 0 ? `${row.knownSum}+ published (some <${th} suppressed)` : `Suppressed (<${th})`)
+          : `${row.total} ${row.total === 1 ? 'response' : 'responses'}`;
+
+        body.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
+            <button type="button" class="sc-back-btn" id="sc-back-to-list">&larr; All countries</button>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              ${renderFlagHtml(row.iso3, row.country)}
+              <span style="font-size:15px;font-weight:800;color:#0f172a;">${esc(row.country)}</span>
+              ${row.iso3 ? `<span style="font-size:10.5px;font-family:'JetBrains Mono',ui-monospace,monospace;color:#64748b;">(${esc(row.iso3)})</span>` : ''}
+            </div>
+          </div>
+
+          <div style="margin-top:0.85rem;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:0.04em;font-family:'JetBrains Mono',ui-monospace,monospace;">Stacked response count by survey</span>
+              <span style="font-size:12px;font-family:'JetBrains Mono',ui-monospace,monospace;color:#0f172a;font-weight:700;">Total: ${esc(row.total === null ? (row.knownSum > 0 ? row.knownSum + '+' : '<' + th) : row.total)}</span>
+            </div>
+            <div class="sc-stacked-track" role="img" aria-label="Stacked bar chart of survey responses for ${esc(row.country)}">
+              ${segmentsHtml}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;font-size:10.5px;color:#475569;margin-top:0.35rem;">
+              ${SC_SURVEYS.map(s => `<span style="display:inline-flex;align-items:center;gap:0.3rem;"><span class="sc-swatch ${s.fillClass}" style="width:10px;height:10px;"></span>${esc(s.shortLabel)}</span>`).join('')}
+              ${suppressedStreams.length > 0 ? `<span style="display:inline-flex;align-items:center;gap:0.3rem;"><span class="sc-swatch sc-seg-suppressed" style="width:10px;height:10px;border:1px solid #f59e0b;min-width:0;padding:0;"></span>Suppressed (&lt;${th})</span>` : ''}
+            </div>
+          </div>
+
+          <div class="sc-breakdown-list">
+            ${breakdownRowsHtml}
+            <div class="sc-breakdown-row is-total">
+              <span style="width:12px;display:inline-block;"></span>
+              <span style="color:#0f172a;">Total responses</span>
+              <span class="sc-breakdown-val" style="display:inline-flex;align-items:center;justify-content:flex-end;gap:0.4rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;color:#0f172a;flex-wrap:wrap;">
+                <span>${esc(totalLabel)}</span>
+                ${totalBadge}
+              </span>
+            </div>
+          </div>
+        `;
+
+        const backBtn = document.getElementById('sc-back-to-list');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            _scSelectedKey = null;
+            renderCountriesModal();
+          });
+        }
+      }
+
+      window.openSurveyCountriesModal = function (countryKey) {
+        const modal = document.getElementById('survey-countries-modal');
+        if (!modal) return;
+        _scSelectedKey = countryKey || null;
+        modal.hidden = false;
+        document.body.classList.add('overflow-hidden');
+        renderCountriesModal();
+        // If in demo/fallback mode and full calibrated records aren't loaded yet, fetch them so totals match N=800 exactly
+        const isLiveLoaded = (
+          typeof surveyDataMode !== 'undefined' &&
+          surveyDataMode === 'real' &&
+          typeof CURRENT_SURVEY !== 'undefined' &&
+          CURRENT_SURVEY &&
+          CURRENT_SURVEY.mode === 'real'
+        );
+        if (!isLiveLoaded && (typeof _calibratedDemoRecords === 'undefined' || !_calibratedDemoRecords)) {
+          ensureDemoRecordsLoaded().then(loaded => {
+            if (loaded && !modal.hidden) renderCountriesModal();
+          });
+        }
+      };
+
+      window.closeSurveyCountriesModal = function () {
+        const modal = document.getElementById('survey-countries-modal');
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        _scSelectedKey = null;
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      window.refreshSurveyCountriesModalIfOpen = function () {
+        const modal = document.getElementById('survey-countries-modal');
+        if (modal && !modal.hidden) renderCountriesModal();
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('survey-countries-modal');
+          if (modal && !modal.hidden) window.closeSurveyCountriesModal();
         }
       });
     })();

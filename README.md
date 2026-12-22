@@ -74,7 +74,7 @@ The research investigates why top-down educational technology initiatives chroni
 | **Survey XLSForms & Schemas** | [`AoA survey/xlsform/`](./AoA%20survey/xlsform/) | Form definitions for Teacher, Provider, Expert, and Follow-up instruments. |
 | **Subnational Data Bundles** | [`out/dashboard/`](./out/dashboard/) | GeoJSON boundaries, time series, change detections, and school layers across 7 economies. |
 | **Automated Workflows** | [`.github/workflows/`](./.github/workflows/) | Scheduled GitHub Actions: weekly Kobo fetch, monthly M-Lab, quarterly IMF COFOG, quarterly DHS (`quarterly_dhs_fetch.yml`), quarterly UIS (`quarterly_uis_fetch.yml`), DPG link health. |
-| **Automated Test Suite** | [`tests/`](./tests/) | 52 automated tests covering decision logic, compilers, Kobo processing, and Giga layers. |
+| **Automated Test Suite** | [`tests/`](./tests/) | 77 automated tests covering decision logic, compilers, Kobo processing, and Giga layers. |
 
 </details>
 

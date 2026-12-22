@@ -29,7 +29,7 @@ Across Sub-Saharan Africa, digital education initiatives chronically collapse wh
 ### The Solution: Vertical Traceability Architecture
 To break the cycle of procurement waste, this project operationalizes UNESCO's *Six Pillars for the Digital Transformation of Education* through a **Vertical Traceability Architecture** connecting three interdependent operational layers:
 1. **Macro Lens:** Systemic public finance (IMF GFS COFOG), official development assistance (IATI Datastore), and open-data macro indicators (World Bank WDI, UNESCO UIS, ITU) across 48 Sub-Saharan African economies.
-2. **Meso Lens:** Subnational infrastructure quality of service (M-Lab NDT Admin-1 speed/latency digest with 3/6/12m change detection), geospatial schoolhouse connectivity (UNICEF-ITU Giga maps spatial pipeline across 21,000 schools), cellular coverage (41,754 Ookla 2024Q1 spatial tiles), and 237 World Bank digital education investment projects.
+2. **Meso Lens:** Subnational infrastructure quality of service (M-Lab NDT Admin-1 speed/latency digest with 3/6/12m change detection), geospatial schoolhouse connectivity (UNICEF-ITU Giga / OSM+Ookla school spatial pipeline across 48,903 schools), cellular coverage (106,595 Ookla 2026Q3 spatial tiles), and 237 World Bank digital education investment projects.
 3. **Micro Lens:** Frontline classroom ground truth structured around the Alliance of Alliances (AoA) practitioner framework (UNESCO Global Education Coalition), privacy-gated KoboToolbox field survey pipelines, Citizen-Led Assessments (Uwezo Kenya & Tanzania, $N = 243,000$), citizen voice panels (Afrobarometer R9 & R10, $N = 22,369$), Teaching at the Right Level (TaRL) 3-station rotation pedagogy, and vetted offline Digital Public Goods (DPGs).
 
 ---
@@ -57,8 +57,8 @@ To break the cycle of procurement waste, this project operationalizes UNESCO's *
 │ │ 2. MESO SPATIAL INFRASTRUCTURE & SUBNATIONAL QOS (M-LAB + GIGA + OOKLA) │ │
 │ │    • Subnational Admin-1 QoS Digest: M-Lab NDT Speed/Latency Timeseries │ │
 │ │    • 3m / 6m / 12m Statistical Shift Detector across 7 Economies        │ │
-│ │    • UNICEF-ITU Giga School Mapping (21,000 school layers + QC report)  │ │
-│ │    • 41,754 Ookla 2024Q1 Cellular & Fixed Spatial Intelligence Tiles    │ │
+│ │    • UNICEF-ITU Giga / OSM+Ookla School Mapping (48,903 schools)         │ │
+│ │    • 106,595 Ookla 2026Q3 Cellular & Fixed Spatial Intelligence Tiles   │ │
 │ │    • 237 World Bank Digital Education Investment Loans                  │ │
 │ ├─────────────────────────────────────────────────────────────────────────┤ │
 │ │ 3. MICRO GROUND-TRUTH & TRIANGULATION HUB                               │ │
@@ -137,11 +137,11 @@ The web deliverable is a single-page web observatory (12,000+ lines) styled with
   - Automatically computes 3-month, 6-month, and 12-month percentage shifts to detect network improvements or degradation.
   - Deep-linked URL query parameters (`?country=KEN&metric=download&admin1=KE-30`) for academic verification.
 - **UNICEF-ITU Giga School Connectivity Geospatial Layers:**
-  - 21,000 schools mapped across the 7 focus economies (3,000 schools/country in calibrated demo mode with formal schema compliance).
+  - 48,903 OSM schools matched across the 7 focus economies (capped at 3,000 schools/country for map rendering, with formal schema compliance).
   - Classifies institutional connectivity into *Connected*, *Partial*, and *Unconnected*, with power source breakdown (Grid, Solar, None).
   - Accompanied by quality control audit reports (`out/giga_qc.json`).
 - **Ookla Cellular & Fixed Spatial Intelligence:**
-  - Ingests 41,754 spatial tiles (2024 Q1) across the 7 focus economies, tracking ground-truth download speeds, upload speeds, latency, and test counts across mobile cell towers.
+  - Ingests 106,595 spatial tiles (2026 Q3; 2024 Q1 baseline also archived) across the 7 focus economies, tracking ground-truth download speeds, upload speeds, latency, and test counts across mobile cell towers.
 
 #### 3. Lens 3: The Pilot & Market Reality
 - **237 World Bank Digital Education Loans Portfolio:**

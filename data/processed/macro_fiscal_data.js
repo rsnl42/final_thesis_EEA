@@ -4,7 +4,7 @@
 const MACRO_FISCAL_DATA = {
   "metadata": {
     "title": "Macro-Fiscal & External Aid Observatory Dataset",
-    "compiled_utc": "2026-12-21T10:36:22.657649+00:00",
+    "compiled_utc": "2026-12-22T06:50:23.255260+00:00",
     "script_version": "1.1.0",
     "coverage_window": "2017-2024",
     "target_economies": [
@@ -22,7 +22,9 @@ const MACRO_FISCAL_DATA = {
       "World Bank / UNESCO UIS EdStats"
     ],
     "total_education_aid_usd_m": 7187.21,
-    "total_ict_aid_usd_m": 879.1
+    "total_ict_aid_usd_m": 879.1,
+    "iati_cleaned_transactions": 35173,
+    "iati_raw_records": 37753
   },
   "comparison_table": [
     {

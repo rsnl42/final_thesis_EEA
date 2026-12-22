@@ -15,8 +15,8 @@ def test_survey_country_signals_structure():
 
     assert "_BENCHMARK" in data, "Must contain _BENCHMARK"
     bench = data["_BENCHMARK"]
-    assert bench["rural_outage_pct"] == 88.8
-    assert bench["personal_data_pct"] == 29.1
+    assert bench["rural_outage_pct"] == 92.5
+    assert bench["personal_data_pct"] == 31.0
     assert bench["offline_pct"] == 33.3
     assert bench["donor_risk_pct"] == 56.2
     assert bench["teachers_n"] == 600

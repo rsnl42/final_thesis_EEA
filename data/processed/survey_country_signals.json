@@ -1656,10 +1656,10 @@
     "donor_risk_pct": null
   },
   "_BENCHMARK": {
-    "rural_outage_pct": 88.8,
+    "rural_outage_pct": 92.5,
     "rural_outage_count": 260,
     "rural_n": 281,
-    "personal_data_pct": 29.1,
+    "personal_data_pct": 31.0,
     "personal_data_count": 186,
     "teachers_n": 600,
     "phone_pct": 57.5,
