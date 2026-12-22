@@ -1446,7 +1446,7 @@
               📋 Practitioner Survey Streams (A / B / C)
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchCommunityEvidenceView('heatmap')" id="btn-community-view-heatmap" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-stone-600 hover:text-stone-900 hover:bg-stone-100 cursor-pointer">
-              🗺️ 7-Country Macro × Citizen Heatmap
+              🗺️ Multi-Country Discrepancy Heatmap
             </button>
           </div>
           <button type="button" onclick="openSurveyCodebookInTab3()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:text-emerald-900 bg-stone-50 hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 transition cursor-pointer">
@@ -1472,7 +1472,7 @@
             <div class="ml-auto flex items-center gap-2 text-xs">
               <label for="survey-country-filter" class="font-semibold text-stone-600 whitespace-nowrap">Country:</label>
               <select id="survey-country-filter" onchange="setSurveyCountryFilter(this.value)" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 text-xs font-semibold shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="ALL">All countries (pooled)</option>
+                <option value="ALL">All countries</option>
               </select>
             </div>
           </div>
@@ -1519,7 +1519,7 @@
                   <div id="chart-internet-dist" class="space-y-2 text-xs">
                     <!-- Populated by JS -->
                   </div>
-                  <div class="mt-3 text-[11px] text-stone-500 italic">Closed-choice reliability rating from B7 of teacher instrument.</div>
+                  <div class="mt-3 text-[11px] text-stone-500 italic">Closed-choice reliability rating from the teacher instrument.</div>
                 </div>
 
                 <!-- Card 2b: Connection Modality (NEW) -->
@@ -1686,7 +1686,7 @@
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
             <div>
               <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-                <span class="badge-pill bg-rose-100 text-rose-800 text-xs font-bold font-mono">Layer 1 × Layer 2 Triangulation</span>
+                <span class="badge-pill bg-rose-100 text-rose-800 text-xs font-bold font-mono">Layer 1 × Layer 2 × Layer 3 Triangulation</span>
                 <span id="heatmap-ab-badge" class="badge-pill bg-indigo-100 text-indigo-800 text-xs font-bold font-mono">Afrobarometer R10 (N=11,200)</span>
                 <span id="heatmap-focus-count-badge" class="badge-pill bg-slate-100 text-slate-700 text-xs font-bold font-mono">7 Focus Economies</span>
               </div>
@@ -1709,8 +1709,18 @@
                   <th class="py-3 px-3 text-center cursor-help" title="Pillar 2: Rural Grid — Interviewer-observed rural grid (Afrobarometer R10 EA_SVC_A) minus World Bank WDI rural electricity access (EG.ELC.ACCS.RU.ZS).">Pillar 2: Rural Grid</th>
                   <th class="py-3 px-3 text-center cursor-help" title="Pillar 2: Internet Access — Citizen mobile internet use (Afrobarometer R10 Q90H) minus World Bank / ITU internet users (IT.NET.USER.ZS).">Pillar 2: Internet Access</th>
                   <th class="py-3 px-3 text-center cursor-help" title="Pillar 3: Cash Precarity — Share of citizens reporting going without cash income (Afrobarometer R10 Q7E).">Pillar 3: Cash Precarity</th>
-                  <th class="py-3 px-3 text-center cursor-help" title="Pillar 5: Language &amp; AI — Gap between ~15% local-language EdTech supply and ~85% non-English/French home language use.">Pillar 5: Language &amp; AI</th>
-                  <th class="py-3 px-3 text-center bg-slate-100 cursor-help" title="Layer 3: Teacher Survey — AoA Teacher Survey (% reporting reliable school power; Synthetic baseline in Demo mode or Verified Kobo aggregate in Real mode). Hover each cell for country sample size N.">Layer 3: Teacher Survey</th>
+                  <th class="py-3 px-3 text-center cursor-help" title="Pillar 5: Language &amp; AI — AfroBench / IrokoBench local-language LLM accuracy (%) minus GEM Spotlight home-language share (%).">Pillar 5: Language &amp; AI</th>
+                  <th class="py-2.5 px-2 text-center bg-slate-100 min-w-[175px]" title="Layer 3: Practitioner (Kobo / Demo Survey) — School Power &amp; School Net are direct L1 matches; other options are conceptual proxies (~L1 / ~L2).">
+                    <div class="mb-1">Layer 3: Practitioner</div>
+                    <select id="heatmap-layer3-metric-select" onchange="renderInteractiveHeatmap()" onclick="event.stopPropagation()" aria-label="Select Layer 3 practitioner metric" class="w-full min-w-[145px] px-1.5 py-1 rounded border border-slate-300 bg-white text-[11px] font-sans font-semibold normal-case tracking-normal text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer">
+                      <option value="power">School Power</option>
+                      <option value="internet_quality">School Net</option>
+                      <option value="digital_use">Digital Use (Proxy)</option>
+                      <option value="ai_language">AI Language (Proxy)</option>
+                      <option value="provider_offline">Offline Supply (Proxy)</option>
+                      <option value="expert_postgrant">Post-Grant Risk (Proxy)</option>
+                    </select>
+                  </th>
                 </tr>
               </thead>
               <tbody id="interactive-heatmap-body" class="divide-y divide-slate-200">
@@ -1735,7 +1745,7 @@
                 <div id="drilldown-macro-src" class="text-[10px] text-slate-500 mt-0.5">Select a cell</div>
               </div>
               <div class="bg-white p-3.5 rounded-lg border border-slate-200">
-                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Citizen Self-Report (Layer 2)</span>
+                <span id="drilldown-field-label" class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Citizen Self-Report (Layer 2)</span>
                 <div id="drilldown-field-val" class="text-base font-extrabold text-slate-800">—</div>
                 <div id="drilldown-field-src" class="text-[10px] text-slate-500 mt-0.5">Afrobarometer Round 10</div>
               </div>
@@ -2663,7 +2673,6 @@
             <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold text-sm">Cross-National 7-Country 6-Pillars Triangulation Matrix</span>
               <div class="flex flex-wrap items-center gap-2">
-                <span id="tab3-matrix-survey-pill" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Survey: Awaiting Live Data</span>
                 <span class="text-xs font-mono text-slate-400">WDI · UIS · ITU · IMF COFOG · SPI · AfroBench</span>
                 <button type="button" onclick="window.exportDashboardViz('tab3-comparison-table-wrapper', { title: 'Cross-National 7-Country 6-Pillars Triangulation Matrix', button: this })" class="no-export px-2 py-0.5 rounded border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition cursor-pointer ml-1" title="Download matrix as PNG">⬇️</button>
               </div>
@@ -2905,11 +2914,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 62.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 75.0,
         "field_src": "Classroom Ground Truth (Kiswahili, Kikuyu, Dholuo) \u00b7 GEM Spotlight",
-        "gap": -60.0,
+        "gap": -13.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 62.0,
@@ -2993,11 +3002,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 28.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 80.0,
         "field_src": "Classroom Ground Truth (Akan (Twi/Fante), Ewe, Ga) \u00b7 GEM Spotlight",
-        "gap": -65.0,
+        "gap": -52.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 28.0,
@@ -3081,11 +3090,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 32.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 82.0,
         "field_src": "Classroom Ground Truth (Hausa, Yoruba, Igbo) \u00b7 GEM Spotlight",
-        "gap": -67.0,
+        "gap": -50.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 32.0,
@@ -3169,11 +3178,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 58.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 90.0,
         "field_src": "Classroom Ground Truth (Kiswahili, Sukuma) \u00b7 GEM Spotlight",
-        "gap": -75.0,
+        "gap": -32.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 58.0,
@@ -3257,11 +3266,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 18.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 80.0,
         "field_src": "Classroom Ground Truth (Bemba, Nyanja, Tonga) \u00b7 GEM Spotlight",
-        "gap": -65.0,
+        "gap": -62.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 18.0,
@@ -3345,11 +3354,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 28.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 55.0,
         "field_src": "Classroom Ground Truth (Morisyen (Cr\u00e9ole), Bhojpuri) \u00b7 GEM Spotlight",
-        "gap": -40.0,
+        "gap": -27.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 28.0,
@@ -3433,11 +3442,11 @@
       },
       "linguistic": {
         "name": "Pillar 5: Linguistic Fit & AI Token Tax",
-        "macro_val": 15.0,
-        "macro_src": "Market Supply Estimate (EdTech Hub SSA Scan: ~15% multi-lingual)",
+        "macro_val": 38.0,
+        "macro_src": "AfroBench / IrokoBench Local-Language LLM (%)",
         "field_val": 85.0,
         "field_src": "Classroom Ground Truth (Kinyarwanda) \u00b7 GEM Spotlight",
-        "gap": -70.0,
+        "gap": -47.0,
         "unit": "%",
         "type": "critical",
         "ai_perf": 38.0,
@@ -3460,48 +3469,17 @@
           if (countBadge) {
             countBadge.textContent = `${activeHeatmapRows.length} Focus ${activeHeatmapRows.length === 1 ? 'Economy' : 'Economies'}`;
           }
-          const tabBtn = document.getElementById('btn-community-view-heatmap');
-          if (tabBtn) {
-            tabBtn.textContent = `🗺️ ${activeHeatmapRows.length}-Country Macro × Citizen Heatmap`;
-          }
           const abBadge = document.getElementById('heatmap-ab-badge');
           if (abBadge) {
             const totalAbN = activeHeatmapRows.reduce((sum, c) => sum + (Number(c.sample_size_ab) || 0), 0);
             if (totalAbN > 0) abBadge.textContent = `Afrobarometer R10 (N=${totalAbN.toLocaleString()})`;
           }
 
+          const layer3Select = document.getElementById('heatmap-layer3-metric-select');
+          const layer3Metric = layer3Select ? layer3Select.value : 'power';
           const isDemo = surveyDataMode === 'demo';
-          const teacherRecords = isDemo ? (SURVEY_BASELINE.teachers.records || []) : [];
           activeHeatmapRows.forEach(country => {
-            const sample = teacherRecords.filter(record => record.country === country.name);
-            const signal = !isDemo ? CURRENT_SURVEY?.countrySignals?.[country.name] : null;
-            const reliablePower = sample.filter(record =>
-              record.elec === 'Mostly reliable' || record.elec === 'Always reliable'
-            ).length;
-            const fieldValue = isDemo
-              ? (sample.length ? Math.round((reliablePower / sample.length) * 1000) / 10 : null)
-              : (signal?.reliablePowerPct ?? null);
-            const sampleSize = isDemo ? sample.length : (signal?.powerN ?? null);
-            const macroValue = country.dimensions.gov_paradox?.macro_val ?? null;
-            const gap = fieldValue !== null && macroValue !== null
-              ? Math.round((fieldValue - macroValue) * 10) / 10
-              : null;
-            country.dimensions.practitioner_audit = {
-              name: isDemo ? 'Demo Teacher Power Signal' : 'Teacher Survey Power Signal',
-              macro_val: macroValue,
-              macro_src: 'UIS (% Primary Schools with Electricity)',
-              field_val: fieldValue,
-              field_src: isDemo ? 'Synthetic AoA teacher baseline' : 'Verified Kobo teacher aggregate',
-              sample_size: sampleSize,
-              gap,
-              unit: '%',
-              type: isDemo ? 'synthetic' : 'real',
-              desc: fieldValue !== null && macroValue !== null
-                ? (isDemo
-                  ? `Demo only: ${fieldValue}% of ${sampleSize} synthetic teacher responses report mostly or always reliable school power; UIS reports ${macroValue}%.`
-                  : `Verified Kobo aggregate: ${fieldValue}% of ${sampleSize} teacher responses report reliable mains power; UIS reports ${macroValue}%.`)
-                : (isDemo ? 'No synthetic teacher responses or UIS estimate available.' : 'No publishable teacher power aggregate for this country.')
-            };
+            country.dimensions.practitioner_audit = computeLayer3Metric(country, layer3Metric, isDemo);
           });
 
           activeHeatmapRows.forEach(c => {
@@ -3534,13 +3512,32 @@
                 `;
               }
               if (dimKey === 'practitioner_audit') {
-                const sourceLabel = dim.type === 'synthetic' ? 'Demo' : 'Verified Kobo';
+                const sourceLabel = dim.isRegionalFallback
+                  ? (dim.type === 'synthetic' ? 'SSA Baseline' : 'SSA Aggregate')
+                  : (dim.type === 'synthetic' ? 'Demo' : 'Verified Kobo');
+                const gap = dim.gap;
+                const hasGap = gap !== null && Number.isFinite(Number(gap));
+                const sign = gap > 0 ? '+' : '';
+                let cellStyle = 'border-indigo-200 bg-indigo-50 text-indigo-900';
+                if (hasGap) {
+                  if (gap <= -15) cellStyle = 'border-rose-300 bg-rose-50 text-rose-950';
+                  else if (gap < 0) cellStyle = 'border-amber-300 bg-amber-50 text-amber-950';
+                  else if (gap >= 10) cellStyle = 'border-emerald-300 bg-emerald-50 text-emerald-950';
+                } else if (dim.field_val === null) {
+                  cellStyle = 'border-slate-300 bg-slate-50 text-slate-600';
+                }
+                const gapBadge = hasGap
+                  ? `<span class="text-[9px] font-bold opacity-85">${sign}${gap}pp vs ${dim.macroLayer || 'L1'}</span>`
+                  : (dim.field_val === null && dim.macro_val !== null
+                    ? `<span class="text-[9px] font-normal opacity-80">Macro: ${dim.macro_val}%</span>`
+                    : '');
                 return `
                   <td class="py-2.5 px-3 text-center bg-slate-50">
-                    <button type="button" onclick="event.stopPropagation(); selectHeatmapCell('${c.iso3}', '${dimKey}')" class="inline-flex flex-col items-center px-2 py-1 rounded border border-indigo-200 bg-indigo-50 text-indigo-800 font-mono text-[10px] font-bold hover:ring-2 hover:ring-indigo-400 transition cursor-pointer"
-                      title="${sourceLabel} teacher responses for ${c.name}: ${formatSurveySampleSize(dim.sample_size)} · Click for derivation">
-                      <span>${dim.field_val ?? '—'}${dim.field_val === null ? '' : '%'}</span>
-                      <span class="text-[9px] font-normal text-indigo-600">${sourceLabel} · ${formatSurveySampleSize(dim.sample_size)}</span>
+                    <button type="button" onclick="event.stopPropagation(); selectHeatmapCell('${c.iso3}', '${dimKey}')" class="inline-flex flex-col items-center px-2.5 py-1 rounded border ${cellStyle} font-mono text-[10px] font-bold hover:ring-2 hover:ring-indigo-400 transition cursor-pointer min-w-[110px]"
+                      title="Click to inspect Layer 1 vs. Layer 3 breakdown (${formatSurveySampleSize(dim.sample_size)})">
+                      <span class="text-[11px]">${dim.field_val !== null ? dim.field_val + '%' : '—'}</span>
+                      ${gapBadge}
+                      <span class="text-[9px] font-normal opacity-75">${sourceLabel} · ${formatSurveySampleSize(dim.sample_size)}</span>
                     </button>
                   </td>
                 `;
@@ -3616,9 +3613,146 @@
             tbody.appendChild(tr);
           });
           highlightActiveCountryInTables(typeof _activeIso !== 'undefined' ? _activeIso : 'KEN');
+          if (window._activeHeatmapSelection?.dimKey === 'practitioner_audit') {
+            selectHeatmapCell(window._activeHeatmapSelection.iso3, 'practitioner_audit');
+          }
+        }
+
+        function computeLayer3Metric(country, metricKey, isDemo) {
+          const teacherRecords = isDemo ? (SURVEY_BASELINE.teachers?.records || []) : [];
+          const sample = isDemo ? teacherRecords.filter(r => r.country === country.name) : [];
+          const signal = !isDemo ? CURRENT_SURVEY?.countrySignals?.[country.name] : null;
+          const countrySlice = !isDemo ? CURRENT_SURVEY?.byCountry?.[country.name] : null;
+          const round1 = v => Math.round(v * 10) / 10;
+          const sumDist = (dist, names) => {
+            if (!Array.isArray(dist) || !dist.length) return null;
+            const total = dist.reduce((s, d) => s + (Number(d.count) || 0), 0);
+            if (!total) return null;
+            const matched = dist.filter(d => names.includes(d.name)).reduce((s, d) => s + (Number(d.count) || 0), 0);
+            return round1((matched / total) * 100);
+          };
+
+          let name = 'Teacher School Power';
+          let macroValue = null;
+          let macroLayer = 'L1';
+          let macroSrc = 'No direct Layer 1/2 counterpart';
+          let fieldValue = null;
+          let sampleSize = null;
+          let fieldSrc = isDemo ? 'Synthetic AoA teacher baseline' : 'Verified Kobo teacher aggregate';
+          let isRegionalFallback = false;
+
+          if (metricKey === 'power') {
+            name = isDemo ? 'Demo Teacher Power Signal' : 'Teacher School Power Reliability';
+            macroValue = country.dimensions.gov_paradox?.macro_val ?? null;
+            macroLayer = 'L1';
+            macroSrc = 'UIS (% Primary Schools with Electricity)';
+            if (isDemo) {
+              sampleSize = sample.length;
+              const reliable = sample.filter(r => r.elec === 'Mostly reliable' || r.elec === 'Always reliable').length;
+              fieldValue = sample.length ? round1((reliable / sample.length) * 100) : null;
+            } else {
+              fieldValue = signal?.reliablePowerPct ?? null;
+              sampleSize = signal?.powerN ?? null;
+            }
+          } else if (metricKey === 'internet_quality') {
+            name = 'Reliable School Internet (Teachers)';
+            macroValue = country.dimensions.internet?.macro_val ?? null;
+            macroLayer = 'L1';
+            macroSrc = 'World Bank / ITU Internet Users (%)';
+            if (isDemo) {
+              sampleSize = sample.length;
+              const fast = sample.filter(r => r.internet === 'High-speed / reliable').length;
+              fieldValue = sample.length ? round1((fast / sample.length) * 100) : null;
+            } else if (countrySlice?.teachers) {
+              sampleSize = countrySlice.teachers.total ?? null;
+              fieldValue = sumDist(countrySlice.teachers.internetDist, ['High-speed / reliable']);
+            }
+          } else if (metricKey === 'digital_use') {
+            name = 'Teacher Digital Tool Adoption (Proxy)';
+            macroValue = country.dimensions.internet?.macro_val ?? null;
+            macroLayer = '~L1';
+            macroSrc = 'World Bank / ITU Internet Users (%)';
+            if (isDemo) {
+              sampleSize = sample.length;
+              const using = sample.filter(r => r.usesDigital === 'Yes').length;
+              fieldValue = sample.length ? round1((using / sample.length) * 100) : null;
+            } else {
+              fieldValue = signal?.pct ?? null;
+              sampleSize = signal?.n ?? null;
+            }
+          } else if (metricKey === 'ai_language') {
+            name = 'AI Handles Classroom Languages (Proxy)';
+            const aiParsed = parseFloat(String(countryData?.[country.iso3]?.aiscore || '').replace(/[^0-9.]/g, ''));
+            macroValue = Number.isFinite(aiParsed) ? aiParsed : null;
+            macroLayer = '~L1';
+            macroSrc = 'AfroBench / IrokoBench Local-Language LLM (%)';
+            if (isDemo) {
+              const rated = sample.filter(r => r.aiLanguage && r.aiLanguage !== "Don't know");
+              sampleSize = rated.length;
+              const ok = rated.filter(r => r.aiLanguage === 'Well' || r.aiLanguage === 'Adequately').length;
+              fieldValue = rated.length ? round1((ok / rated.length) * 100) : null;
+            }
+          } else if (metricKey === 'provider_offline') {
+            name = 'Offline-Capable EdTech Supply (Proxy)';
+            macroValue = country.dimensions.internet?.macro_val ?? null;
+            macroLayer = '~L1';
+            macroSrc = 'World Bank / ITU Internet Users (%)';
+            const provBlock = !isDemo && countrySlice?.providers?.total ? countrySlice.providers : (isDemo ? SURVEY_BASELINE.providers : null);
+            isRegionalFallback = isDemo && !countrySlice?.providers?.total;
+            fieldSrc = isRegionalFallback
+              ? 'SSA Provider Baseline (continental)'
+              : 'Verified Kobo Provider Aggregate';
+            sampleSize = provBlock?.total ?? null;
+            fieldValue = sumDist(provBlock?.offlineDist, ['Fully offline', 'Partly offline']);
+          } else if (metricKey === 'expert_postgrant') {
+            name = 'Post-Grant Pilot Collapse Risk (Proxy)';
+            macroValue = country.dimensions.economic_precarity?.field_val ?? null;
+            macroLayer = '~L2';
+            macroSrc = 'Afrobarometer R10 Q7E (Citizen Cash Precarity)';
+            const expBlock = !isDemo && countrySlice?.experts?.total ? countrySlice.experts : (isDemo ? SURVEY_BASELINE.experts : null);
+            isRegionalFallback = isDemo && !countrySlice?.experts?.total;
+            fieldSrc = isRegionalFallback
+              ? 'SSA Expert Baseline (continental)'
+              : 'Verified Kobo Expert Aggregate';
+            sampleSize = expBlock?.total ?? null;
+            if (expBlock?.total && Number.isFinite(Number(expBlock.postGrantRiskCount))) {
+              fieldValue = round1((Number(expBlock.postGrantRiskCount) / Number(expBlock.total)) * 100);
+            }
+          }
+
+          const gap = fieldValue !== null && macroValue !== null
+            ? round1(fieldValue - macroValue)
+            : null;
+          const descMap = {
+            power: `Teacher-reported reliable school power (${formatSurveySampleSize(sampleSize)}) compared against official UNESCO UIS primary school electrification.`,
+            internet_quality: `Teacher-reported high-speed school internet (${formatSurveySampleSize(sampleSize)}) compared against national World Bank / ITU internet penetration.`,
+            digital_use: `Conceptual proxy: teacher digital tool adoption (${formatSurveySampleSize(sampleSize)}) compared against national WB/ITU internet penetration.`,
+            ai_language: `Conceptual proxy: teachers rating AI as working well/adequately in local languages (${formatSurveySampleSize(sampleSize)}) compared against AfroBench LLM accuracy.`,
+            provider_offline: `Conceptual proxy: offline-capable EdTech supply (${formatSurveySampleSize(sampleSize)}) compared against national WB/ITU internet penetration.`,
+            expert_postgrant: `Conceptual proxy: expert-reported post-grant pilot collapse/shrinkage (${formatSurveySampleSize(sampleSize)}) compared against citizen cash precarity.`
+          };
+          const desc = fieldValue !== null
+            ? (descMap[metricKey] || `${name} (${formatSurveySampleSize(sampleSize)}).`)
+            : `No publishable ${name.toLowerCase()} aggregate for ${country.name} in ${isDemo ? 'Demo' : 'Real'} mode.`;
+
+          return {
+            name,
+            macro_val: macroValue,
+            macroLayer,
+            macro_src: macroSrc,
+            field_val: fieldValue,
+            field_src: fieldSrc,
+            sample_size: sampleSize,
+            isRegionalFallback,
+            gap,
+            unit: '%',
+            type: isDemo ? 'synthetic' : 'real',
+            desc
+          };
         }
 
         function selectHeatmapCell(iso3, dimKey) {
+          window._activeHeatmapSelection = { iso3, dimKey };
           const c = heatmapData.find(x => x.iso3 === iso3);
           if (!c) return;
           const dim = c.dimensions[dimKey];
@@ -3632,22 +3766,38 @@
           document.getElementById('drilldown-macro-val').textContent = dim.macro_val !== null ? `${dim.macro_val}${dim.unit}` : 'N/A';
           document.getElementById('drilldown-macro-src').textContent = dim.macro_src || '—';
 
+          const fieldLabelEl = document.getElementById('drilldown-field-label');
+          if (fieldLabelEl) {
+            fieldLabelEl.textContent = dimKey === 'practitioner_audit'
+              ? 'Practitioner Telemetry (Layer 3)'
+              : 'Citizen Self-Report (Layer 2)';
+          }
           document.getElementById('drilldown-field-val').textContent = dim.field_val !== null ? `${dim.field_val}${dim.unit}` : 'Pending Field Data';
-          document.getElementById('drilldown-field-src').textContent = dim.field_src || '—';
+          const nCount = dimKey === 'practitioner_audit' ? dim.sample_size : c.sample_size_ab;
+          const nSuffix = (nCount !== null && nCount !== undefined && Number(nCount) > 0)
+            ? ` · N=${Number(nCount).toLocaleString()} respondents`
+            : '';
+          document.getElementById('drilldown-field-src').textContent = (dim.field_src || '—') + nSuffix;
 
           let gapText;
-          if (dim.gap !== null && Number.isFinite(Number(dim.gap))) {
+          if (dim.field_val === null) {
+            gapText = 'N/A*';
+          } else if (dim.gap !== null && Number.isFinite(Number(dim.gap))) {
             const sign = dim.gap > 0 ? '+' : '';
-            gapText = (dim.macro_val !== null && dim.field_val !== null)
-              ? `${sign}${dim.gap}pp (Field ${dim.field_val}% − Macro ${dim.macro_val}%)`
-              : `${sign}${dim.gap}pp`;
+            gapText = dimKey === 'practitioner_audit'
+              ? `${sign}${dim.gap}pp`
+              : ((dim.macro_val !== null && dim.field_val !== null)
+                ? `${sign}${dim.gap}pp (Field ${dim.field_val}% − Macro ${dim.macro_val}%)`
+                : `${sign}${dim.gap}pp`);
           } else if (dimKey === 'economic_precarity') {
             gapText = `${dim.field_val}% Stress Rate (AB R10 Q7E)`;
           } else {
             gapText = `Macro benchmark missing (${dim.macro_src || 'UIS'})`;
           }
           document.getElementById('drilldown-gap-val').textContent = gapText;
-          document.getElementById('drilldown-desc').textContent = dim.desc || '';
+          document.getElementById('drilldown-desc').textContent = dim.field_val === null
+            ? `* ${dim.desc || 'Pending live field or survey data for this country.'}`
+            : (dim.desc || '');
 
           const card = document.getElementById('heatmap-drilldown-card');
           card.classList.add('ring-2', 'ring-indigo-500');
@@ -8335,6 +8485,9 @@
 
       try {
         localStorage.setItem('edtech_selected_country', _activeIso);
+        const url = new URL(window.location.href);
+        url.searchParams.set('country', _activeIso);
+        window.history.replaceState({}, '', url.toString());
       } catch (e) {}
 
       updateCountryCardRings();
@@ -10892,22 +11045,6 @@
     function renderTab3ComparisonTable() {
       const tbody = document.getElementById('tab3-comparison-tbody');
       if (!tbody || typeof countryData === 'undefined') return;
-
-      const mode = (typeof surveyDataMode !== 'undefined' && surveyDataMode === 'demo') ? 'demo' : 'real';
-      const hasSurvey = (typeof CURRENT_SURVEY !== 'undefined' && (CURRENT_SURVEY?.teachers?.records?.length > 0 || Object.keys(CURRENT_SURVEY?.countrySignals || {}).length > 0));
-      const pill = document.getElementById('tab3-matrix-survey-pill');
-      if (pill) {
-        if (mode === 'demo' && hasSurvey) {
-          pill.textContent = 'Survey Mode: Demo Preview (Synthetic)';
-          pill.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-amber-900/60 text-amber-200 border border-amber-600/40';
-        } else if (mode === 'real' && hasSurvey) {
-          pill.textContent = 'Survey Mode: Live Kobo Data';
-          pill.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-200 border border-emerald-600/40';
-        } else {
-          pill.textContent = 'Survey Mode: Awaiting Live Kobo Data';
-          pill.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300';
-        }
-      }
 
       tbody.innerHTML = TAB3_FOCUS_ISOS.map(iso => {
         const c = countryData[iso];
@@ -30661,7 +30798,7 @@ const SURVEY_CODEBOOK = [
       if (surveyCountryFilter !== 'ALL' && !unique.includes(surveyCountryFilter)) {
         surveyCountryFilter = 'ALL';
       }
-      sel.innerHTML = '<option value="ALL">All countries (pooled · ' + unique.length + ')</option>' +
+      sel.innerHTML = '<option value="ALL">All countries (' + unique.length + ')</option>' +
         unique.map(c => '<option value="' + escapeSurveyHtml(c) + '">' + escapeSurveyHtml(c) + '</option>').join('');
       sel.value = surveyCountryFilter;
     }
@@ -30729,7 +30866,7 @@ const SURVEY_CODEBOOK = [
           rawCount: tRecs.length,
           elecByLocation,
           internetDist: _aggregateFieldDist(tRecs, 'internet', th),
-          connectionSourceDist: { n: 0, suppressed: true, items: [], note: 'Connection source is pooled-only in the demo baseline.' },
+          connectionSourceDist: { n: 0, suppressed: true, items: [], note: 'Country-level connection source is not disaggregated in the demo baseline; select "All countries" to view the SSA aggregate.' },
           workloadDist: _aggregateFieldDist(tRecs, 'workload', th),
         },
         providers: {
@@ -31270,24 +31407,37 @@ const SURVEY_CODEBOOK = [
           : `Rural electrification rate (SSA rural avg: ${bench.macro_rural_elec_pct}%)`;
       }
 
-      const ruralOutagePct = sig && sig.rural_outage_pct !== null && sig.rural_outage_pct !== undefined ? sig.rural_outage_pct : bench.rural_outage_pct;
-      const ruralOutageCount = sig && sig.rural_outage_count !== null && sig.rural_outage_count !== undefined ? sig.rural_outage_count : bench.rural_outage_count;
-      const ruralN = sig && sig.rural_n ? sig.rural_n : bench.rural_n;
-      const teacherN = sig && sig.teachers_n ? sig.teachers_n : bench.teachers_n;
+      const isRealMode = surveyDataMode === 'real';
+      const ruralOutagePct = (sig && sig.rural_outage_pct !== null && sig.rural_outage_pct !== undefined)
+        ? sig.rural_outage_pct
+        : (isRealMode ? null : bench.rural_outage_pct);
+      const ruralOutageCount = (sig && sig.rural_outage_count !== null && sig.rural_outage_count !== undefined)
+        ? sig.rural_outage_count
+        : (isRealMode ? null : bench.rural_outage_count);
+      const ruralN = sig && sig.rural_n ? sig.rural_n : (isRealMode ? null : bench.rural_n);
+      const teacherN = sig && sig.teachers_n ? sig.teachers_n : (isRealMode ? null : bench.teachers_n);
 
       const elMetricPower = document.getElementById('metric-power-gap');
-      if (elMetricPower) elMetricPower.textContent = `${Math.round(ruralOutagePct)}%`;
+      if (elMetricPower) elMetricPower.textContent = ruralOutagePct !== null ? `${Math.round(ruralOutagePct)}%` : '—';
       const elDescPower = document.getElementById('desc-power-gap');
       if (elDescPower) {
-        const countPrefix = (ruralOutageCount !== null && ruralOutageCount !== undefined)
-          ? `${ruralOutageCount} of ${ruralN} rural teachers report power deficits`
-          : `Across ${ruralN} rural teacher responses`;
-        elDescPower.innerHTML = `${countPrefix} · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.rural_outage_pct}%</span>`;
+        if (ruralOutagePct === null) {
+          elDescPower.innerHTML = `Awaiting live Kobo teacher responses for ${countryName} · <span class="text-stone-500 font-mono text-[10px]">N&lt;${CURRENT_SURVEY?.suppressionThreshold || 6} or pending</span>`;
+        } else {
+          const countPrefix = (ruralOutageCount !== null && ruralOutageCount !== undefined)
+            ? `${ruralOutageCount} of ${ruralN} rural teachers report power deficits`
+            : `Across ${ruralN} rural teacher responses`;
+          elDescPower.innerHTML = `${countPrefix}${isRealMode ? '' : ` · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.rural_outage_pct}%</span>`}`;
+        }
       }
       const elTakeawayPower = document.getElementById('takeaway-power-gap');
       if (elTakeawayPower) {
-        const ratio = Math.round(ruralOutagePct / 10);
-        elTakeawayPower.innerHTML = `<strong class="text-amber-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Grid power fails in ${ratio} of 10 rural schools (${Math.round(ruralOutagePct)}%). Hardware requiring daily mains charging becomes functionally non-viable without independent off-grid solar.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Frontline Teacher Survey · ${countryName} (N=${teacherN})</span>`;
+        if (ruralOutagePct === null) {
+          elTakeawayPower.innerHTML = `<strong class="text-amber-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Live Kobo teacher power reliability data for ${countryName} is pending collection or below the publication threshold.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Kobo Teacher Survey · ${countryName}</span>`;
+        } else {
+          const ratio = Math.round(ruralOutagePct / 10);
+          elTakeawayPower.innerHTML = `<strong class="text-amber-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Grid power fails in ${ratio} of 10 rural schools (${Math.round(ruralOutagePct)}%). Hardware requiring daily mains charging becomes functionally non-viable without independent off-grid solar.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Frontline Teacher Survey · ${countryName} (N=${teacherN})</span>`;
+        }
       }
 
       // 2. Informal Data Tax
@@ -31299,67 +31449,103 @@ const SURVEY_CODEBOOK = [
       const elMacroDescData = document.getElementById('macro-desc-data-tax');
       if (elMacroDescData) elMacroDescData.textContent = `Fixed broadband per 100 people (SSA avg: ${bench.macro_fixed_bb || '< 1.2'})`;
 
-      const personalDataPct = sig && sig.personal_data_pct !== null && sig.personal_data_pct !== undefined ? sig.personal_data_pct : bench.personal_data_pct;
-      const personalDataCount = sig && sig.personal_data_count !== null && sig.personal_data_count !== undefined ? sig.personal_data_count : bench.personal_data_count;
+      const personalDataPct = (sig && sig.personal_data_pct !== null && sig.personal_data_pct !== undefined)
+        ? sig.personal_data_pct
+        : (isRealMode ? null : bench.personal_data_pct);
+      const personalDataCount = (sig && sig.personal_data_count !== null && sig.personal_data_count !== undefined)
+        ? sig.personal_data_count
+        : (isRealMode ? null : bench.personal_data_count);
 
       const elMetricData = document.getElementById('metric-data-tax');
-      if (elMetricData) elMetricData.textContent = `${personalDataPct}%`;
+      if (elMetricData) elMetricData.textContent = personalDataPct !== null ? `${personalDataPct}%` : '—';
       const elDescData = document.getElementById('desc-data-tax');
       if (elDescData) {
-        elDescData.innerHTML = `${personalDataCount} of ${teacherN} teachers absorb connectivity costs out of pocket · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.personal_data_pct}%</span>`;
+        if (personalDataPct === null) {
+          elDescData.innerHTML = isRealMode
+            ? `Awaiting live Kobo data-cost responses for ${countryName}.`
+            : `No personal data-spending estimate available.`;
+        } else {
+          elDescData.innerHTML = `${personalDataCount} of ${teacherN} teachers absorb connectivity costs out of pocket · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${bench.personal_data_pct}%</span>`;
+        }
       }
       const elTakeawayData = document.getElementById('takeaway-data-tax');
       if (elTakeawayData) {
-        elTakeawayData.innerHTML = `<strong class="text-rose-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> ${Math.round(personalDataPct)}% of frontline educators in ${countryName} absorb connectivity costs out of pocket to access mandatory administrative portals, directly reducing disposable household income.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Frontline Teacher Survey · ${countryName} (N=${teacherN})</span>`;
+        if (personalDataPct === null) {
+          elTakeawayData.innerHTML = `<strong class="text-rose-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Live teacher out-of-pocket data burden is not yet published for ${countryName} (switch to Demo Preview to inspect calibrated baseline).<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Kobo Teacher Survey · ${countryName}</span>`;
+        } else {
+          elTakeawayData.innerHTML = `<strong class="text-rose-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> ${Math.round(personalDataPct)}% of frontline educators in ${countryName} absorb connectivity costs out of pocket to access mandatory administrative portals, directly reducing disposable household income.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Frontline Teacher Survey · ${countryName} (N=${teacherN})</span>`;
+        }
       }
 
       // 3. Tech Architecture Mismatch
-      const provPhonePct = sig && sig.phone_pct !== null && sig.phone_pct !== undefined ? sig.phone_pct : bench.phone_pct;
-      const provOfflinePct = sig && sig.offline_pct !== null && sig.offline_pct !== undefined ? sig.offline_pct : bench.offline_pct;
-      const provN = sig && sig.providers_n ? sig.providers_n : bench.providers_n;
+      const provPhonePct = (sig && sig.phone_pct !== null && sig.phone_pct !== undefined)
+        ? sig.phone_pct
+        : (isRealMode ? null : bench.phone_pct);
+      const provOfflinePct = (sig && sig.offline_pct !== null && sig.offline_pct !== undefined)
+        ? sig.offline_pct
+        : (isRealMode ? null : bench.offline_pct);
+      const provN = sig && sig.providers_n ? sig.providers_n : (isRealMode ? null : bench.providers_n);
 
       const elMetricOffline = document.getElementById('metric-offline-share');
       if (elMetricOffline) {
-        elMetricOffline.textContent = `${Math.round(provPhonePct)}% Phone · ${Math.round(provOfflinePct)}% Offline`;
+        elMetricOffline.textContent = (provPhonePct !== null && provOfflinePct !== null)
+          ? `${Math.round(provPhonePct)}% Phone · ${Math.round(provOfflinePct)}% Offline`
+          : '—';
       }
       const elDescOffline = document.getElementById('desc-offline-share');
       if (elDescOffline) {
-        elDescOffline.innerHTML = `N=${provN} evaluated solutions operating in ${countryName} · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${Math.round(bench.phone_pct)}% Phone · ${Math.round(bench.offline_pct)}% Offline</span>`;
+        elDescOffline.innerHTML = (provPhonePct !== null && provOfflinePct !== null)
+          ? `N=${provN} evaluated solutions operating in ${countryName}${isRealMode ? '' : ` · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${Math.round(bench.phone_pct)}% Phone · ${Math.round(bench.offline_pct)}% Offline</span>`}`
+          : `Awaiting live Kobo provider responses for ${countryName}.`;
       }
       const elTakeawayOffline = document.getElementById('takeaway-offline-fit');
       if (elTakeawayOffline) {
-        elTakeawayOffline.innerHTML = `<strong class="text-blue-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Only ${Math.round(provOfflinePct)}% of evaluated solutions active in ${countryName} support complete offline operability, despite ${Math.round(provPhonePct)}% targeting mobile phone form factors in low-bandwidth settings.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: EdTech Provider Survey · ${countryName} (N=${provN})</span>`;
+        elTakeawayOffline.innerHTML = (provPhonePct !== null && provOfflinePct !== null)
+          ? `<strong class="text-blue-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Only ${Math.round(provOfflinePct)}% of evaluated solutions active in ${countryName} support complete offline operability, despite ${Math.round(provPhonePct)}% targeting mobile phone form factors in low-bandwidth settings.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: EdTech Provider Survey · ${countryName} (N=${provN})</span>`
+          : `<strong class="text-blue-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Live provider architecture responses for ${countryName} are pending collection or below the publication threshold.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Kobo Provider Survey · ${countryName}</span>`;
       }
 
       // 4. Post-Donor Mortality
-      const expRiskPct = sig && sig.donor_risk_pct !== null && sig.donor_risk_pct !== undefined ? sig.donor_risk_pct : bench.donor_risk_pct;
-      const expRiskCount = sig && sig.donor_risk_count !== null && sig.donor_risk_count !== undefined ? sig.donor_risk_count : bench.donor_risk_count;
-      const expN = sig && sig.experts_n ? sig.experts_n : bench.experts_n;
+      const expRiskPct = (sig && sig.donor_risk_pct !== null && sig.donor_risk_pct !== undefined)
+        ? sig.donor_risk_pct
+        : (isRealMode ? null : bench.donor_risk_pct);
+      const expRiskCount = (sig && sig.donor_risk_count !== null && sig.donor_risk_count !== undefined)
+        ? sig.donor_risk_count
+        : (isRealMode ? null : bench.donor_risk_count);
+      const expN = sig && sig.experts_n ? sig.experts_n : (isRealMode ? null : bench.experts_n);
 
       const elMetricDonor = document.getElementById('metric-donor-cliff');
-      if (elMetricDonor) elMetricDonor.textContent = `${Math.round(expRiskPct)}% Attrition Risk`;
+      if (elMetricDonor) {
+        elMetricDonor.textContent = expRiskPct !== null
+          ? `${Math.round(expRiskPct)}% Attrition Risk`
+          : (expRiskCount !== null ? `${expRiskCount} responses` : '—');
+      }
       const elDescDonor = document.getElementById('desc-donor-cliff');
       if (elDescDonor) {
-        elDescDonor.innerHTML = `${expRiskCount} of ${expN} consulted experts report post-grant collapse/shrinkage · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${Math.round(bench.donor_risk_pct)}%</span>`;
+        elDescDonor.innerHTML = expRiskPct !== null
+          ? `${expRiskCount} of ${expN} consulted experts report post-grant collapse/shrinkage${isRealMode ? '' : ` · <span class="text-stone-500 font-mono text-[10px]">SSA Benchmark: ${Math.round(bench.donor_risk_pct)}%</span>`}`
+          : `Awaiting live Kobo expert responses for ${countryName}.`;
       }
       const elTakeawayDonor = document.getElementById('takeaway-donor-cliff');
       if (elTakeawayDonor) {
-        elTakeawayDonor.innerHTML = `<strong class="text-purple-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> ${Math.round(expRiskPct)}% of consulted system experts in ${countryName} confirm donor-funded pilots experience catastrophic collapse or severe shrinkage post-exit due to zero budgetary allocation for lifecycle OPEX.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: System Expert Consultation · ${countryName} (N=${expN})</span>`;
+        elTakeawayDonor.innerHTML = expRiskPct !== null
+          ? `<strong class="text-purple-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> ${Math.round(expRiskPct)}% of consulted system experts in ${countryName} confirm donor-funded pilots experience catastrophic collapse or severe shrinkage post-exit due to zero budgetary allocation for lifecycle OPEX.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: System Expert Consultation · ${countryName} (N=${expN})</span>`
+          : `<strong class="text-purple-900 block font-semibold mb-0.5">💡 Key Takeaway (${countryName}):</strong> Live system expert post-grant attrition data for ${countryName} is pending collection or below the publication threshold.<span class="text-stone-500 font-mono text-[10px] block mt-1">Source: Kobo Expert Consultation · ${countryName}</span>`;
       }
 
       // Dynamic Stream Takeaways
       const elTeacherStreamBanner = document.getElementById('stream-teacher-takeaway');
-      if (elTeacherStreamBanner) {
+      if (elTeacherStreamBanner && !isRealMode) {
         elTeacherStreamBanner.innerHTML = `<strong>Frontline Reality (${countryName}):</strong> Across N=${teacherN} teacher responses in ${countryName}, ${Math.round(ruralOutagePct)}% of rural classrooms face power deficits, while ${Math.round(personalDataPct)}% rely on personal out-of-pocket mobile data bundles (SSA Continental Avg: ${bench.rural_outage_pct}% power deficits · ${bench.personal_data_pct}% data tax).`;
       }
 
       const elProviderStreamBanner = document.getElementById('stream-provider-takeaway');
-      if (elProviderStreamBanner) {
+      if (elProviderStreamBanner && !isRealMode) {
         elProviderStreamBanner.innerHTML = `<strong>Provider Bottleneck (${countryName}):</strong> Across N=${provN} EdTech solutions active in ${countryName}, only ${Math.round(provOfflinePct)}% have built offline-first capability, while donor procurement cycles stall recurring maintenance (SSA Avg: ${Math.round(bench.offline_pct)}%).`;
       }
 
       const elExpertStreamBanner = document.getElementById('stream-expert-takeaway');
-      if (elExpertStreamBanner) {
+      if (elExpertStreamBanner && !isRealMode) {
         elExpertStreamBanner.innerHTML = `<strong>Systemic Fragility (${countryName}):</strong> ${Math.round(expRiskPct)}% of N=${expN} consulted system experts in ${countryName} confirm donor pilots fail within 18 months due to unbudgeted operating expenditures (OPEX) (SSA Avg: ${Math.round(bench.donor_risk_pct)}%).`;
       }
     }
@@ -32310,19 +32496,18 @@ const SURVEY_CODEBOOK = [
       try { renderSupplyMatrix(); } catch(e) { console.error('Error renderSupplyMatrix:', e); }
       try { renderCodebookMatrix('ALL'); } catch(e) { console.error('Error renderCodebookMatrix:', e); }
       try { renderTab3ComparisonTable(); } catch(e) { console.error('Error renderTab3ComparisonTable:', e); }
-      try { initSurveyLayer(); } catch(e) { console.error('Error initSurveyLayer:', e); }
-
       // Read country priority: URL param -> localStorage -> default 'KEN'
       const params = new URLSearchParams(window.location.search);
-      let initialCountry = params.get('country');
+      let initialCountry = (params.get('country') || '').trim().toUpperCase();
       if (!initialCountry) {
-        try { initialCountry = localStorage.getItem('edtech_selected_country'); } catch(e) {}
+        try { initialCountry = (localStorage.getItem('edtech_selected_country') || '').trim().toUpperCase(); } catch(e) {}
       }
       if (!initialCountry || !countryData[initialCountry]) {
         initialCountry = 'KEN';
       }
 
       try { selectCountry(initialCountry); } catch(e) { console.error('Error selectCountry:', e); }
+      try { initSurveyLayer(); } catch(e) { console.error('Error initSurveyLayer:', e); }
       try { runSimStrategy('strat-tablets'); } catch(e) { console.error('Error runSimStrategy:', e); }
       try { renderMacroFiscalTable(); } catch(e) { console.error('Error renderMacroFiscalTable (final):', e); }
 
