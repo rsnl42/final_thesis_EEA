@@ -1118,7 +1118,7 @@
     <!-- Main Central Observatory Content Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-      <div class="w-full grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-center gap-2" aria-label="Research surveys">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2" aria-label="Research surveys">
         <div class="flex flex-wrap items-center gap-2">
           <a href="https://ee.kobotoolbox.org/x/30yery6R" target="_blank" rel="noopener noreferrer" title="Share classroom and teaching experiences." class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
             Teacher survey ↗
@@ -1130,7 +1130,7 @@
             Expert consultation ↗
           </a>
         </div>
-        <div class="justify-self-end flex flex-wrap items-center justify-end gap-1.5" role="group" aria-label="Survey data mode">
+        <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto" role="group" aria-label="Survey data mode">
           <button onclick="setSurveyDataMode('real', true)" id="btn-survey-mode-real" aria-pressed="true" title="Production live feed: shows verified Kobo submissions once publication threshold (N>5) is reached" class="px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold transition">
             Real data
           </button>
@@ -5531,19 +5531,59 @@
     // SYSTEMIC SUB-TAB NAVIGATION
     // =================================================================
     let appNavigationReady = false;
+    const DASHBOARD_STATE_STORAGE_KEY = 'edtech_dashboard_state_v1';
+
+    function readSavedDashboardState() {
+      try {
+        const raw = localStorage.getItem(DASHBOARD_STATE_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
 
     function syncAppUrlState() {
       if (!appNavigationReady) return;
       const params = new URLSearchParams(window.location.search);
-      params.delete('view');
       params.delete('tab');
-      params.delete('classroomTab');
       if (typeof _activeIso !== 'undefined') params.set('country', _activeIso);
       if (typeof _activeLens !== 'undefined') params.set('lens', String(_activeLens));
       if (typeof _activeSegment !== 'undefined') params.set('segment', _activeSegment);
       if (typeof _tab3ActiveIso !== 'undefined') params.set('tab3', _tab3ActiveIso);
       if (typeof _comparisonIso !== 'undefined' && _comparisonIso) params.set('compare', _comparisonIso); else params.delete('compare');
-      if (currentLens === 'systemic' && activeSystemicTab) params.set('section', activeSystemicTab); else params.delete('section');
+      if (typeof surveyDataMode !== 'undefined' && surveyDataMode === 'demo') params.set('surveyMode', 'demo'); else params.delete('surveyMode');
+
+      if (currentLens === 'systemic') {
+        params.set('view', 'systemic');
+        if (activeSystemicTab) params.set('section', activeSystemicTab); else params.delete('section');
+        params.delete('classroomTab');
+      } else if (currentLens === 'classroom') {
+        params.set('view', 'classroom');
+        if (activeClassroomTab) params.set('classroomTab', activeClassroomTab); else params.delete('classroomTab');
+        params.delete('section');
+      } else {
+        params.delete('view');
+        params.delete('section');
+        params.delete('classroomTab');
+      }
+
+      try {
+        const persisted = {
+          view: currentLens || 'landing',
+          section: activeSystemicTab || 'pilot-tab',
+          classroomTab: activeClassroomTab || 'audit-subtab',
+          country: typeof _activeIso !== 'undefined' ? _activeIso : 'KEN',
+          lens: typeof _activeLens !== 'undefined' ? _activeLens : 1,
+          segment: typeof _activeSegment !== 'undefined' ? _activeSegment : 'national',
+          tab3: typeof _tab3ActiveIso !== 'undefined' ? _tab3ActiveIso : 'COMPARE',
+          compare: typeof _comparisonIso !== 'undefined' ? (_comparisonIso || '') : '',
+          surveyMode: typeof surveyDataMode !== 'undefined' ? surveyDataMode : 'real'
+        };
+        localStorage.setItem(DASHBOARD_STATE_STORAGE_KEY, JSON.stringify(persisted));
+      } catch (e) {}
+
       const query = params.toString();
       window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
     }
@@ -9109,14 +9149,14 @@
                 </div>
                 <span class="text-[9px] text-slate-400 group-hover:text-blue-600 block font-mono">Urb vs Rur · Dim 1 ↗</span>
               </button>
-              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0 overflow-hidden" title="Jump to Dimension 1: Citizen Demand & Deficits">
+              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0" title="Jump to Dimension 1: Citizen Demand & Deficits">
                 <span class="text-[10px] text-slate-500 block metric-tip" data-tip="Citizens rating govt education handling 'fairly/very badly'.\nSource: Afrobarometer ${round.toUpperCase()}">Citizen Dissatisfaction</span>
                 <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono break-words">
                   <span class="text-blue-700">${String(urb.citDissat || 'N/A').replace(/\s*\([^)]+\)/, '')}</span> · <span class="text-rose-700">${String(rur.citDissat || 'N/A').replace(/\s*\([^)]+\)/, '')}</span>
                 </div>
                 <span class="text-[9px] text-slate-400 group-hover:text-blue-600 block font-mono">Urb vs Rur · Dim 1 ↗</span>
               </button>
-              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0 overflow-hidden" title="Jump to Dimension 1: Citizen Demand & Deficits">
+              <button type="button" onclick="jumpToDeepDiveLens(1)" class="p-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 transition cursor-pointer text-center group min-w-0" title="Jump to Dimension 1: Citizen Demand & Deficits">
                 <span class="text-[10px] text-slate-500 block metric-tip" data-tip="Citizens ranking education in top 3 national priorities.\nSource: Afrobarometer ${round.toUpperCase()}">Citizen Edu Priority</span>
                 <div class="font-bold text-slate-800 text-[11px] mt-0.5 font-mono break-words">
                   <span class="text-blue-700">${String(urb.citPriority || 'N/A').replace(/\s*\([^)]+\)/, '')}</span> · <span class="text-rose-700">${String(rur.citPriority || 'N/A').replace(/\s*\([^)]+\)/, '')}</span>
@@ -9201,7 +9241,7 @@
         return `<div class="${sizeAdjusted} break-words">${text}</div>`;
       };
       const renderRoundComparison = (r9Value, r10Value, r10Class, r10Badge) => `
-        <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 my-1.5 text-center">
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1 my-1.5 text-center">
           <div class="min-w-0">
             <div class="text-[9px] text-slate-400 font-mono font-bold">R9 · 2021-23</div>
             ${formatRoundMetric(r9Value, 'text-sm sm:text-base font-bold text-slate-400 tracking-tight')}
@@ -9226,7 +9266,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
           <!-- Citizen Priority -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of surveyed citizens who rank education among their top 3 national development priorities (Afrobarometer).">Citizen Priority</span>
@@ -9244,7 +9284,7 @@
           </div>
 
           <!-- Dissatisfaction -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of citizens reporting that government is handling public education 'fairly badly' or 'very badly' (Afrobarometer).">Dissatisfaction</span>
@@ -9262,7 +9302,7 @@
           </div>
 
           <!-- Foundational Literacy -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0 overflow-hidden">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between min-w-0">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="metric-tip border-b border-dotted border-slate-400 text-[11px] font-bold text-slate-600 uppercase tracking-wider" data-tip="Percentage of Grade 3-5 primary pupils able to read and comprehend a simple paragraph in national assessments (${litLabel}).">Basic Literacy</span>
@@ -30420,7 +30460,10 @@ const SURVEY_CODEBOOK = [
 
     function initSurveyLayer() {
       renderSurveyCodebook();
-      setSurveyDataMode('real');
+      const params = new URLSearchParams(window.location.search);
+      const savedState = typeof readSavedDashboardState === 'function' ? readSavedDashboardState() : {};
+      const preferredMode = params.get('surveyMode') || savedState.surveyMode || 'real';
+      setSurveyDataMode(preferredMode === 'demo' ? 'demo' : 'real');
     }
 
     function switchSurveyStream(streamKey) {
@@ -31216,6 +31259,7 @@ const SURVEY_CODEBOOK = [
         content?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       updateSurveyModeButtons();
+      if (typeof syncAppUrlState === 'function') syncAppUrlState();
 
       if (surveyDataMode === 'demo') {
         surveyIsLoading = false;
@@ -32075,6 +32119,7 @@ const SURVEY_CODEBOOK = [
       data.teachers.quotes = [];
       CURRENT_SURVEY = data;
       updateSurveyModeButtons();
+      if (typeof syncAppUrlState === 'function') syncAppUrlState();
       renderSurveyDashboard();
       renderInteractiveHeatmap();
       renderSupplyMatrix();
@@ -32103,6 +32148,7 @@ const SURVEY_CODEBOOK = [
             surveyIsLoading = false;
             surveyLoadError = null;
             updateSurveyModeButtons();
+      if (typeof syncAppUrlState === 'function') syncAppUrlState();
             renderSurveyDashboard();
             renderInteractiveHeatmap();
             renderSupplyMatrix();
@@ -32498,11 +32544,18 @@ const SURVEY_CODEBOOK = [
       try { renderTab3ComparisonTable(); } catch(e) { console.error('Error renderTab3ComparisonTable:', e); }
       // Read country priority: URL param -> localStorage -> default 'KEN'
       const params = new URLSearchParams(window.location.search);
+      const savedState = readSavedDashboardState();
       let initialCountry = (params.get('country') || '').trim().toUpperCase();
+      if (!initialCountry) {
+        initialCountry = (savedState.country || '').trim().toUpperCase();
+      }
       if (!initialCountry) {
         try { initialCountry = (localStorage.getItem('edtech_selected_country') || '').trim().toUpperCase(); } catch(e) {}
       }
-      if (!initialCountry || !countryData[initialCountry]) {
+      const hasCountryData = (iso) => Boolean(
+        iso && (countryData[iso] || (typeof window.getAfricaCountryData === 'function' && window.getAfricaCountryData(iso)))
+      );
+      if (!hasCountryData(initialCountry)) {
         initialCountry = 'KEN';
       }
 
@@ -32511,7 +32564,7 @@ const SURVEY_CODEBOOK = [
       try { runSimStrategy('strat-tablets'); } catch(e) { console.error('Error runSimStrategy:', e); }
       try { renderMacroFiscalTable(); } catch(e) { console.error('Error renderMacroFiscalTable (final):', e); }
 
-      const tab3 = params.get('tab3');
+      const tab3 = params.get('tab3') || savedState.tab3;
       if (tab3 && tab3 !== 'COMPARE' && tab3CountryData[tab3]) {
         try { selectTab3Country(tab3, false); } catch(e) {}
       } else {
@@ -32519,17 +32572,29 @@ const SURVEY_CODEBOOK = [
       }
 
       try { setDeepDiveLens(1); } catch(e) { console.error('Error setDeepDiveLens:', e); }
-      const lens = Number(params.get('lens'));
+      const lensParam = params.get('lens');
+      const lens = Number(lensParam !== null ? lensParam : savedState.lens);
       if ([1, 2, 3, 4].includes(lens)) setDeepDiveLens(lens);
-      const segment = params.get('segment');
+      const segment = params.get('segment') || savedState.segment;
       if (segment === 'national' || segment === 'urban' || segment === 'rural') setDemographicSegment(segment);
-      const compare = (params.get('compare') || '').toUpperCase();
+      const compare = ((params.get('compare') ?? savedState.compare) || '').toUpperCase();
       if (compare && compare !== _activeIso && countryData[compare]) {
         try { setComparisonCountry(compare); } catch(e) { console.error('Error setComparisonCountry:', e); }
       }
-      const section = params.get('section');
-      if (section && /^[a-z0-9-]+$/i.test(section) && document.querySelector('#tab-nav-systemic #btn-' + section)) {
-        switchTab(section, false);
+      const section = params.get('section') || (savedState.view === 'systemic' ? savedState.section : '');
+      const classroomTab = params.get('classroomTab') || savedState.classroomTab;
+      const requestedView = params.get('view') || (section ? 'systemic' : (params.get('classroomTab') ? 'classroom' : (savedState.view || 'landing')));
+
+      if (requestedView === 'systemic') {
+        const validSection = (section && /^[a-z0-9-]+$/i.test(section) && document.querySelector('#tab-nav-systemic #btn-' + section))
+          ? section
+          : (savedState.section && document.querySelector('#tab-nav-systemic #btn-' + savedState.section) ? savedState.section : 'pilot-tab');
+        switchTab(validSection, false);
+      } else if (requestedView === 'classroom') {
+        const validClassroomTab = (classroomTab && /^[a-z0-9-]+$/i.test(classroomTab) && document.querySelector('#tab-nav-classroom #btn-' + classroomTab))
+          ? classroomTab
+          : 'audit-subtab';
+        switchClassroomTab(validClassroomTab, false);
       } else {
         switchLens('landing', false);
       }
