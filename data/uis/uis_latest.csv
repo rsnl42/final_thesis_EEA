@@ -379,7 +379,7 @@ LBR,PTRHC.1,pupil_teacher_ratio_primary,2022,15.31150228,,
 LBR,ROFST.1.CP,out_of_school_rate_primary_pct,2022,38.25397846,,
 LBR,SCHBSP.1.WCOMPUT,school_computers_primary_pct,2020,8.195648618,,
 LBR,SCHBSP.1.WELEC,school_electricity_primary_pct,2022,24.25759669,,
-LBR,TRTP.1,trained_teachers_primary_pct,2022,62.32463836669922,NA,
+LBR,TRTP.1,trained_teachers_primary_pct,2022,62.32463836669922,,
 LBR,XGDP.FSGOV,edu_exp_pct_gdp,2025,2.187735202,,UIS_EST
 LBR,XGOVEXP.IMF,edu_exp_pct_gov_budget,2025,13.47410064,,UIS_EST
 LSO,CR.1,completion_rate_primary_pct,2024,87.86820983886719,,

@@ -3425,7 +3425,7 @@
     "measure":"trained_teachers_primary_pct",
     "year":2022,
     "value":62.3246383667,
-    "magnitude":"NA",
+    "magnitude":null,
     "qualifier":null
   },
   {
